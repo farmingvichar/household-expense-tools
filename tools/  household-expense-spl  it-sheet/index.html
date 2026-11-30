@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Shared Household Expense Split Sheet – Free Roommate &amp; Couples PDF</title>
+  <meta name="description" content="Split shared rent, utilities, and groceries equally or by custom income percentage (%), see who owes whom automatically, and download an ink-saver US Letter or A4 PDF—free, private, no login." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="canonical" href="https://householdexpensetools.com/tools/household-expense-split-sheet/" />
+
+  <meta property="og:title" content="Shared Household Expense Split Sheet – Free Roommate &amp; Couples PDF" />
+  <meta property="og:description" content="Calculate equal or percentage-based roommate and couples bill splits, track who paid upfront, settle balances in fewer transfers, and print a clean US Letter or A4 PDF." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://householdexpensetools.com/tools/household-expense-split-sheet/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Shared Household Expense Split Sheet – Free Roommate &amp; Couples PDF" />
+  <meta name="twitter:description" content="Build a custom roommate or couples bill split worksheet with automatic Who Owes Whom settlement math and instant ink-saver PDF download." />
+
+  <!-- Structured Data: WebApplication + Exact-Match FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://householdexpensetools.com/tools/household-expense-split-sheet/#app",
+        "name": "Shared Household Expense Split Sheet",
+        "url": "https://householdexpensetools.com/tools/household-expense-split-sheet/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based roommate and couples shared expense split sheet generator supporting 2 to 6 members, equal or custom percentage splits, Paid By tracking, automatic Who Owes Whom settlement math, and printable US Letter or A4 PDF exports."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://householdexpensetools.com/tools/household-expense-split-sheet/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I set up a shared household expense sheet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "List the 2 to 6 people sharing the home, choose Equal Split or Custom Share (%), and enter each recurring shared bill such as rent, electricity, internet, and shared supplies. Select who paid each bill upfront so the sheet calculates everyone's fair share and net settlement balance automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should roommates or couples split bills equally or by income percentage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Roommates with similar bedrooms usually split shared utilities and rent 50/50 or equally across all residents. Couples with different paychecks—or roommates with unequal room sizes—often use Custom Share (%) based on income proportion (Your Income divided by Combined Household Income times 100)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Paid By and Who Owes Whom settlement calculation work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For each member, the tool subtracts their Total Fair Share from what they Already Paid upfront. A positive balance means they are owed money back, a negative balance means they owe money, and the Who Owes Whom box nets those offsets into the fewest possible transfers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the most common shared apartment expenses to include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most shared households include monthly rent or mortgage, electricity, natural gas, water and trash, home internet, renter's insurance (if shared), and common-area supplies like paper towels, dish soap, and shared pantry staples. Personal items, individual streaming accounts, and private groceries usually stay off the shared sheet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I print this split sheet in US Letter or A4 paper size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick US Letter (8.5 × 11 inches) for standard printers in the United States, Canada, and Mexico. Pick A4 (210 × 297 mm) for printers in the UK, Europe, Australia, India, and most other regions so the PDF prints natively at 100% scale with crisp 12.7 mm margins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this shared expense split sheet free, private, and legally binding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The maker and vector PDF downloads are 100% free with no login, watermark, or server uploads—your entries stay inside your own browser. However, the printed sheet is an informal household expense-sharing record for personal tracking and is not a legally binding lease or roommate contract."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../../manifest.json" />
+
+  <link rel="stylesheet" href="../../assets/css/reset.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/typography.css" />
+  <link rel="stylesheet" href="../../assets/css/layout.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/utilities.css" />
+  <link rel="stylesheet" href="../../assets/css/responsive.css" />
+  <link rel="stylesheet" href="../../assets/css/pdf-maker.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Household Expense Tools home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" focusable="false">
+            <rect x="4" y="3" width="20" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M9 9h10M9 14h10M9 19h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Household Expense Tools</span>
+      </a>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../">Tools</a></li>
+          <li><a href="../../#why-use">Why Use Us</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="container hbw-container">
+        <p class="eyebrow">Roommate &amp; couples bill split PDF</p>
+        <div class="hero-text">
+          <h1>Shared Household Expense Split Sheet</h1>
+          <p>
+            Split rent, utilities, and shared groceries equally or by custom income percentage,
+            track who paid upfront, calculate who owes whom automatically, and download a clean
+            ink-saver PDF for US Letter or A4 paper.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section hbw-tool-section" aria-labelledby="split-sheet-heading">
+      <div class="container hbw-container">
+        <article id="hes-shell" class="tool-card hbw-shell hes-shell" data-mode="equal">
+          <div class="section-heading hbw-header-row">
+            <div>
+              <h2 id="split-sheet-heading">Build your shared expense split &amp; sign-off sheet</h2>
+              <p>
+                Add 2 to 6 household members, log shared bills with who paid each one, and review
+                the live printable settlement sheet before downloading your PDF.
+              </p>
+            </div>
+          </div>
+
+          <!-- Top Settings Bar -->
+          <div class="hbw-settings-bar hes-settings-bar" role="region" aria-label="Split sheet settings">
+            <div class="hbw-setting-group">
+              <span class="hbw-setting-label" id="hes-mode-label">Split Mode</span>
+              <div class="hbw-pill-group" role="radiogroup" aria-labelledby="hes-mode-label">
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip is-active"
+                  id="hes-mode-equal"
+                  data-mode="equal"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  Equal Split
+                </button>
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip"
+                  id="hes-mode-custom"
+                  data-mode="custom"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  Custom Share (%)
+                </button>
+              </div>
+            </div>
+
+            <div class="hbw-setting-group">
+              <span class="hbw-setting-label" id="hes-paper-label">Paper Size</span>
+              <div class="hbw-pill-group" role="radiogroup" aria-labelledby="hes-paper-label">
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip is-active"
+                  id="hes-paper-letter"
+                  data-paper="letter"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  US Letter (8.5&Prime; &times; 11&Prime;)
+                </button>
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip"
+                  id="hes-paper-a4"
+                  data-paper="a4"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  A4 (210 &times; 297 mm)
+                </button>
+              </div>
+            </div>
+
+            <div class="hbw-setting-group hbw-select-group">
+              <label class="hbw-setting-label" for="hes-currency">Currency</label>
+              <select id="hes-currency" class="hbw-select" aria-describedby="hes-currency-note">
+                <option value="$" data-code="USD" selected>$ USD</option>
+                <option value="C$" data-code="CAD">C$ CAD</option>
+                <option value="£" data-code="GBP">&pound; GBP</option>
+                <option value="A$" data-code="AUD">A$ AUD</option>
+                <option value="€" data-code="EUR">&euro; EUR</option>
+                <option value="₹" data-code="INR">&#8377; INR</option>
+                <option value="¥" data-code="JPY">&yen; JPY</option>
+              </select>
+              <small id="hes-currency-note" class="hbw-micro-note">Display symbol only. No live currency conversion.</small>
+            </div>
+
+            <div class="hbw-setting-group hbw-select-group hes-period-group">
+              <label class="hbw-setting-label" for="hes-month">Billing Period</label>
+              <div class="hes-period-inputs">
+                <select id="hes-month" class="hbw-select hes-month-select" aria-label="Billing month" aria-describedby="hes-period-note">
+                  <option value="January">January</option>
+                  <option value="February">February</option>
+                  <option value="March">March</option>
+                  <option value="April">April</option>
+                  <option value="May">May</option>
+                  <option value="June">June</option>
+                  <option value="July">July</option>
+                  <option value="August">August</option>
+                  <option value="September">September</option>
+                  <option value="October">October</option>
+                  <option value="November" selected>November</option>
+                  <option value="December">December</option>
+                </select>
+                <input
+                  id="hes-year"
+                  type="number"
+                  class="hes-year-input"
+                  inputmode="numeric"
+                  min="2020"
+                  max="2099"
+                  step="1"
+                  value="2026"
+                  aria-label="Billing year"
+                  aria-describedby="hes-period-note"
+                />
+              </div>
+              <small id="hes-period-note" class="hbw-micro-note">Shown in the top-right corner of your sheet.</small>
+            </div>
+          </div>
+
+          <!-- 2-Column Split Workspace -->
+          <div class="hbw-workspace">
+            <!-- Left Column: Builder Form -->
+            <div class="hbw-builder-panel">
+              <form id="hes-form" class="hbw-form" novalidate>
+                <!-- Sheet Header & Payment Note -->
+                <div class="hbw-card-block hes-header-fields">
+                  <div class="form-field">
+                    <label for="hes-title">Worksheet title</label>
+                    <input
+                      id="hes-title"
+                      name="hes-title"
+                      type="text"
+                      maxlength="60"
+                      value="Shared Household Expense Split"
+                      placeholder="e.g. Apartment 4B — Shared Expense Split"
+                      aria-describedby="hes-title-help"
+                    />
+                    <small id="hes-title-help">Prints as the main heading on your split sheet PDF.</small>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="hes-payment-note">Payment due by &amp; preferred method <span aria-hidden="true">(optional)</span></label>
+                    <input
+                      id="hes-payment-note"
+                      name="hes-payment-note"
+                      type="text"
+                      maxlength="90"
+                      placeholder="e.g. Due by the 1st via Zelle / Venmo / Bank Transfer — No account numbers"
+                      aria-describedby="hes-payment-note-help"
+                    />
+                    <small id="hes-payment-note-help">Keep it general—never type bank account numbers, routing codes, or passwords.</small>
+                  </div>
+                </div>
+
+                <!-- Block 1: Household Members (2 to 6 People) -->
+                <fieldset class="hbw-card-block hbw-fieldset">
+                  <legend class="visually-hidden">Household members and percentage shares</legend>
+                  <div class="hbw-block-head hes-block-head">
+                    <div class="hes-title-with-badge">
+                      <h3 class="hbw-block-title">Household members (2&ndash;6)</h3>
+                      <span id="hes-share-total-badge" class="hes-share-badge" aria-live="polite" hidden>
+                        Total Share: 100%
+                      </span>
+                    </div>
+                    <button type="button" id="hes-add-member" class="button button-secondary hbw-btn-sm">
+                      + Add Person
+                    </button>
+                  </div>
+                  <p class="hbw-block-desc">
+                    Add each roommate or partner sharing expenses. In Custom Share (%) mode, adjust
+                    each person&rsquo;s percentage until the group adds up to exactly 100%.
+                  </p>
+
+                  <div id="hes-share-warning" class="hes-share-warning" role="alert" hidden>
+                    Custom shares must total exactly 100% before settlement math and PDF export can finalize.
+                  </div>
+
+                  <div class="hes-member-col-headers" aria-hidden="true">
+                    <span>Member Name</span>
+                    <span class="hes-col-pct-head">Share %</span>
+                    <span></span>
+                  </div>
+
+                  <div id="hes-members-list" class="hbw-rows-list" aria-label="Household members list"></div>
+                </fieldset>
+
+                <!-- Block 2: Shared Expenses -->
+                <fieldset class="hbw-card-block hbw-fieldset">
+                  <legend class="visually-hidden">Shared household expenses</legend>
+                  <div class="hbw-block-head hes-block-head">
+                    <h3 class="hbw-block-title">Shared bills &amp; expenses</h3>
+                    <button type="button" id="hes-add-expense" class="button button-secondary hbw-btn-sm">
+                      + Add Expense
+                    </button>
+                  </div>
+                  <p class="hbw-block-desc">
+                    Enter each shared cost, choose whether it follows the default split or divides
+                    equally across everyone, and pick who paid it upfront (or leave as Shared / Unpaid).
+                  </p>
+
+                  <div class="hes-expense-col-headers" aria-hidden="true">
+                    <span>Expense Item</span>
+                    <span>Total Cost</span>
+                    <span>Split Rule</span>
+                    <span>Paid By</span>
+                    <span></span>
+                  </div>
+
+                  <div id="hes-expenses-list" class="hbw-rows-list" aria-label="Shared expenses list"></div>
+                </fieldset>
+
+                <!-- Optional Notes -->
+                <div class="hbw-card-block">
+                  <div class="form-field">
+                    <label for="hes-notes">Household notes <span aria-hidden="true">(optional)</span></label>
+                    <textarea
+                      id="hes-notes"
+                      name="hes-notes"
+                      rows="2"
+                      maxlength="240"
+                      placeholder="Leave blank for ruled writing lines on paper, or add a note (e.g. Electric meter read on the 28th)."
+                      aria-describedby="hes-notes-help"
+                    ></textarea>
+                    <small id="hes-notes-help">Prints inside the Settlement Check-Off &amp; Notes area at the bottom of your sheet.</small>
+                  </div>
+                </div>
+
+                <!-- Live Summary Stats -->
+                <div class="hbw-summary-bar" aria-label="Live shared expense totals">
+                  <div class="hbw-summary-stat hbw-stat-balance">
+                    <span class="hbw-stat-label">Total Shared Expenses</span>
+                    <strong id="hes-total-expenses" class="hbw-stat-value">$0.00</strong>
+                  </div>
+                  <div class="hbw-summary-stat">
+                    <span class="hbw-stat-label">Paid Upfront</span>
+                    <strong id="hes-total-paid-upfront" class="hbw-stat-value">$0.00</strong>
+                  </div>
+                  <div class="hbw-summary-stat">
+                    <span class="hbw-stat-label">Shared / Unpaid</span>
+                    <strong id="hes-total-unpaid" class="hbw-stat-value">$0.00</strong>
+                  </div>
+                </div>
+
+                <!-- Live Member Fair Shares & Who Owes Whom Settlement Card -->
+                <section id="hes-settlement-card" class="hbw-card-block hes-settlement-card" aria-label="Live member fair shares and settlement summary">
+                  <div class="hes-settlement-grid">
+                    <div>
+                      <h3 class="hes-settlement-heading">Member fair shares</h3>
+                      <ul id="hes-live-shares" class="hes-settlement-list"></ul>
+                    </div>
+                    <div>
+                      <h3 class="hes-settlement-heading">Who owes whom</h3>
+                      <ul id="hes-live-settlements" class="hes-settlement-list hes-transfers-list"></ul>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Form Actions -->
+                <div class="hbw-actions-row">
+                  <button type="button" id="hes-download-pdf" class="button button-primary hbw-btn-download">
+                    &#11015;&#65039; Download Printable PDF
+                  </button>
+                  <button type="button" id="hes-clear-btn" class="button button-secondary">
+                    Clear / Start Blank
+                  </button>
+                  <button type="button" id="hes-reset-btn" class="button button-secondary">
+                    Reset Defaults
+                  </button>
+                </div>
+
+                <p class="privacy-note hbw-trust-badge">
+                  &#128274; 100% Private: Stored only in your browser (<code>hes_split_sheet_v1</code>) and generated locally. Zero data is uploaded.
+                </p>
+
+                <div id="hes-status" class="status-message" role="status" aria-live="polite">
+                  Customize members and shared bills above, review Who Owes Whom, then click Download Printable PDF.
+                </div>
+              </form>
+
+              <!-- HTML5 Template 1: Household Member Row -->
+              <template id="hes-member-row-tpl">
+                <div class="hbw-row hes-member-row">
+                  <input
+                    type="text"
+                    class="hes-member-name"
+                    maxlength="24"
+                    placeholder="Member name (e.g. Alex)"
+                    aria-label="Household member name"
+                  />
+                  <div class="hes-member-pct-wrap">
+                    <input
+                      type="number"
+                      class="hes-member-pct"
+                      inputmode="decimal"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      placeholder="50"
+                      aria-label="Member share percentage"
+                    />
+                    <span class="hes-pct-suffix" aria-hidden="true">%</span>
+                  </div>
+                  <button type="button" class="hbw-row-remove hes-member-remove" aria-label="Remove household member">&times;</button>
+                </div>
+              </template>
+
+              <!-- HTML5 Template 2: Shared Expense Row -->
+              <template id="hes-expense-row-tpl">
+                <div class="hbw-row hes-expense-row">
+                  <input
+                    type="text"
+                    class="hes-expense-name"
+                    maxlength="48"
+                    placeholder="Expense item (e.g. Monthly Rent)"
+                    aria-label="Shared expense item name"
+                  />
+                  <input
+                    type="number"
+                    class="hes-expense-amount hbw-row-amount"
+                    inputmode="decimal"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    aria-label="Total expense cost"
+                  />
+                  <select class="hes-expense-split" aria-label="Split rule for this expense">
+                    <option value="default">Default Split</option>
+                    <option value="equal">Equal (All)</option>
+                  </select>
+                  <select class="hes-expense-paidby" aria-label="Who paid this expense">
+                    <option value="__shared__">Shared / Unpaid</option>
+                  </select>
+                  <button type="button" class="hbw-row-remove hes-expense-remove" aria-label="Remove expense row">&times;</button>
+                </div>
+              </template>
+            </div>
+
+            <!-- Right Column: Live WYSIWYG Ink-Saver Paper Preview -->
+            <aside class="hbw-preview-panel" aria-label="Live printable expense split sheet preview">
+              <div class="hbw-preview-toolbar">
+                <span class="hbw-preview-badge">Live Print Preview</span>
+                <span id="hes-preview-meta" class="hbw-preview-meta">US Letter &bull; Ink-Saver B&amp;W</span>
+              </div>
+
+              <div class="hbw-paper-stage">
+                <div id="hes-paper-sheet" class="hbw-paper-sheet hes-paper-sheet" data-paper="letter">
+                  <!-- Sheet Header -->
+                  <header class="hbw-sheet-header">
+                    <div>
+                      <h3 id="hes-sheet-title" class="hbw-sheet-title">Shared Household Expense Split</h3>
+                      <p id="hes-sheet-subtitle" class="hbw-sheet-subtitle">Equal Split Worksheet</p>
+                    </div>
+                    <div class="hbw-sheet-date-box">
+                      <span class="hbw-sheet-date-label">Billing Period:</span>
+                      <span id="hes-sheet-period" class="hbw-sheet-date-value">November 2026</span>
+                    </div>
+                  </header>
+
+                  <!-- Optional Payment Due & Preferred Method Line -->
+                  <div id="hes-sheet-payment-bar" class="hes-sheet-payment-bar" hidden>
+                    <strong>Payment Terms:</strong>
+                    <span id="hes-sheet-payment-text"></span>
+                  </div>
+
+                  <!-- Sheet Summary KPI Strip -->
+                  <section class="hbw-sheet-summary" aria-label="Shared expense sheet totals">
+                    <div class="hbw-sheet-kpi">
+                      <span>Total Shared</span>
+                      <strong id="hes-sheet-total">$0.00</strong>
+                    </div>
+                    <div class="hbw-sheet-kpi">
+                      <span>Paid Upfront</span>
+                      <strong id="hes-sheet-upfront">$0.00</strong>
+                    </div>
+                    <div class="hbw-sheet-kpi">
+                      <span>Shared / Unpaid</span>
+                      <strong id="hes-sheet-direct">$0.00</strong>
+                    </div>
+                    <div class="hbw-sheet-kpi">
+                      <span>Members</span>
+                      <strong id="hes-sheet-member-count">3</strong>
+                    </div>
+                  </section>
+
+                  <!-- Section 1: Member Breakdown & Settlement Table -->
+                  <section class="hbw-sheet-block" aria-label="Member breakdown and net settlement">
+                    <h4 class="hbw-sheet-section-title">Member Breakdown &amp; Settlement</h4>
+                    <table class="hbw-sheet-table hes-members-table">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="hes-mcol-name">Member</th>
+                          <th scope="col" class="hes-mcol-pct">Share %</th>
+                          <th scope="col" class="hes-mcol-fair">Fair Share</th>
+                          <th scope="col" class="hes-mcol-paid">Paid</th>
+                          <th scope="col" class="hes-mcol-net">Net Balance</th>
+                        </tr>
+                      </thead>
+                      <tbody id="hes-sheet-members-tbody"></tbody>
+                    </table>
+
+                    <!-- Who Owes Whom Summary Box -->
+                    <div id="hes-sheet-settlement-box" class="hes-sheet-settlement-box">
+                      <span class="hes-sheet-settlement-title">Who Owes Whom:</span>
+                      <ul id="hes-sheet-settlement-list" class="hes-sheet-settlement-list"></ul>
+                    </div>
+                  </section>
+
+                  <!-- Section 2: Itemized Shared Bills Table -->
+                  <section class="hbw-sheet-block" aria-label="Itemized shared bills">
+                    <h4 class="hbw-sheet-section-title">Itemized Shared Bills</h4>
+                    <table class="hbw-sheet-table hes-expenses-table">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="hes-ecol-item">Expense Item</th>
+                          <th scope="col" class="hes-ecol-split">Split</th>
+                          <th scope="col" class="hes-ecol-paidby">Paid By</th>
+                          <th scope="col" class="hes-ecol-total">Total Cost</th>
+                          <th scope="col" class="hes-ecol-share">Per-Person Share</th>
+                        </tr>
+                      </thead>
+                      <tbody id="hes-sheet-expenses-tbody"></tbody>
+                      <tfoot>
+                        <tr>
+                          <th scope="row" colspan="3">Total Shared Bills</th>
+                          <td id="hes-sheet-expenses-total" class="hbw-num-cell">$0.00</td>
+                          <td class="hbw-blank-cell"></td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </section>
+
+                  <!-- Section 3: Settlement Check-Off & Household Notes -->
+                  <section class="hbw-sheet-notes" aria-label="Settlement check-off and household notes">
+                    <h4 class="hbw-sheet-section-title">Settlement Check-Off &amp; Household Notes</h4>
+                    <div id="hes-sheet-signoff-list" class="hes-sheet-signoff-list"></div>
+                    <div id="hes-sheet-notes-content" class="hbw-sheet-notes-box">
+                      <div class="hbw-note-line"></div>
+                      <div class="hbw-note-line"></div>
+                      <div class="hbw-note-line"></div>
+                    </div>
+                  </section>
+
+                  <footer class="hbw-sheet-footer">
+                    <span>householdexpensetools.com</span>
+                    <span>Print at 100% scale &bull; Ink-saver layout</span>
+                  </footer>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mobile Sticky Thumb-Bar (<900px) -->
+    <div class="hbw-mobile-bar" role="region" aria-label="Quick split sheet actions">
+      <button type="button" id="hes-mobile-preview-btn" class="button button-secondary hbw-mobile-btn">
+        &#128065;&#65039; Preview Sheet
+      </button>
+      <button type="button" id="hes-mobile-download-btn" class="button button-primary hbw-mobile-btn">
+        &#11015;&#65039; Download PDF
+      </button>
+    </div>
+
+    <!-- Mobile Zoomable Preview Modal (100dvh) -->
+    <div
+      id="hes-preview-modal"
+      class="hbw-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="hes-modal-title"
+      hidden
+    >
+      <div class="hbw-modal-backdrop" data-close-modal="true"></div>
+      <div class="hbw-modal-dialog">
+        <div class="hbw-modal-header">
+          <h3 id="hes-modal-title">Shared Expense Split Preview</h3>
+          <div class="hbw-modal-controls">
+            <button type="button" id="hes-zoom-out" class="hbw-zoom-btn" aria-label="Zoom out">&minus;</button>
+            <span id="hes-zoom-level" class="hbw-zoom-level">100%</span>
+            <button type="button" id="hes-zoom-in" class="hbw-zoom-btn" aria-label="Zoom in">+</button>
+            <button type="button" id="hes-modal-close" class="hbw-modal-close" aria-label="Close preview">&times;</button>
+          </div>
+        </div>
+        <div id="hes-modal-body" class="hbw-modal-body">
+          <div id="hes-modal-zoom-stage" class="hbw-modal-zoom-stage"></div>
+        </div>
+        <div class="hbw-modal-footer">
+          <button type="button" id="hes-modal-download-btn" class="button button-primary">
+            &#11015;&#65039; Download PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO-CONTENT-START -->
+    <section class="content-section">
+      <div class="narrow-container">
+        <h2>1. How to customize and print your shared household expense split sheet</h2>
+        <p>
+          Build a fridge-ready roommate or couples settlement sheet in three steps without writing
+          spreadsheet formulas or creating an app account:
+        </p>
+        <ol>
+          <li>
+            <strong>Pick your split mode and paper size:</strong> Select <em>Equal Split</em> or
+            <em>Custom Share (%)</em>, choose US Letter or A4 paper, and set your currency symbol
+            and billing month.
+          </li>
+          <li>
+            <strong>Add household members and shared bills:</strong> Enter 2 to 6 names, list each
+            shared expense, and mark <em>Paid By</em> for bills someone already covered upfront (or
+            leave them as <em>Shared / Unpaid</em> if everyone pays the landlord or utility directly).
+          </li>
+          <li>
+            <strong>Verify settlement and print cleanly:</strong> Check the live <em>Who Owes Whom</em>
+            box, download your vector PDF, and print on standard 20 lb copy paper in black-and-white
+            Draft mode at <strong>100% scale</strong> so the 12.7 mm margins and sign-off checkboxes
+            stay crisp.
+          </li>
+        </ol>
+
+        <h2>2. Equal Split vs. Income-Based (%) Split: Which fits your household?</h2>
+        <p>
+          Every shared home handles money differently. Use the comparison below to decide whether
+          an even division or a custom percentage split makes more sense for your group:
+        </p>
+
+        <div class="tp-table-wrap">
+          <table class="tp-benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">Equal Split</th>
+                <th scope="col">Custom Share (%) Split</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Best suited for</strong></td>
+                <td>Roommates with comparable bedrooms and shared common areas</td>
+                <td>Couples with different incomes or roommates with unequal room sizes</td>
+              </tr>
+              <tr>
+                <td><strong>How shares calculate</strong></td>
+                <td>Divides each bill evenly across all active household members</td>
+                <td>Applies each member&rsquo;s percentage (must total exactly 100%)</td>
+              </tr>
+              <tr>
+                <td><strong>Per-bill override</strong></td>
+                <td>All bills split evenly across everyone</td>
+                <td>Set rent to Custom % while keeping groceries or Wi-Fi on <em>Equal (All)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Reconciliation speed</strong></td>
+                <td>Fastest to verify at month-end</td>
+                <td>Balances fairness when paychecks or bedroom space differ noticeably</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          To calculate a proportional income split for couples before typing percentages into
+          <em>Custom Share (%)</em> mode, use this exact formula:
+        </p>
+        <p>
+          <strong>Member Share % = (Your Monthly Take-Home Income &divide; Combined Household Income) &times; 100</strong>
+        </p>
+        <p>
+          For example, if Partner A takes home $4,500 and Partner B takes home $3,000 ($7,500
+          combined), Partner A covers <strong>60%</strong> ($4,500 &divide; $7,500 &times; 100) and
+          Partner B covers <strong>40%</strong> ($3,000 &divide; $7,500 &times; 100).
+        </p>
+
+        <h2>3. Worked shared household split example</h2>
+        <p>
+          Tracking <strong>Paid By</strong> alongside each member&rsquo;s <strong>Fair Share</strong>
+          replaces messy back-and-forth transfers with one clean net settlement at month-end. Here
+          are two realistic walkthroughs:
+        </p>
+
+        <h3>Example A: 3 Roommates (Equal Split with &ldquo;Paid By&rdquo; Offsets)</h3>
+        <p>
+          Alex, Jordan, and Taylor share <strong>$2,700.00</strong> in monthly apartment bills
+          (<strong>$900.00</strong> fair share each): Rent $2,100.00 (paid by Alex), Electric &amp;
+          Gas $180.00 (paid by Jordan), Fiber Internet $90.00 (paid by Taylor), and Shared Groceries
+          $330.00 (paid by Jordan).
+        </p>
+        <ul>
+          <li><strong>Alex:</strong> Paid $2,100.00 &minus; $900.00 fair share = <strong>Gets back $1,200.00</strong></li>
+          <li><strong>Jordan:</strong> Paid $510.00 &minus; $900.00 fair share = <strong>Owes $390.00</strong></li>
+          <li><strong>Taylor:</strong> Paid $90.00 &minus; $900.00 fair share = <strong>Owes $810.00</strong></li>
+        </ul>
+        <p>
+          <strong>Who Owes Whom:</strong> Instead of sending separate reimbursements for every bill,
+          Jordan pays Alex <strong>$390.00</strong> and Taylor pays Alex <strong>$810.00</strong>—two
+          transfers settle the entire month.
+        </p>
+
+        <h3>Example B: Couple Splitting 60/40 by Income</h3>
+        <p>
+          Partner A (60%) and Partner B (40%) share <strong>$2,500.00</strong>: Rent $1,800.00
+          (paid by Partner A), Utilities &amp; Internet $220.00 (paid by Partner B), and Shared
+          Groceries $480.00 (paid by Partner B). Partner A&rsquo;s fair share is $1,500.00 ($1,800.00
+          paid = <strong>+$300.00</strong>) and Partner B&rsquo;s fair share is $1,000.00 ($700.00
+          paid = <strong>&minus;$300.00</strong>). One single <strong>$300.00</strong> transfer from
+          Partner B to Partner A settles the sheet.
+        </p>
+
+        <h2>4. US Letter vs. A4 paper sizes &amp; shared bill checklist</h2>
+        <p>
+          Select the paper size loaded in your home printer so the PDF prints at native 100% scale
+          without shrinking text or crowding the check-off lines:
+        </p>
+
+        <div class="tp-table-wrap">
+          <table class="tp-benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col">Print &amp; Shared-Home Detail</th>
+                <th scope="col">US Standard</th>
+                <th scope="col">Global / International Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Native PDF paper size</strong></td>
+                <td>US Letter (8.5&Prime; &times; 11&Prime; / 215.9 &times; 279.4 mm)</td>
+                <td>A4 (8.27&Prime; &times; 11.69&Prime; / 210 &times; 297 mm)</td>
+              </tr>
+              <tr>
+                <td><strong>Home printer settings</strong></td>
+                <td>20 lb paper, B&amp;W Draft, 100% scale, 12.7 mm margins</td>
+                <td>80 gsm paper, B&amp;W Draft, 100% scale, 12.7 mm margins</td>
+              </tr>
+              <tr>
+                <td><strong>Common shared bills to include</strong></td>
+                <td colspan="2">Rent / mortgage, electricity, gas, water, trash, home internet, shared cleaning supplies, and common pantry staples</td>
+              </tr>
+              <tr>
+                <td><strong>Month-end fridge check-off</strong></td>
+                <td colspan="2">Each member ticks Paid [&#9744;] and writes initials + date once their transfer clears</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Privacy, browser storage &amp; informal agreement disclaimer</h2>
+        <p>
+          All calculations and vector PDF exports run locally inside your browser using
+          <code>jsPDF</code>, and your current draft saves only under local storage key
+          <code>hes_split_sheet_v1</code>. No names, rent amounts, or payment notes are uploaded to
+          a server or linked to an account.
+        </p>
+        <p>
+          Protect your household&rsquo;s privacy when posting a sheet on a kitchen fridge or shared
+          bulletin board: <strong>never enter bank account numbers, routing numbers, card numbers,
+          or utility login passwords</strong> into the worksheet.
+        </p>
+        <p>
+          <strong>Informal worksheet notice:</strong> This printable split sheet is designed for
+          everyday household cost tracking and informal reimbursement sign-off. It is
+          <strong>not a legally binding lease, sublease, or roommate contract</strong>, and this
+          tool does not provide legal, financial, tax, or accounting advice. Currency symbols are
+          display-only with no live exchange-rate conversion.
+        </p>
+        <p>
+          <strong>Related household tools:</strong> Need a quick on-screen utility breakdown without
+          printing? Try the
+          <a href="../utility-bill-splitter/">Roommate Utility Bill Splitter</a>. Track individual
+          due dates with the
+          <a href="../monthly-bill-tracker/">Printable Monthly Bill Tracker</a>, or plan your full
+          personal take-home budget in the
+          <a href="../monthly-budget-worksheet-maker/">Custom Monthly Budget Worksheet Maker</a>.
+        </p>
+
+        <div class="section-header tp-faq-header">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 id="faq-heading">6. Shared Household Expense Split Sheet FAQs</h2>
+          <p>Direct answers on setting up a shared sheet, equal vs. income splits, Who Owes Whom math, and privacy.</p>
+        </div>
+
+        <div class="faq-list feature-grid tp-faq-list">
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How do I set up a shared household expense sheet?</summary>
+              <p>List the 2 to 6 people sharing the home, choose Equal Split or Custom Share (%), and enter each recurring shared bill such as rent, electricity, internet, and shared supplies. Select who paid each bill upfront so the sheet calculates everyone's fair share and net settlement balance automatically.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Should roommates or couples split bills equally or by income percentage?</summary>
+              <p>Roommates with similar bedrooms usually split shared utilities and rent 50/50 or equally across all residents. Couples with different paychecks—or roommates with unequal room sizes—often use Custom Share (%) based on income proportion (Your Income divided by Combined Household Income times 100).</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How does the Paid By and Who Owes Whom settlement calculation work?</summary>
+              <p>For each member, the tool subtracts their Total Fair Share from what they Already Paid upfront. A positive balance means they are owed money back, a negative balance means they owe money, and the Who Owes Whom box nets those offsets into the fewest possible transfers.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>What are the most common shared apartment expenses to include?</summary>
+              <p>Most shared households include monthly rent or mortgage, electricity, natural gas, water and trash, home internet, renter's insurance (if shared), and common-area supplies like paper towels, dish soap, and shared pantry staples. Personal items, individual streaming accounts, and private groceries usually stay off the shared sheet.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Should I print this split sheet in US Letter or A4 paper size?</summary>
+              <p>Pick US Letter (8.5 &times; 11 inches) for standard printers in the United States, Canada, and Mexico. Pick A4 (210 &times; 297 mm) for printers in the UK, Europe, Australia, India, and most other regions so the PDF prints natively at 100% scale with crisp 12.7 mm margins.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Is this shared expense split sheet free, private, and legally binding?</summary>
+              <p>The maker and vector PDF downloads are 100% free with no login, watermark, or server uploads—your entries stay inside your own browser. However, the printed sheet is an informal household expense-sharing record for personal tracking and is not a legally binding lease or roommate contract.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- SEO-CONTENT-END -->
+  </main>
+
+  <footer class="section site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Household Expense Tools</p>
+        <p class="footer-text">
+          Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../../about/">About</a>
+        <a href="../">Tools</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../faq/">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Household Expense Tools. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="../../assets/js/app.js" defer></script>
+  <script src="../../assets/js/household-expense-split-sheet.js" defer></script>
+</body>
+</html>
