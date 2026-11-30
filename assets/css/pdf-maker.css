@@ -1494,3 +1494,600 @@
     grid-area: method;
   }
 }
+
+/* ==========================================================================
+   Tool #3: Shared Household Expense Split Sheet (.hes-*)
+   Append-only scoped styles (zero impact on Tool #1 .hbw-* & Tool #2 .mbt-*)
+   ========================================================================== */
+
+/* Settings Bar: Billing Period (Month + Year) */
+.hes-shell .hes-period-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.75rem;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.hes-shell .hes-year-input {
+  min-inline-size: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header Card Block (Title + Payment Terms) */
+.hes-shell .hes-header-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Block Headers & Live 100% Share Badge */
+.hes-shell .hes-block-head {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hes-shell .hes-title-with-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hes-shell .hes-share-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--color-border-strong);
+  background: var(--color-bg-soft);
+  color: var(--color-text-strong);
+}
+
+.hes-shell .hes-share-badge.is-valid {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.hes-shell .hes-share-badge.is-invalid {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.hes-shell .hes-share-warning {
+  padding: var(--space-3);
+  margin-block-end: var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: #b91c1c;
+  background: #fef2f2;
+  border: var(--border-width) solid #fecaca;
+  border-radius: var(--radius-md);
+}
+
+/* Block 1: Household Members Grid (Mode-Aware) */
+.hes-shell .hes-member-col-headers {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline: 0.125rem;
+  margin-block-end: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-soft);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.hes-shell .hes-member-row {
+  display: grid;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.hes-shell[data-mode="equal"] .hes-col-pct-head,
+.hes-shell[data-mode="equal"] .hes-member-pct-wrap {
+  display: none;
+}
+
+.hes-shell[data-mode="equal"] .hes-member-col-headers,
+.hes-shell[data-mode="equal"] .hes-member-row {
+  grid-template-columns: minmax(0, 1fr) 2.5rem;
+}
+
+.hes-shell[data-mode="custom"] .hes-member-col-headers,
+.hes-shell[data-mode="custom"] .hes-member-row {
+  grid-template-columns: minmax(0, 1fr) 5.75rem 2.5rem;
+}
+
+.hes-shell .hes-member-name,
+.hes-shell .hes-member-pct-wrap,
+.hes-shell .hes-member-pct {
+  min-inline-size: 0;
+}
+
+.hes-shell .hes-member-pct-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hes-shell .hes-member-pct {
+  inline-size: 100%;
+  padding-inline-end: 1.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hes-shell .hes-pct-suffix {
+  position: absolute;
+  inset-inline-end: 0.55rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-soft);
+  pointer-events: none;
+}
+
+/* Block 2: Shared Expenses Grid (Desktop >= 1120px) */
+.hes-shell .hes-expense-col-headers {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 5.5rem 6.75rem 7.25rem 2.35rem;
+  gap: var(--space-2);
+  padding-inline: 0.125rem;
+  margin-block-end: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-soft);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.hes-shell .hes-expense-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 5.5rem 6.75rem 7.25rem 2.35rem;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.hes-shell .hes-expense-name,
+.hes-shell .hes-expense-amount,
+.hes-shell .hes-expense-split,
+.hes-shell .hes-expense-paidby {
+  min-inline-size: 0;
+}
+
+.hes-shell .hes-expense-split,
+.hes-shell .hes-expense-paidby {
+  inline-size: 100%;
+  min-block-size: var(--control-height);
+  padding: 0.45rem 0.4rem;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-strong);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.hes-shell .hes-expense-split:focus,
+.hes-shell .hes-expense-paidby:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Narrow Desktop Split-Screen (900px - 1119px): Clean 2-Line Expense Card */
+@media (max-width: 1119.98px) and (min-width: 900px) {
+  .hes-shell .hes-expense-col-headers {
+    display: none;
+  }
+
+  .hes-shell .hes-expense-row {
+    grid-template-columns:
+      minmax(0, calc(30% - 0.35rem))
+      minmax(0, calc(35% - 0.35rem))
+      minmax(0, 1fr)
+      2.5rem;
+    padding: var(--space-3);
+    background: var(--color-bg-soft);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-name {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-remove {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-amount {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: left;
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-split {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-paidby {
+    grid-column: 3 / 5;
+    grid-row: 2;
+  }
+}
+
+/* Live Settlement Summary Card (Left Builder Panel) */
+.hes-shell .hes-settlement-card {
+  background: var(--color-bg-soft);
+}
+
+.hes-shell .hes-settlement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.hes-shell .hes-settlement-heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-soft);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.hes-shell .hes-settlement-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-strong);
+}
+
+.hes-shell .hes-settlement-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0.35rem 0.55rem;
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.hes-shell .hes-transfers-list li {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.hes-shell .hes-bal-pos {
+  color: var(--color-primary-dark);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hes-shell .hes-bal-neg {
+  color: #b91c1c;
+  font-weight: var(--font-weight-semibold);
+}
+
+.hes-shell .hes-bal-settled {
+  color: var(--color-text-soft);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Right WYSIWYG Ink-Saver Paper Preview (.hes-paper-sheet) */
+.hes-sheet-payment-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.28rem 0.45rem;
+  margin-block-end: 0.55rem;
+  font-size: 0.62rem;
+  line-height: 1.3;
+  color: #111111;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+}
+
+/* Member Breakdown & Settlement Table on Paper */
+.hes-members-table .hes-mcol-name {
+  inline-size: 26%;
+}
+
+.hes-members-table .hes-mcol-pct {
+  inline-size: 13%;
+  text-align: center;
+}
+
+.hes-members-table .hes-mcol-fair,
+.hes-members-table .hes-mcol-paid {
+  inline-size: 18%;
+  text-align: right;
+}
+
+.hes-members-table .hes-mcol-net {
+  inline-size: 25%;
+  text-align: right;
+}
+
+.hes-members-table thead .hes-mcol-pct {
+  text-align: center;
+}
+
+.hes-members-table thead .hes-mcol-fair,
+.hes-members-table thead .hes-mcol-paid,
+.hes-members-table thead .hes-mcol-net {
+  text-align: right;
+}
+
+.hes-pct-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hes-net-cell {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Who Owes Whom Box on Paper */
+.hes-sheet-settlement-box {
+  margin-block-start: 0.4rem;
+  padding: 0.35rem 0.45rem;
+  background: #ffffff;
+  border: 1px solid #111111;
+  font-size: 0.64rem;
+  color: #111111;
+}
+
+.hes-sheet-settlement-title {
+  display: block;
+  margin-block-end: 0.2rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hes-sheet-settlement-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.hes-sheet-settlement-list li {
+  line-height: 1.3;
+}
+
+/* Itemized Shared Bills Table on Paper */
+.hes-expenses-table .hes-ecol-item {
+  inline-size: 32%;
+}
+
+.hes-expenses-table .hes-ecol-split {
+  inline-size: 14%;
+  text-align: center;
+}
+
+.hes-expenses-table .hes-ecol-paidby {
+  inline-size: 18%;
+  text-align: left;
+}
+
+.hes-expenses-table .hes-ecol-total {
+  inline-size: 16%;
+  text-align: right;
+}
+
+.hes-expenses-table .hes-ecol-share {
+  inline-size: 20%;
+  text-align: right;
+}
+
+.hes-expenses-table thead .hes-ecol-split {
+  text-align: center;
+}
+
+.hes-expenses-table thead .hes-ecol-total,
+.hes-expenses-table thead .hes-ecol-share {
+  text-align: right;
+}
+
+.hes-split-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hes-split-tag {
+  display: inline-block;
+  padding: 0.06rem 0.24rem;
+  font-size: 0.54rem;
+  font-weight: 600;
+  color: #111111;
+  background: #ffffff;
+  border: 1px solid #888888;
+  border-radius: 2px;
+}
+
+.hes-paidby-cell {
+  font-size: 0.62rem;
+  color: #222222;
+}
+
+/* Settlement Check-Off Grid (Paid Checkbox + Initials/Date) */
+.hes-sheet-signoff-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 0.6rem;
+  margin-block-end: 0.45rem;
+}
+
+.hes-signoff-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-size: 0.62rem;
+  color: #111111;
+}
+
+.hes-signoff-check {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.hes-signoff-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 46%;
+}
+
+.hes-signoff-line {
+  flex: 1 1 auto;
+  border-bottom: 1px solid #999999;
+  font-size: 0.52rem;
+  color: #666666;
+  text-align: right;
+  padding-block-end: 0.05rem;
+  white-space: nowrap;
+}
+
+/* Mobile Chrome UX (< 900px) — Scoped to .hes-* Only */
+@media (max-width: 899.98px) {
+  .hes-settings-bar .hbw-setting-group:first-child .hbw-chip {
+    min-inline-size: 0;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.76rem;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Stack Billing Month & Year cleanly in 33% slot */
+  .hes-shell .hes-period-inputs {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .hes-shell .hes-month-select,
+  .hes-shell .hes-year-input {
+    min-block-size: 2.25rem;
+    padding: 0.3rem 0.35rem;
+  }
+
+  /* Strict 16px on all Tool #3 inputs & selects to prevent mobile auto-zoom */
+  .hes-shell .hes-month-select,
+  .hes-shell .hes-year-input,
+  .hes-shell .hes-member-name,
+  .hes-shell .hes-member-pct,
+  .hes-shell .hes-expense-name,
+  .hes-shell .hes-expense-amount,
+  .hes-shell .hes-expense-split,
+  .hes-shell .hes-expense-paidby {
+    font-size: 16px;
+  }
+
+  .hes-shell .hes-member-col-headers,
+  .hes-shell .hes-expense-col-headers {
+    display: none;
+  }
+
+  /* 1-Line Compact Member Row on Mobile */
+  .hes-shell[data-mode="equal"] .hes-member-row {
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+    padding: var(--space-2);
+    background: var(--color-bg-soft);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .hes-shell[data-mode="custom"] .hes-member-row {
+    grid-template-columns: minmax(0, 1fr) 5.5rem 2.75rem;
+    padding: var(--space-2);
+    background: var(--color-bg-soft);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .hes-shell .hes-member-row .hes-member-remove {
+    inline-size: 2.75rem;
+  }
+
+  /* Strict 2-Line Soft-Mint Expense Card:
+     Line 1 = Expense Item + x
+     Line 2 = Cost + Split Rule + Paid By (zero overflow on 320px-430px screens) */
+  .hes-shell .hes-expense-row {
+    display: grid;
+    gap: var(--space-2);
+    align-items: center;
+    grid-template-columns:
+      minmax(0, calc(30% - 0.35rem))
+      minmax(0, calc(35% - 0.35rem))
+      minmax(0, 1fr)
+      2.75rem;
+    padding: var(--space-3);
+    background: var(--color-bg-soft);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-name {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-remove {
+    grid-column: 4;
+    grid-row: 1;
+    inline-size: 2.75rem;
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-amount {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: left;
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-split {
+    grid-column: 2;
+    grid-row: 2;
+    padding-inline: 0.3rem;
+  }
+
+  .hes-shell .hes-expense-row .hes-expense-paidby {
+    grid-column: 3 / 5;
+    grid-row: 2;
+    padding-inline: 0.3rem;
+  }
+
+  .hes-shell .hes-settlement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hes-sheet-signoff-list {
+    grid-template-columns: 1fr;
+  }
+}
