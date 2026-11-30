@@ -108,13 +108,14 @@
     return val > 100 ? 100 : val;
   }
 
-  function formatPct(num) {
+    function formatPct(num) {
     const safe = roundMoney(num);
     if (Math.abs(safe - Math.round(safe)) < 0.005) {
       return String(Math.round(safe));
     }
-    return safe.toFixed(1).replace(/\.0$/, "");
+    return safe.toFixed(2).replace(/\.?0+$/, "");
   }
+
 
   function formatNumber(num) {
     const safe = roundMoney(num);
@@ -1021,13 +1022,14 @@
     function generatePdf(triggerBtn) {
       const model = computeSplitModel(state);
 
-      if (model.isCustomMode && !model.isPctValid) {
+            if (model.isCustomMode && !model.isPctValid) {
         const msg =
           "Custom Share percentages currently total " +
           formatPct(model.rawPctSum) +
           "%. Please adjust member percentages so they add up to exactly 100% before downloading your PDF.";
         setStatus(msg);
         window.alert(msg);
+        closePreviewModal();
         const firstPct = el.membersList.querySelector(".hes-member-pct");
         if (firstPct) {
           firstPct.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1035,6 +1037,7 @@
         }
         return;
       }
+
 
       if (!window.jspdf || typeof window.jspdf.jsPDF !== "function") {
         const msg = "PDF library is still loading. Please wait a second and try again.";
@@ -1072,16 +1075,17 @@
         : "Equal Split Worksheet";
       const periodText = sanitizePdfText(state.month + " " + sanitizeYear(state.year));
 
-      doc.setFont("helvetica", "bold");
+            doc.setFont("helvetica", "bold");
       doc.setFontSize(15.5);
       doc.setTextColor(17, 17, 17);
-      const titleLines = doc.splitTextToSize(displayTitle, printableWidth - 46);
-      doc.text(titleLines[0] || "Shared Household Expense Split", MARGIN, cursorY + 5);
+      const titleLines = doc.splitTextToSize(displayTitle, printableWidth - 46).slice(0, 2);
+      const extraTitleOffset = titleLines.length > 1 ? 6 : 0;
+      doc.text(titleLines.length ? titleLines : ["Shared Household Expense Split"], MARGIN, cursorY + 5);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(9);
       doc.setTextColor(68, 68, 68);
-      doc.text(subtitle, MARGIN, cursorY + 10);
+      doc.text(subtitle, MARGIN, cursorY + 10 + extraTitleOffset);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.8);
@@ -1093,7 +1097,8 @@
       doc.setTextColor(17, 17, 17);
       doc.text(periodText, pageWidth - MARGIN, cursorY + 9, { align: "right" });
 
-      cursorY += 12.5;
+      cursorY += 12.5 + extraTitleOffset;
+
       doc.setDrawColor(17, 17, 17);
       doc.setLineWidth(0.5);
       doc.line(MARGIN, cursorY, pageWidth - MARGIN, cursorY);
