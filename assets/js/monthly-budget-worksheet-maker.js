@@ -1192,18 +1192,28 @@
       setStatus("Removed expense row.");
     });
 
-    // One-Tap Select on Amount Input Focus (Mobile Chrome & Desktop friendly)
+    // One-Tap Select on Amount Input Focus (Desktop Only to Keep Mobile Numpad Smooth)
     function handleAmountFocus(event) {
-      if (!event.target.classList.contains("hbw-row-amount")) {
+      if (
+        !event.target.classList.contains("hbw-row-amount") ||
+        !window.matchMedia ||
+        !window.matchMedia("(pointer: fine)").matches
+      ) {
         return;
       }
       const input = event.target;
+      if (!input.value) {
+        return;
+      }
       window.requestAnimationFrame(() => {
         if (document.activeElement === input && typeof input.select === "function") {
-          input.select();
+          try {
+            input.select();
+          } catch (_err) {}
         }
       });
     }
+
 
     el.incomeList.addEventListener("focusin", handleAmountFocus);
     el.expenseList.addEventListener("focusin", handleAmountFocus);
