@@ -248,11 +248,10 @@
                   <option value="November" selected>November</option>
                   <option value="December">December</option>
                 </select>
-                <input
+               <input
                   id="hes-year"
                   type="number"
                   class="hes-year-input"
-                  inputmode="numeric"
                   min="2020"
                   max="2099"
                   step="1"
@@ -436,10 +435,9 @@
                     aria-label="Household member name"
                   />
                   <div class="hes-member-pct-wrap">
-                    <input
+                   <input
                       type="number"
                       class="hes-member-pct"
-                      inputmode="decimal"
                       min="0"
                       max="100"
                       step="0.1"
@@ -462,15 +460,16 @@
                     placeholder="Expense item (e.g. Monthly Rent)"
                     aria-label="Shared expense item name"
                   />
-                  <input
+                 <input
                     type="number"
                     class="hes-expense-amount hbw-row-amount"
-                    inputmode="decimal"
                     min="0"
                     step="0.01"
                     placeholder="0.00"
                     aria-label="Total expense cost"
                   />
+
+
                   <select class="hes-expense-split" aria-label="Split rule for this expense">
                     <option value="default">Default Split</option>
                     <option value="equal">Equal (All)</option>
