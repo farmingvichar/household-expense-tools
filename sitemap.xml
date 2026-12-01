@@ -57,8 +57,22 @@
   <url>
     <loc>https://householdexpensetools.com/tools/shrinkflation-calculator/</loc>
   </url>
-  <url>
+    <url>
     <loc>https://householdexpensetools.com/tools/utility-bill-splitter/</loc>
+  </url>
+
+  <!-- 3 Printable Budget & Bill PDF Tools -->
+  <url>
+    <loc>https://householdexpensetools.com/tools/monthly-budget-worksheet-maker/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://householdexpensetools.com/tools/monthly-bill-tracker/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://householdexpensetools.com/tools/household-expense-split-sheet/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 
   <!-- Supporting Static Pages -->
