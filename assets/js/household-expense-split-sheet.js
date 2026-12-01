@@ -1528,13 +1528,19 @@
       persistAndRefresh();
     });
 
-    el.yearInput.addEventListener("focus", () => {
+        el.yearInput.addEventListener("focus", () => {
+      if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches || !el.yearInput.value) {
+        return;
+      }
       window.requestAnimationFrame(() => {
         if (document.activeElement === el.yearInput && typeof el.yearInput.select === "function") {
-          el.yearInput.select();
+          try {
+            el.yearInput.select();
+          } catch (_err) {}
         }
       });
     });
+
 
     // Title, Payment Terms & Notes
     el.titleInput.addEventListener("input", () => {
@@ -1621,15 +1627,24 @@
       setStatus("Removed household member.");
     });
 
-    // One-Tap Select on Focus for Share % Inputs
+    // One-Tap Select on Focus for Share % Inputs (Desktop Only to Keep Mobile Numpad Smooth)
     el.membersList.addEventListener("focusin", (event) => {
-      if (!event.target.classList.contains("hes-member-pct")) {
+      if (
+        !event.target.classList.contains("hes-member-pct") ||
+        !window.matchMedia ||
+        !window.matchMedia("(pointer: fine)").matches
+      ) {
         return;
       }
       const input = event.target;
+      if (!input.value) {
+        return;
+      }
       window.requestAnimationFrame(() => {
         if (document.activeElement === input && typeof input.select === "function") {
-          input.select();
+          try {
+            input.select();
+          } catch (_err) {}
         }
       });
     });
@@ -1712,18 +1727,28 @@
       setStatus("Removed expense row.");
     });
 
-    // One-Tap Select on Focus for Expense Cost Inputs
+       // One-Tap Select on Focus for Expense Cost Inputs (Desktop Only to Keep Mobile Numpad Smooth)
     el.expensesList.addEventListener("focusin", (event) => {
-      if (!event.target.classList.contains("hes-expense-amount")) {
+      if (
+        !event.target.classList.contains("hes-expense-amount") ||
+        !window.matchMedia ||
+        !window.matchMedia("(pointer: fine)").matches
+      ) {
         return;
       }
       const input = event.target;
+      if (!input.value) {
+        return;
+      }
       window.requestAnimationFrame(() => {
         if (document.activeElement === input && typeof input.select === "function") {
-          input.select();
+          try {
+            input.select();
+          } catch (_err) {}
         }
       });
     });
+
 
     // Clear / Start Blank (with Strict Confirmation Popup)
     el.clearBtn.addEventListener("click", () => {
