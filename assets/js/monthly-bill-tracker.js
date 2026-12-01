@@ -1082,12 +1082,18 @@
     });
 
     el.yearInput.addEventListener("focus", () => {
+      if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches || !el.yearInput.value) {
+        return;
+      }
       window.requestAnimationFrame(() => {
         if (document.activeElement === el.yearInput && typeof el.yearInput.select === "function") {
-          el.yearInput.select();
+          try {
+            el.yearInput.select();
+          } catch (_err) {}
         }
       });
     });
+
 
     // Title & Notes
     el.titleInput.addEventListener("input", () => {
@@ -1221,21 +1227,29 @@
       setStatus("Removed bill row.");
     });
 
-    // One-Tap Select on Focus for Due Day & Amount Inputs
+    // One-Tap Select on Focus for Due Day & Amount Inputs (Desktop Only to Keep Mobile Numpad Smooth)
     el.billList.addEventListener("focusin", (event) => {
       if (
-        !event.target.classList.contains("mbt-row-due") &&
-        !event.target.classList.contains("mbt-row-amount")
+        (!event.target.classList.contains("mbt-row-due") &&
+          !event.target.classList.contains("mbt-row-amount")) ||
+        !window.matchMedia ||
+        !window.matchMedia("(pointer: fine)").matches
       ) {
         return;
       }
       const input = event.target;
+      if (!input.value) {
+        return;
+      }
       window.requestAnimationFrame(() => {
         if (document.activeElement === input && typeof input.select === "function") {
-          input.select();
+          try {
+            input.select();
+          } catch (_err) {}
         }
       });
     });
+
 
     // Clear / Start Blank (with Strict Confirmation Popup)
     el.clearBtn.addEventListener("click", () => {
