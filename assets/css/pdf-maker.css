@@ -1998,17 +1998,24 @@
     padding: 0.3rem 0.35rem;
   }
 
-  /* Strict 16px on all Tool #3 inputs & selects to prevent mobile auto-zoom */
+  /* Strict 16px on all Tool #3 text/number inputs to prevent mobile auto-zoom */
   .hes-shell .hes-month-select,
   .hes-shell .hes-year-input,
   .hes-shell .hes-member-name,
   .hes-shell .hes-member-pct,
   .hes-shell .hes-expense-name,
-  .hes-shell .hes-expense-amount,
-  .hes-shell .hes-expense-split,
-  .hes-shell .hes-expense-paidby {
+  .hes-shell .hes-expense-amount {
     font-size: 16px;
   }
+
+  /* Compact readable dropdowns on 2-line expense cards (44px touch height) */
+  .hes-shell .hes-expense-split,
+  .hes-shell .hes-expense-paidby {
+    font-size: 0.8125rem;
+    min-block-size: 2.75rem;
+    letter-spacing: -0.01em;
+  }
+
 
   .hes-shell .hes-member-col-headers,
   .hes-shell .hes-expense-col-headers {
@@ -2038,17 +2045,17 @@
 
   /* Strict 2-Line Soft-Mint Expense Card:
      Line 1 = Expense Item + x
-     Line 2 = Cost + Split Rule + Paid By (zero overflow on 320px-430px screens) */
+     Line 2 = Cost (4.75rem) + Split Rule + Paid By (readable labels, zero overflow) */
   .hes-shell .hes-expense-row {
     display: grid;
-    gap: var(--space-2);
+    gap: 0.375rem;
     align-items: center;
     grid-template-columns:
-      minmax(0, calc(30% - 0.35rem))
-      minmax(0, calc(35% - 0.35rem))
+      4.75rem
+      minmax(0, 1.45fr)
       minmax(0, 1fr)
       2.75rem;
-    padding: var(--space-3);
+    padding: 0.625rem;
     background: var(--color-bg-soft);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-md);
@@ -2068,19 +2075,20 @@
   .hes-shell .hes-expense-row .hes-expense-amount {
     grid-column: 1;
     grid-row: 2;
+    padding-inline: 0.375rem;
     text-align: left;
   }
 
   .hes-shell .hes-expense-row .hes-expense-split {
     grid-column: 2;
     grid-row: 2;
-    padding-inline: 0.3rem;
+    padding-inline: 0.25rem;
   }
 
   .hes-shell .hes-expense-row .hes-expense-paidby {
     grid-column: 3 / 5;
     grid-row: 2;
-    padding-inline: 0.3rem;
+    padding-inline: 0.25rem;
   }
 
   .hes-shell .hes-settlement-grid {
@@ -2090,4 +2098,18 @@
   .hes-sheet-signoff-list {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Clean Number Input Spinners (Desktop & Mobile — All 3 PDF Makers)
+   ========================================================================== */
+.hbw-shell input[type="number"]::-webkit-outer-spin-button,
+.hbw-shell input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.hbw-shell input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
