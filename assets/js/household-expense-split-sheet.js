@@ -355,10 +355,11 @@
         id: exp.id,
         name: String(exp.name || "").trim() || ("Expense " + (idx + 1)),
         cost,
-        splitLabel: useCustomForRow ? "Custom %" : "Equal",
+      splitLabel: useCustomForRow ? "Custom %" : "Equal",
         paidByName,
-        isCustomForRow,
+        isCustomForRow: useCustomForRow,
         equalPerPerson,
+
         shares: sharesCents.map((c) => roundMoney(c / 100))
       };
     });
