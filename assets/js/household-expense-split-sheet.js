@@ -428,11 +428,12 @@
     };
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+    function initSplitSheet() {
     const shell = document.getElementById("hes-shell");
     if (!shell) {
       return;
     }
+
 
     const el = {
       shell,
@@ -997,33 +998,44 @@
       el.zoomInBtn.disabled = modalZoom >= 1.75;
     }
 
-    function openPreviewModal() {
+        function openPreviewModal() {
       lastFocusedBeforeModal = document.activeElement;
       modalZoom = 1;
-      updateOutputs();
+      try {
+        updateOutputs();
+      } catch (err) {
+        setStatus("Preview error: " + (err && err.message ? err.message : String(err)));
+      }
       const modalHost = el.modalSheetHost || el.modalZoomStage;
       if (modalHost && el.paperSheet) {
         modalHost.appendChild(el.paperSheet);
       }
-      el.modal.hidden = false;
+      if (el.modal) {
+        el.modal.hidden = false;
+        el.modal.style.display = "flex";
+      }
       document.body.style.overflow = "hidden";
       applyModalZoom();
-      el.modalCloseBtn.focus();
+      if (el.modalCloseBtn) {
+        el.modalCloseBtn.focus();
+      }
     }
 
     function closePreviewModal() {
-      if (el.modal.hidden) {
+      if (!el.modal || el.modal.hidden) {
         return;
       }
       if (desktopPaperStage && el.paperSheet) {
         desktopPaperStage.appendChild(el.paperSheet);
       }
       el.modal.hidden = true;
+      el.modal.style.display = "none";
       document.body.style.overflow = "";
       if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
         lastFocusedBeforeModal.focus();
       }
     }
+
 
     // ----------------------------------------------------------------------
     // Download Confirmation Feedback
@@ -1847,10 +1859,21 @@
     });
 
     // Initial Render
-    syncSettingsControls();
-    renderMemberRows();
-    renderExpenseRows();
-    updateOutputs();
-  });
+    try {
+      syncSettingsControls();
+      renderMemberRows();
+      renderExpenseRows();
+      updateOutputs();
+    } catch (err) {
+      setStatus("Init error: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSplitSheet);
+  } else {
+    initSplitSheet();
+  }
 })();
+
 
