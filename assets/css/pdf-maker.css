@@ -1824,48 +1824,75 @@
 }
 
 /* Member Breakdown & Settlement Table on Paper */
-.hes-members-table .hes-mcol-name {
-  inline-size: 26%;
+.hes-paper-sheet .hes-members-table {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-collapse: collapse;
 }
 
-.hes-members-table .hes-mcol-pct {
-  inline-size: 13%;
+.hes-paper-sheet .hes-members-table th,
+.hes-paper-sheet .hes-members-table td {
+  padding: 0.22rem 0.18rem;
+  font-size: 0.54rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.hes-paper-sheet .hes-members-table thead th {
+  font-size: 0.5rem;
+  letter-spacing: 0;
+}
+
+.hes-paper-sheet .hes-members-table .hbw-num-cell {
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.hes-paper-sheet .hes-members-table .hes-mcol-name {
+  inline-size: 20%;
+}
+
+.hes-paper-sheet .hes-members-table .hes-mcol-pct {
+  inline-size: 11%;
   text-align: center;
 }
 
-.hes-members-table .hes-mcol-fair,
-.hes-members-table .hes-mcol-paid {
-  inline-size: 18%;
+.hes-paper-sheet .hes-members-table .hes-mcol-fair,
+.hes-paper-sheet .hes-members-table .hes-mcol-paid {
+  inline-size: 20%;
   text-align: right;
 }
 
-.hes-members-table .hes-mcol-net {
-  inline-size: 25%;
+.hes-paper-sheet .hes-members-table .hes-mcol-net {
+  inline-size: 29%;
   text-align: right;
 }
 
-.hes-members-table thead .hes-mcol-pct {
+.hes-paper-sheet .hes-members-table thead .hes-mcol-pct {
   text-align: center;
 }
 
-.hes-members-table thead .hes-mcol-fair,
-.hes-members-table thead .hes-mcol-paid,
-.hes-members-table thead .hes-mcol-net {
+.hes-paper-sheet .hes-members-table thead .hes-mcol-fair,
+.hes-paper-sheet .hes-members-table thead .hes-mcol-paid,
+.hes-paper-sheet .hes-members-table thead .hes-mcol-net {
   text-align: right;
 }
 
-.hes-pct-cell {
+.hes-paper-sheet .hes-pct-cell {
   text-align: center;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.hes-net-cell {
+.hes-paper-sheet .hes-net-cell {
   text-align: right;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  white-space: normal;
 }
+
 
 /* Who Owes Whom Box on Paper */
 .hes-sheet-settlement-box {
@@ -1900,59 +1927,93 @@
 }
 
 /* Itemized Shared Bills Table on Paper */
-.hes-expenses-table .hes-ecol-item {
-  inline-size: 32%;
+.hes-paper-sheet .hes-expenses-table {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-collapse: collapse;
 }
 
-.hes-expenses-table .hes-ecol-split {
-  inline-size: 14%;
+.hes-paper-sheet .hes-expenses-table th,
+.hes-paper-sheet .hes-expenses-table td {
+  padding: 0.22rem 0.18rem;
+  font-size: 0.54rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.hes-paper-sheet .hes-expenses-table thead th {
+  font-size: 0.5rem;
+  letter-spacing: 0;
+}
+
+.hes-paper-sheet .hes-expenses-table tfoot th,
+.hes-paper-sheet .hes-expenses-table tfoot td {
+  font-size: 0.56rem;
+}
+
+.hes-paper-sheet .hes-expenses-table .hbw-num-cell {
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.hes-paper-sheet .hes-expenses-table .hes-ecol-item {
+  inline-size: 26%;
+}
+
+.hes-paper-sheet .hes-expenses-table .hes-ecol-split {
+  inline-size: 16%;
   text-align: center;
 }
 
-.hes-expenses-table .hes-ecol-paidby {
-  inline-size: 18%;
+.hes-paper-sheet .hes-expenses-table .hes-ecol-paidby {
+  inline-size: 16%;
   text-align: left;
 }
 
-.hes-expenses-table .hes-ecol-total {
-  inline-size: 16%;
-  text-align: right;
-}
-
-.hes-expenses-table .hes-ecol-share {
+.hes-paper-sheet .hes-expenses-table .hes-ecol-total {
   inline-size: 20%;
   text-align: right;
 }
 
-.hes-expenses-table thead .hes-ecol-split {
-  text-align: center;
-}
-
-.hes-expenses-table thead .hes-ecol-total,
-.hes-expenses-table thead .hes-ecol-share {
+.hes-paper-sheet .hes-expenses-table .hes-ecol-share {
+  inline-size: 22%;
   text-align: right;
 }
 
-.hes-split-cell {
+.hes-paper-sheet .hes-expenses-table thead .hes-ecol-split {
   text-align: center;
-  white-space: nowrap;
 }
 
-.hes-split-tag {
+.hes-paper-sheet .hes-expenses-table thead .hes-ecol-total,
+.hes-paper-sheet .hes-expenses-table thead .hes-ecol-share {
+  text-align: right;
+}
+
+.hes-paper-sheet .hes-split-cell {
+  text-align: center;
+  white-space: normal;
+}
+
+.hes-paper-sheet .hes-split-tag {
   display: inline-block;
-  padding: 0.06rem 0.24rem;
-  font-size: 0.54rem;
+  padding: 0.05rem 0.16rem;
+  font-size: 0.48rem;
   font-weight: 600;
+  line-height: 1.15;
   color: #111111;
   background: #ffffff;
   border: 1px solid #888888;
   border-radius: 2px;
+  white-space: nowrap;
 }
 
-.hes-paidby-cell {
-  font-size: 0.62rem;
+.hes-paper-sheet .hes-paidby-cell {
+  font-size: 0.54rem;
   color: #222222;
 }
+
 
 /* Settlement Check-Off Grid (Paid Checkbox + Initials/Date) */
 .hes-sheet-signoff-list {
