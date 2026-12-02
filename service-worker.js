@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "household-expense-tools-v168"; 
+var CACHE_NAME = "household-expense-tools-v169"; 
 var STARTER_FILES = [
   "./",
   "./index.html",
