@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sinking Funds &amp; Savings Challenge Visual Tracker PDF Maker (Free)</title>
+  <meta name="description" content="Build and download a custom sinking funds worksheet or visual savings challenge box tracker PDF in US Letter or A4. Calculates monthly and bi-weekly deposits locally in your browser." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="canonical" href="https://householdexpensetools.com/tools/sinking-funds-savings-tracker/" />
+
+  <meta property="og:title" content="Sinking Funds &amp; Savings Challenge Visual Tracker PDF Maker" />
+  <meta property="og:description" content="Plan multi-goal sinking funds with monthly and bi-weekly deposits or generate a custom 100-envelope or box savings challenge PDF in US Letter or A4—free, private, no sign-up." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://householdexpensetools.com/tools/sinking-funds-savings-tracker/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sinking Funds &amp; Savings Challenge Visual Tracker PDF Maker" />
+  <meta name="twitter:description" content="Create an ink-saver sinking funds worksheet or visual savings challenge grid PDF in US Letter or A4 with automatic deposit math and zero sign-up." />
+
+  <!-- Structured Data: WebApplication + Exact-Match FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://householdexpensetools.com/tools/sinking-funds-savings-tracker/#app",
+        "name": "Sinking Funds & Savings Challenge Visual Tracker PDF Maker",
+        "url": "https://householdexpensetools.com/tools/sinking-funds-savings-tracker/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based sinking funds calculator and visual savings challenge box grid PDF generator supporting monthly and bi-weekly deposit schedules, custom box targets, US Letter and A4 paper sizes, and 7 currency symbols."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://householdexpensetools.com/tools/sinking-funds-savings-tracker/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate a monthly and bi-weekly sinking fund deposit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subtract what you have already saved from your target goal, then divide by the number of months until the expense is due: Monthly Deposit = (Target Amount - Already Saved) / Months. To match a 26-paycheck year, multiply the monthly deposit by 12 and divide by 26 for your bi-weekly deposit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a sinking fund and an emergency fund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A sinking fund covers known upcoming expenses with a clear price and timeline, such as car maintenance, annual insurance renewals, or holiday gifts. An emergency fund is reserved strictly for unexpected shocks like sudden job loss, urgent medical bills, or major home repairs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much money does the 100 envelope savings challenge save?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the classic 100-envelope challenge where boxes are numbered 1 through 100, completing all 100 boxes saves $5,050. Using the Visual Challenge Grid mode in this tool, you can also divide any custom target—such as $1,000, $1,500, $5,000, or $10,000—across 12 to 100 boxes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the 100 envelope challenge take, and can I do it bi-weekly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Filling one box a day takes 100 days (just over three months), while filling two boxes each Friday finishes in 50 weeks. If you get paid every two weeks, pick a 25-box or 30-box grid and shade one box per paycheck so the pace matches your real cash flow."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is one downside of keeping physical cash envelopes, and how do I use a printed tracker with a bank account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Storing large stacks of physical cash at home carries theft or loss risk and earns zero bank interest. Instead, transfer each deposit into a separate high-yield savings account or sub-account, then shade or cross off the matching box on your printed fridge sheet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I print this savings tracker on both US Letter and A4 paper in my local currency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Switch between US Letter (8.5 x 11 inches) and A4 (210 x 297 mm) in the top bar, and select from 7 currency symbols ($ USD, C$ CAD, £ GBP, A$ AUD, € EUR, ₹ INR, or ¥ JPY) before downloading your crisp black-and-white vector PDF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../../manifest.json" />
+
+  <link rel="stylesheet" href="../../assets/css/reset.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/typography.css" />
+  <link rel="stylesheet" href="../../assets/css/layout.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/responsive.css" />
+  <link rel="stylesheet" href="../../assets/css/utilities.css" />
+  <link rel="stylesheet" href="../../assets/css/pdf-maker.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Household Expense Tools home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" focusable="false">
+            <rect x="4" y="3" width="20" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M9 9h10M9 14h10M9 19h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Household Expense Tools</span>
+      </a>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../">Tools</a></li>
+          <li><a href="../../#why-use">Why Use Us</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="container hbw-container">
+        <p class="eyebrow">Printable savings &amp; sinking fund PDF</p>
+        <div class="hero-text">
+          <h1>Sinking Funds &amp; Savings Challenge Visual Tracker PDF Maker</h1>
+          <p>
+            Calculate exact monthly and bi-weekly deposits for upcoming household expenses, or turn
+            any savings goal into a printable box-grid challenge in US Letter or A4—free, ink-saver,
+            and generated locally in your browser.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section hbw-tool-section" aria-labelledby="sft-maker-heading">
+      <div class="container hbw-container">
+        <article id="sft-shell" class="tool-card hbw-shell sft-shell" data-mode="sinking-funds">
+          <div class="section-heading hbw-header-row">
+            <div>
+              <h2 id="sft-maker-heading">Build your printable sinking funds or savings challenge sheet</h2>
+              <p>
+                Switch between a multi-goal sinking funds planner and a visual box-grid savings
+                challenge, check the live sheet preview, and download a crisp vector PDF.
+              </p>
+            </div>
+          </div>
+
+          <!-- Top Settings Bar -->
+          <div class="hbw-settings-bar" role="region" aria-label="Tracker settings">
+            <div class="hbw-setting-group">
+              <span class="hbw-setting-label" id="sft-mode-label">Tracker Mode</span>
+              <div class="hbw-pill-group" role="radiogroup" aria-labelledby="sft-mode-label">
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip is-active"
+                  id="sft-mode-sinking"
+                  data-mode="sinking-funds"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  Sinking Funds Planner
+                </button>
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip"
+                  id="sft-mode-challenge"
+                  data-mode="challenge-grid"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  Visual Challenge Grid
+                </button>
+              </div>
+            </div>
+
+            <div class="hbw-setting-group">
+              <span class="hbw-setting-label" id="sft-paper-label">Paper Size</span>
+              <div class="hbw-pill-group" role="radiogroup" aria-labelledby="sft-paper-label">
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip is-active"
+                  id="sft-paper-letter"
+                  data-paper="letter"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  US Letter (8.5&Prime; &times; 11&Prime;)
+                </button>
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip"
+                  id="sft-paper-a4"
+                  data-paper="a4"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  A4 (210 &times; 297 mm)
+                </button>
+              </div>
+            </div>
+
+            <div class="hbw-setting-group hbw-select-group">
+              <label class="hbw-setting-label" for="sft-currency">Currency</label>
+              <select id="sft-currency" class="hbw-select" aria-describedby="sft-currency-note">
+                <option value="$" data-code="USD" selected>$ USD</option>
+                <option value="C$" data-code="CAD">C$ CAD</option>
+                <option value="£" data-code="GBP">&pound; GBP</option>
+                <option value="A$" data-code="AUD">A$ AUD</option>
+                <option value="€" data-code="EUR">&euro; EUR</option>
+                <option value="₹" data-code="INR">&#8377; INR</option>
+                <option value="¥" data-code="JPY">&yen; JPY</option>
+              </select>
+              <small id="sft-currency-note" class="hbw-micro-note">Display symbol only. No live conversion.</small>
+            </div>
+
+            <div class="hbw-setting-group hbw-select-group">
+              <label class="hbw-setting-label" for="sft-year">Target Year</label>
+              <input
+                id="sft-year"
+                name="sft-year"
+                type="number"
+                class="sft-year-input"
+                min="2024"
+                max="2100"
+                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                value="2026"
+                aria-describedby="sft-year-note"
+              />
+              <small id="sft-year-note" class="hbw-micro-note">Printed in your worksheet header.</small>
+            </div>
+          </div>
+
+          <!-- 2-Column Split Workspace -->
+          <div class="hbw-workspace">
+            <!-- Left Column: Builder Form -->
+            <div class="hbw-builder-panel">
+              <form id="sft-form" class="hbw-form" novalidate>
+                <!-- Mode A Panel: Multi-Goal Sinking Funds Planner -->
+                <div id="sft-panel-sinking" class="sft-mode-panel">
+                  <div class="hbw-card-block">
+                    <div class="form-field">
+                      <label for="sft-sinking-title">Worksheet title</label>
+                      <input
+                        id="sft-sinking-title"
+                        name="sft-sinking-title"
+                        type="text"
+                        maxlength="60"
+                        value="Household Sinking Funds Plan"
+                        placeholder="e.g. Household Sinking Funds Plan"
+                        aria-describedby="sft-sinking-title-help"
+                      />
+                      <small id="sft-sinking-title-help">Prints at the top of your sinking funds PDF.</small>
+                    </div>
+                  </div>
+
+                  <fieldset class="hbw-card-block hbw-fieldset">
+                    <legend class="visually-hidden">Sinking fund goals and deposit schedule</legend>
+                    <div class="hbw-block-head">
+                      <h3 class="hbw-block-title">Sinking fund goals</h3>
+                      <button type="button" id="sft-add-goal" class="button button-secondary hbw-btn-sm">
+                        + Add Sinking Fund
+                      </button>
+                    </div>
+                    <p class="hbw-block-desc">
+                      Enter each upcoming expense, target goal, amount already saved, and months left.
+                      Monthly and bi-weekly deposits calculate automatically.
+                    </p>
+
+                    <div id="sft-goals-list" class="hbw-rows-list sft-goals-list" aria-label="Sinking fund goals list"></div>
+                  </fieldset>
+                </div>
+
+                <!-- Mode B Panel: Visual Savings Challenge Grid -->
+                <div id="sft-panel-challenge" class="sft-mode-panel" hidden>
+                  <fieldset class="hbw-card-block hbw-fieldset">
+                    <legend class="visually-hidden">Visual savings challenge grid settings</legend>
+                    <div class="hbw-block-head">
+                      <h3 class="hbw-block-title">Savings challenge grid setup</h3>
+                    </div>
+                    <p class="hbw-block-desc">
+                      Divide any savings target across 12 to 100 printable boxes. The final box adjusts
+                      automatically so all boxes add up to 100% of your target.
+                    </p>
+
+                    <div class="form-field sft-challenge-title-field">
+                      <label for="sft-challenge-title">Challenge title</label>
+                      <input
+                        id="sft-challenge-title"
+                        name="sft-challenge-title"
+                        type="text"
+                        maxlength="60"
+                        value="$1,500 Emergency Savings Challenge"
+                        placeholder="e.g. $1,500 Emergency Savings Challenge"
+                        aria-describedby="sft-challenge-title-help"
+                      />
+                      <small id="sft-challenge-title-help">Header shown above your printable box tracker.</small>
+                    </div>
+
+                    <div class="hbw-field-row sft-challenge-grid-inputs">
+                      <div class="form-field">
+                        <label for="sft-challenge-target">Target amount</label>
+                        <input
+                          id="sft-challenge-target"
+                          name="sft-challenge-target"
+                          type="number"
+                          step="any"
+                          min="1"
+                          inputmode="decimal"
+                          value="1500"
+                          placeholder="1500"
+                          aria-describedby="sft-challenge-target-help"
+                        />
+                        <small id="sft-challenge-target-help">Total goal across all boxes.</small>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="sft-challenge-boxes">Number of boxes</label>
+                        <select id="sft-challenge-boxes" name="sft-challenge-boxes" aria-describedby="sft-challenge-boxes-help">
+                          <option value="12">12 boxes (Monthly / 1 Year)</option>
+                          <option value="20">20 boxes (5 &times; 4 Grid)</option>
+                          <option value="25">25 boxes (5 &times; 5 Grid)</option>
+                          <option value="30" selected>30 boxes (5 &times; 6 Grid)</option>
+                          <option value="50">50 boxes (5 &times; 10 Grid)</option>
+                          <option value="100">100 boxes (10 &times; 10 Grid)</option>
+                        </select>
+                        <small id="sft-challenge-boxes-help">Fits cleanly on 1 printable page.</small>
+                      </div>
+                    </div>
+
+                    <div class="hbw-field-row sft-challenge-grid-inputs">
+                      <div class="form-field">
+                        <label for="sft-challenge-pattern">Fill pattern</label>
+                        <select id="sft-challenge-pattern" name="sft-challenge-pattern" aria-describedby="sft-challenge-pattern-help">
+                          <option value="equal" selected>Equal Amount per Box</option>
+                          <option value="progressive">Progressive Step-Up</option>
+                        </select>
+                        <small id="sft-challenge-pattern-help">Equal splits evenly; step-up grows gradually.</small>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="sft-challenge-completed">Boxes already completed</label>
+                        <input
+                          id="sft-challenge-completed"
+                          name="sft-challenge-completed"
+                          type="number"
+                          min="0"
+                          max="100"
+                          step="1"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          value="0"
+                          placeholder="0"
+                          aria-describedby="sft-challenge-completed-help"
+                        />
+                        <small id="sft-challenge-completed-help">Pre-marks initial boxes as saved.</small>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <!-- Optional Notes / Milestone Rewards -->
+                <div class="hbw-card-block">
+                  <div class="form-field">
+                    <label for="sft-notes">Savings notes &amp; milestone rewards <span aria-hidden="true">(optional)</span></label>
+                    <textarea
+                      id="sft-notes"
+                      name="sft-notes"
+                      rows="2"
+                      maxlength="240"
+                      placeholder="Leave blank for ruled writing lines on paper, or add a note (e.g. Transfer on payday Friday; coffee treat at 50% saved)."
+                      aria-describedby="sft-notes-help"
+                    ></textarea>
+                    <small id="sft-notes-help">Prints inside the notes box at the bottom of your sheet.</small>
+                  </div>
+                </div>
+
+                <!-- Live Summary Bar -->
+                <div class="hbw-summary-bar" aria-label="Live savings summary">
+                  <div class="hbw-summary-stat">
+                    <span class="hbw-stat-label" id="sft-sum-label-1">Total Target</span>
+                    <strong id="sft-sum-val-1" class="hbw-stat-value">$0.00</strong>
+                  </div>
+                  <div class="hbw-summary-stat">
+                    <span class="hbw-stat-label" id="sft-sum-label-2">Already Saved</span>
+                    <strong id="sft-sum-val-2" class="hbw-stat-value">$0.00</strong>
+                  </div>
+                  <div class="hbw-summary-stat hbw-stat-balance" id="sft-sum-card-3">
+                    <span class="hbw-stat-label" id="sft-sum-label-3">Monthly / Bi-Weekly</span>
+                    <strong id="sft-sum-val-3" class="hbw-stat-value">$0.00 / $0.00</strong>
+                  </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="hbw-actions-row">
+                  <button type="button" id="sft-download-pdf" class="button button-primary hbw-btn-download">
+                    &#11015;&#65039; Download Printable PDF
+                  </button>
+                  <button type="button" id="sft-clear-btn" class="button button-secondary">
+                    Clear / Start Blank
+                  </button>
+                  <button type="button" id="sft-reset-btn" class="button button-secondary">
+                    Reset Defaults
+                  </button>
+                </div>
+
+                <p class="privacy-note hbw-trust-badge">
+                  &#128274; 100% Private: Saved only in your browser (<code>sft_savings_tracker_v1</code>). Zero data uploaded.
+                </p>
+
+                <div id="sft-status" class="status-message" role="status" aria-live="polite">
+                  Customize your sinking funds or challenge grid above, then download your printable PDF.
+                </div>
+              </form>
+
+              <!-- Mode A Row Template (Max 2 Inputs Per Mobile Line, Zero Floating Suffixes) -->
+              <template id="sft-goal-row-tpl">
+                <div class="hbw-row sft-goal-row">
+                  <div class="sft-goal-line sft-goal-line-1">
+                    <div class="sft-mini-field sft-goal-name-wrap">
+                      <label class="sft-mini-label">Goal Name</label>
+                      <input
+                        type="text"
+                        class="sft-goal-name"
+                        maxlength="36"
+                        placeholder="e.g. Car Repair &amp; Maintenance"
+                        aria-label="Sinking fund goal name"
+                      />
+                    </div>
+                    <button type="button" class="hbw-row-remove sft-goal-remove" aria-label="Remove sinking fund goal">&times;</button>
+                  </div>
+
+                  <div class="sft-goal-line sft-goal-line-2">
+                    <div class="sft-mini-field">
+                      <label class="sft-mini-label">Target</label>
+                      <input
+                        type="number"
+                        class="sft-goal-target"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="1200"
+                        aria-label="Target goal amount"
+                      />
+                    </div>
+                    <div class="sft-mini-field">
+                      <label class="sft-mini-label">Already Saved</label>
+                      <input
+                        type="number"
+                        class="sft-goal-saved"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="0"
+                        aria-label="Amount already saved"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="sft-goal-line sft-goal-line-3">
+                    <div class="sft-mini-field">
+                      <label class="sft-mini-label">Months</label>
+                      <input
+                        type="number"
+                        class="sft-goal-months"
+                        min="1"
+                        step="1"
+                        inputmode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="6"
+                        aria-label="Months until goal due"
+                      />
+                    </div>
+                    <div class="sft-mini-field sft-goal-deposit-wrap">
+                      <span class="sft-mini-label">Monthly / Bi-Weekly</span>
+                      <output class="sft-goal-deposit-pill" aria-live="polite">$0.00 / $0.00</output>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+
+            <!-- Right Column: Single Live WYSIWYG Ink-Saver Paper Preview -->
+            <aside class="hbw-preview-panel" aria-label="Live printable tracker preview">
+              <div class="hbw-preview-toolbar">
+                <span class="hbw-preview-badge">Live Print Preview</span>
+                <span id="sft-preview-meta" class="hbw-preview-meta">US Letter &bull; Ink-Saver B&amp;W</span>
+              </div>
+
+              <div class="hbw-paper-stage">
+                <div id="sft-paper-sheet" class="hbw-paper-sheet sft-paper-sheet" data-paper="letter" data-sheet-mode="sinking-funds">
+                  <!-- Sheet Header -->
+                  <header class="hbw-sheet-header">
+                    <div>
+                      <h3 id="sft-sheet-title" class="hbw-sheet-title">Household Sinking Funds Plan</h3>
+                      <p id="sft-sheet-subtitle" class="hbw-sheet-subtitle">Sinking Funds Deposit &amp; Milestone Tracker</p>
+                    </div>
+                    <div class="hbw-sheet-date-box">
+                      <span id="sft-sheet-meta-label" class="hbw-sheet-date-label">Plan Year:</span>
+                      <span id="sft-sheet-meta-value" class="hbw-sheet-date-value">2026</span>
+                    </div>
+                  </header>
+
+                  <!-- Mode A Sheet View: Sinking Funds Table -->
+                  <div id="sft-sheet-sinking-view">
+                    <section class="hbw-sheet-summary sft-sheet-kpi-grid" aria-label="Sinking funds summary on sheet">
+                      <div class="hbw-sheet-kpi">
+                        <span>Total Target</span>
+                        <strong id="sft-sheet-total-target">$0.00</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Already Saved</span>
+                        <strong id="sft-sheet-total-saved">$0.00</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Monthly Deposit</span>
+                        <strong id="sft-sheet-monthly-deposit">$0.00</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Bi-Weekly Deposit</span>
+                        <strong id="sft-sheet-biweekly-deposit">$0.00</strong>
+                      </div>
+                    </section>
+
+                    <section class="hbw-sheet-block" aria-label="Sinking funds breakdown table">
+                      <h4 class="hbw-sheet-section-title">Sinking Fund Goals &amp; 20%&ndash;100% Milestones</h4>
+                      <table class="hbw-sheet-table sft-sheet-table">
+                        <thead>
+                          <tr>
+                            <th scope="col" class="sft-col-goal">Sinking Fund Goal</th>
+                            <th scope="col" class="sft-col-target">Target</th>
+                            <th scope="col" class="sft-col-saved">Saved</th>
+                            <th scope="col" class="sft-col-deposit">Monthly / Bi-Weekly</th>
+                            <th scope="col" class="sft-col-milestones">Milestones</th>
+                          </tr>
+                        </thead>
+                        <tbody id="sft-sheet-tbody"></tbody>
+                        <tfoot>
+                          <tr>
+                            <th scope="row">Total</th>
+                            <td id="sft-sheet-foot-target" class="hbw-num-cell">$0.00</td>
+                            <td id="sft-sheet-foot-saved" class="hbw-num-cell">$0.00</td>
+                            <td id="sft-sheet-foot-deposit" class="hbw-num-cell">$0.00 / $0.00</td>
+                            <td class="hbw-check-cell">20%&ndash;100%</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </section>
+                  </div>
+
+                  <!-- Mode B Sheet View: Visual Savings Challenge Grid -->
+                  <div id="sft-sheet-challenge-view" hidden>
+                    <section class="hbw-sheet-summary sft-challenge-meta-strip" aria-label="Savings challenge summary on sheet">
+                      <div class="hbw-sheet-kpi">
+                        <span>Challenge Target</span>
+                        <strong id="sft-sheet-ch-target">$1,500.00</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Total Boxes</span>
+                        <strong id="sft-sheet-ch-boxes">30 Boxes</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Date Started</span>
+                        <strong class="hbw-write-line">&nbsp;</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Date Completed</span>
+                        <strong class="hbw-write-line">&nbsp;</strong>
+                      </div>
+                    </section>
+
+                    <section class="hbw-sheet-block" aria-label="Visual savings challenge box grid">
+                      <div class="sft-grid-heading-row">
+                        <h4 class="hbw-sheet-section-title">Shade or Cross Off Each Box as You Save</h4>
+                        <span id="sft-sheet-ch-progress" class="sft-sheet-ch-progress">0 / 30 Saved ($0.00)</span>
+                      </div>
+                      <div id="sft-sheet-box-grid" class="sft-box-grid" data-cols="5"></div>
+                    </section>
+                  </div>
+
+                  <!-- Bottom Notes / Milestone Rewards Box -->
+                  <section class="hbw-sheet-notes" aria-label="Savings notes and milestone rewards">
+                    <h4 id="sft-sheet-notes-heading" class="hbw-sheet-section-title">Savings Notes &amp; Payday Reminders</h4>
+                    <div id="sft-sheet-notes-content" class="hbw-sheet-notes-box">
+                      <div class="hbw-note-line"></div>
+                      <div class="hbw-note-line"></div>
+                      <div class="hbw-note-line"></div>
+                    </div>
+                  </section>
+
+                  <footer class="hbw-sheet-footer">
+                    <span>householdexpensetools.com</span>
+                    <span>Print at 100% scale &bull; Ink-saver layout</span>
+                  </footer>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mobile Sticky Thumb-Bar (<900px) -->
+    <div class="hbw-mobile-bar" role="region" aria-label="Quick tracker actions">
+      <button type="button" id="sft-mobile-preview-btn" class="button button-secondary hbw-mobile-btn">
+        &#128065;&#65039; Preview Sheet
+      </button>
+      <button type="button" id="sft-mobile-download-btn" class="button button-primary hbw-mobile-btn">
+        &#11015;&#65039; Download PDF
+      </button>
+    </div>
+
+    <!-- Mobile Zoomable Preview Modal (Single-DOM Host — Zero Duplicate IDs) -->
+    <div
+      id="sft-preview-modal"
+      class="hbw-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sft-modal-title"
+      hidden
+    >
+      <div class="hbw-modal-backdrop" data-close-modal="true"></div>
+      <div class="hbw-modal-dialog">
+        <div class="hbw-modal-header">
+          <h3 id="sft-modal-title">Printable Sheet Preview</h3>
+          <div class="hbw-modal-controls">
+            <button type="button" id="sft-zoom-out" class="hbw-zoom-btn" aria-label="Zoom out">&minus;</button>
+            <span id="sft-zoom-level" class="hbw-zoom-level">100%</span>
+            <button type="button" id="sft-zoom-in" class="hbw-zoom-btn" aria-label="Zoom in">+</button>
+            <button type="button" id="sft-modal-close" class="hbw-modal-close" aria-label="Close preview">&times;</button>
+          </div>
+        </div>
+        <div id="sft-modal-body" class="hbw-modal-body">
+          <div id="sft-modal-zoom-stage" class="hbw-modal-zoom-stage">
+            <div id="sft-modal-sheet-host"></div>
+          </div>
+        </div>
+        <div class="hbw-modal-footer">
+          <button type="button" id="sft-modal-download-btn" class="button button-primary">
+            &#11015;&#65039; Download PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO-CONTENT-START -->
+    <section class="content-section">
+      <div class="narrow-container">
+        <h2>1. How to customize and print your sinking fund or savings challenge PDF</h2>
+        <p>
+          Set up your sheet in three quick steps so every upcoming bill or savings target has a clear
+          paper tracker on your fridge or inside a budget binder:
+        </p>
+        <ol>
+          <li>
+            <strong>Choose your tracker mode and paper size:</strong> Select
+            <em>Sinking Funds Planner</em> to calculate monthly and bi-weekly deposits across multiple
+            goals, or switch to <em>Visual Challenge Grid</em> to divide one target across 12 to 100
+            boxes. Pick US Letter or A4 paper, your currency symbol, and the target year.
+          </li>
+          <li>
+            <strong>Enter your real numbers:</strong> Add your sinking fund targets, current saved
+            balances, and months remaining—or set a custom challenge goal, fill pattern, and any
+            boxes already completed. Click <em>Clear / Start Blank</em> if you want empty lines to fill
+            in by hand.
+          </li>
+          <li>
+            <strong>Download and print at 100% scale:</strong> Click <em>Download Printable PDF</em>
+            and print on standard copy paper using black-and-white &ldquo;Draft&rdquo; mode at
+            <strong>100% scale</strong> (not &ldquo;Fit to Page&rdquo;) so the 12.7 mm margins stay
+            sharp and every checkbox or grid box prints cleanly.
+          </li>
+        </ol>
+        <p>
+          Separating planned irregular costs—such as car repairs, semi-annual insurance bills, and
+          holiday travel—from your emergency fund keeps routine expenses off high-interest credit
+          cards. Shading a box or checking off a 20% milestone row after each payday transfer turns a
+          slow savings goal into visible weekly progress.
+        </p>
+
+        <h2>2. Sinking Funds Planner vs. Visual Challenge Grid: Which sheet should you print?</h2>
+        <p>
+          Both layouts generate ink-saver black-and-white vector PDFs, but each solves a different
+          household saving habit:
+        </p>
+
+        <div class="tp-table-wrap">
+          <table class="tp-benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Sinking Funds Planner</th>
+                <th scope="col">Visual Challenge Grid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Best for</strong></td>
+                <td>3 to 10 separate upcoming bills with known due dates</td>
+                <td>One big savings goal (emergency fund, vacation, or $5k/$10k challenge)</td>
+              </tr>
+              <tr>
+                <td><strong>Built-in math</strong></td>
+                <td>Calculates exact Monthly and Bi-Weekly (&times; 12 &divide; 26) deposits per fund</td>
+                <td>Splits your target across 12&ndash;100 boxes with exact 100% remainder rounding</td>
+              </tr>
+              <tr>
+                <td><strong>Paper tracking style</strong></td>
+                <td>5-column table with 5 milestone checkboxes (20% to 100%) per goal</td>
+                <td>Single-page numbered grid of boxes to color, shade, or cross off</td>
+              </tr>
+              <tr>
+                <td><strong>Paycheck fit</strong></td>
+                <td>Ideal for automated monthly or bi-weekly bank sub-account transfers</td>
+                <td>Ideal for flexible deposits whenever extra cash or payday money arrives</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Worked sinking fund &amp; savings challenge examples</h2>
+        <p>
+          <strong>Example A — Four household sinking funds ($6,400 total target):</strong> Suppose a
+          household tracks four upcoming expenses in 2026: Car Repair &amp; Maintenance ($1,200
+          target, $200 saved, 6 months left = <strong>$166.67/mo</strong> or
+          <strong>$76.92 bi-weekly</strong>), Holiday &amp; Gift Fund ($900 target, $150 saved,
+          6 months = <strong>$125.00/mo</strong> or <strong>$57.69 bi-weekly</strong>), Annual
+          Insurance &amp; Taxes ($1,800 target, $600 saved, 8 months = <strong>$150.00/mo</strong> or
+          <strong>$69.23 bi-weekly</strong>), and Emergency Buffer ($2,500 target, $500 saved,
+          10 months = <strong>$200.00/mo</strong> or <strong>$92.31 bi-weekly</strong>). Across all
+          four goals, $5,050 remains to save—requiring <strong>$641.67 per month</strong> or
+          <strong>$296.15 every two weeks</strong>.
+        </p>
+        <p>
+          <strong>Example B — Custom 30-box vs. 100-box progressive savings grid:</strong> If you
+          divide a <strong>$1,500</strong> emergency starter goal into <strong>30 equal boxes</strong>,
+          each box equals <strong>$50.00</strong>—completing 15 boxes reaches $750 (50%). If you
+          prefer the classic <strong>100-envelope progressive challenge</strong>, boxes #1 through
+          #100 step up by $1 per box to total exactly <strong>$5,050</strong>, or you can enter a
+          custom target such as <strong>$10,000</strong> and let the generator scale all 100 boxes
+          with exact remainder rounding on box #100.
+        </p>
+
+        <h2>4. US Letter vs. A4 paper sizes &amp; popular savings challenge presets</h2>
+        <p>
+          Matching your PDF page format to your printer tray prevents clipped borders. Use the
+          reference guide below for printer setup and common household challenge targets:
+        </p>
+
+        <div class="tp-table-wrap">
+          <table class="tp-benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col">Specification / Preset</th>
+                <th scope="col">US Standard</th>
+                <th scope="col">Global / International Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Paper dimensions</strong></td>
+                <td>US Letter (8.5&Prime; &times; 11&Prime; / 215.9 &times; 279.4 mm)</td>
+                <td>A4 (8.27&Prime; &times; 11.69&Prime; / 210 &times; 297 mm)</td>
+              </tr>
+              <tr>
+                <td><strong>Printer margins &amp; scale</strong></td>
+                <td>12.7 mm (0.5&Prime;) safe margin, 100% scale, B&amp;W Draft</td>
+                <td>12.7 mm (0.5&Prime;) safe margin, 100% scale, B&amp;W Draft</td>
+              </tr>
+              <tr>
+                <td><strong>Starter &amp; 30-box presets</strong></td>
+                <td>$500 (20 &times; $25) or $1,500 (30 &times; $50)</td>
+                <td>&pound;500 / &euro;1,000 / &#8377;30,000 across 20 to 30 boxes</td>
+              </tr>
+              <tr>
+                <td><strong>100-box challenge targets</strong></td>
+                <td>$5,050 classic (1&ndash;100) or $10,000 custom 100-box grid</td>
+                <td>&pound;5,050 / &euro;5,000 / &#8377;1,00,000 on 1-page 10 &times; 10 grid</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Privacy, browser storage &amp; financial planning disclaimer</h2>
+        <p>
+          Your goals, amounts, and challenge settings stay strictly inside your own browser using
+          local storage (<code>sft_savings_tracker_v1</code>) and client-side <code>jsPDF</code>
+          rendering—nothing is transmitted to a server. Never enter bank account numbers, routing
+          codes, card details, or passwords into any worksheet field.
+        </p>
+        <p>
+          Currency options change the display symbol only and do not convert exchange rates. This
+          tracker is a personal budgeting and visual organization tool only—it does not provide
+          investment advice, tax guidance, certified financial planning, or an official bank ledger.
+        </p>
+        <p>
+          <strong>Related printable household sheets:</strong> Assign your monthly income with the
+          <a href="../monthly-budget-worksheet-maker/">Monthly Budget Worksheet Maker</a>, track
+          due dates and autopay bills using the
+          <a href="../monthly-bill-tracker/">Monthly Bill Tracker</a>, or divide shared roommate and
+          partner expenses with the
+          <a href="../household-expense-split-sheet/">Household Expense Split Sheet</a>.
+        </p>
+
+        <div class="section-header tp-faq-header">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 id="faq-heading">6. Sinking Funds &amp; Savings Challenge Tracker FAQs</h2>
+          <p>Practical answers on sinking fund formulas, bi-weekly paychecks, 100-envelope math, and safe paper tracking.</p>
+        </div>
+
+        <div class="faq-list feature-grid tp-faq-list">
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How do you calculate a monthly and bi-weekly sinking fund deposit?</summary>
+              <p>Subtract what you have already saved from your target goal, then divide by the number of months until the expense is due: Monthly Deposit = (Target Amount &minus; Already Saved) &divide; Months. To match a 26-paycheck year, multiply the monthly deposit by 12 and divide by 26 for your bi-weekly deposit.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>What is the difference between a sinking fund and an emergency fund?</summary>
+              <p>A sinking fund covers known upcoming expenses with a clear price and timeline, such as car maintenance, annual insurance renewals, or holiday gifts. An emergency fund is reserved strictly for unexpected shocks like sudden job loss, urgent medical bills, or major home repairs.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How much money does the 100 envelope savings challenge save?</summary>
+              <p>In the classic 100-envelope challenge where boxes are numbered 1 through 100, completing all 100 boxes saves $5,050. Using the Visual Challenge Grid mode in this tool, you can also divide any custom target—such as $1,000, $1,500, $5,000, or $10,000—across 12 to 100 boxes.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How long does the 100 envelope challenge take, and can I do it bi-weekly?</summary>
+              <p>Filling one box a day takes 100 days (just over three months), while filling two boxes each Friday finishes in 50 weeks. If you get paid every two weeks, pick a 25-box or 30-box grid and shade one box per paycheck so the pace matches your real cash flow.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>What is one downside of keeping physical cash envelopes, and how do I use a printed tracker with a bank account?</summary>
+              <p>Storing large stacks of physical cash at home carries theft or loss risk and earns zero bank interest. Instead, transfer each deposit into a separate high-yield savings account or sub-account, then shade or cross off the matching box on your printed fridge sheet.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Can I print this savings tracker on both US Letter and A4 paper in my local currency?</summary>
+              <p>Yes. Switch between US Letter (8.5 &times; 11 inches) and A4 (210 &times; 297 mm) in the top bar, and select from 7 currency symbols ($ USD, C$ CAD, &pound; GBP, A$ AUD, &euro; EUR, &#8377; INR, or &yen; JPY) before downloading your crisp black-and-white vector PDF.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- SEO-CONTENT-END -->
+  </main>
+
+  <footer class="section site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Household Expense Tools</p>
+        <p class="footer-text">
+          Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../../about/">About</a>
+        <a href="../">Tools</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../faq/">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Household Expense Tools. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="../../assets/js/app.js" defer></script>
+  <script src="../../assets/js/sinking-funds-savings-tracker.js" defer></script>
+</body>
+</html>
