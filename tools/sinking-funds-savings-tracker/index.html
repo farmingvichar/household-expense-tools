@@ -432,12 +432,12 @@
                 </div>
               </form>
 
-              <!-- Mode A Row Template (Max 2 Inputs Per Mobile Line, Zero Floating Suffixes) -->
+             <!-- Mode A Row Template (Max 2 Inputs Per Mobile Line, Zero Floating Suffixes) -->
               <template id="sft-goal-row-tpl">
                 <div class="hbw-row sft-goal-row">
                   <div class="sft-goal-line sft-goal-line-1">
                     <div class="sft-mini-field sft-goal-name-wrap">
-                      <label class="sft-mini-label">Goal Name</label>
+                      <span class="sft-mini-label" aria-hidden="true">Goal Name</span>
                       <input
                         type="text"
                         class="sft-goal-name"
@@ -451,7 +451,7 @@
 
                   <div class="sft-goal-line sft-goal-line-2">
                     <div class="sft-mini-field">
-                      <label class="sft-mini-label">Target</label>
+                      <span class="sft-mini-label" aria-hidden="true">Target</span>
                       <input
                         type="number"
                         class="sft-goal-target"
@@ -463,7 +463,7 @@
                       />
                     </div>
                     <div class="sft-mini-field">
-                      <label class="sft-mini-label">Already Saved</label>
+                      <span class="sft-mini-label" aria-hidden="true">Already Saved</span>
                       <input
                         type="number"
                         class="sft-goal-saved"
@@ -478,7 +478,7 @@
 
                   <div class="sft-goal-line sft-goal-line-3">
                     <div class="sft-mini-field">
-                      <label class="sft-mini-label">Months</label>
+                      <span class="sft-mini-label" aria-hidden="true">Months</span>
                       <input
                         type="number"
                         class="sft-goal-months"
@@ -491,7 +491,7 @@
                       />
                     </div>
                     <div class="sft-mini-field sft-goal-deposit-wrap">
-                      <span class="sft-mini-label">Monthly / Bi-Weekly</span>
+                      <span class="sft-mini-label" aria-hidden="true">Monthly / Bi-Weekly</span>
                       <output class="sft-goal-deposit-pill" aria-live="polite">$0.00 / $0.00</output>
                     </div>
                   </div>
@@ -746,9 +746,9 @@
           6 months = <strong>$125.00/mo</strong> or <strong>$57.69 bi-weekly</strong>), Annual
           Insurance &amp; Taxes ($1,800 target, $600 saved, 8 months = <strong>$150.00/mo</strong> or
           <strong>$69.23 bi-weekly</strong>), and Emergency Buffer ($2,500 target, $500 saved,
-          10 months = <strong>$200.00/mo</strong> or <strong>$92.31 bi-weekly</strong>). Across all
-          four goals, $5,050 remains to save—requiring <strong>$641.67 per month</strong> or
-          <strong>$296.15 every two weeks</strong>.
+                    10 months = <strong>$200.00/mo</strong> or <strong>$92.31 bi-weekly</strong>). Across all
+          four goals, $4,950 remains to save ($6,400 target minus $1,450 already saved)—requiring
+          <strong>$641.67 per month</strong> or <strong>$296.15 every two weeks</strong>.
         </p>
         <p>
           <strong>Example B — Custom 30-box vs. 100-box progressive savings grid:</strong> If you
