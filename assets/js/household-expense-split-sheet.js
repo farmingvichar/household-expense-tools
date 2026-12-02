@@ -485,6 +485,7 @@
       mobileDownloadBtn: document.getElementById("hes-mobile-download-btn"),
       modal: document.getElementById("hes-preview-modal"),
       modalZoomStage: document.getElementById("hes-modal-zoom-stage"),
+      modalSheetHost: document.getElementById("hes-modal-sheet-host"),
       modalCloseBtn: document.getElementById("hes-modal-close"),
       modalDownloadBtn: document.getElementById("hes-modal-download-btn"),
       zoomOutBtn: document.getElementById("hes-zoom-out"),
@@ -492,6 +493,7 @@
       zoomLevelOut: document.getElementById("hes-zoom-level")
     };
 
+    const desktopPaperStage = el.paperSheet ? el.paperSheet.parentElement : null;
     let state = loadState();
     let modalZoom = 1;
     let lastFocusedBeforeModal = null;
@@ -687,271 +689,295 @@
       return lines;
     }
 
-    function syncModalPreviewIfOpen() {
-      if (el.modal.hidden) {
-        return;
-      }
-      const clone = el.paperSheet.cloneNode(true);
-      clone.removeAttribute("id");
-      clone.querySelectorAll("[id]").forEach((node) => {
-        node.removeAttribute("id");
-      });
-
-      const clonedPaymentBar = clone.querySelector(".hes-sheet-payment-bar");
-      if (clonedPaymentBar) {
-        const hasPaymentNote = Boolean(state.paymentNote.trim());
-        clonedPaymentBar.hidden = !hasPaymentNote;
-        clonedPaymentBar.style.display = hasPaymentNote ? "flex" : "none";
-      }
-
-      el.modalZoomStage.innerHTML = "";
-      el.modalZoomStage.appendChild(clone);
-      applyModalZoom();
-    }
-
     function updateOutputs() {
       const model = computeSplitModel(state);
       const sym = state.currency;
 
-      // 1. Custom Share % Badge & Warning Guard
+      // 1. Custom Share % Badge & Warning Guard (Null-Safe)
       if (model.isCustomMode) {
-        el.shareTotalBadge.hidden = false;
-        el.shareTotalBadge.style.display = "inline-flex";
-        el.shareTotalBadge.textContent = "Total Share: " + formatPct(model.rawPctSum) + "%";
-        el.shareTotalBadge.classList.toggle("is-valid", model.isPctValid);
-        el.shareTotalBadge.classList.toggle("is-invalid", !model.isPctValid);
+        if (el.shareTotalBadge) {
+          el.shareTotalBadge.hidden = false;
+          el.shareTotalBadge.style.display = "inline-flex";
+          el.shareTotalBadge.textContent = "Total Share: " + formatPct(model.rawPctSum) + "%";
+          el.shareTotalBadge.classList.toggle("is-valid", model.isPctValid);
+          el.shareTotalBadge.classList.toggle("is-invalid", !model.isPctValid);
+        }
 
-        el.shareWarning.hidden = model.isPctValid;
-        el.shareWarning.style.display = model.isPctValid ? "none" : "block";
-        if (!model.isPctValid) {
-          const diff = roundMoney(100 - model.rawPctSum);
-          const diffText =
-            diff > 0
-              ? "Add " + formatPct(diff) + "% more to reach 100%."
-              : "Reduce by " + formatPct(Math.abs(diff)) + "% to reach 100%.";
-          el.shareWarning.textContent =
-            "Custom shares currently total " +
-            formatPct(model.rawPctSum) +
-            "%. " +
-            diffText +
-            " Settlement math and PDF export require exactly 100%.";
+        if (el.shareWarning) {
+          el.shareWarning.hidden = model.isPctValid;
+          el.shareWarning.style.display = model.isPctValid ? "none" : "block";
+          if (!model.isPctValid) {
+            const diff = roundMoney(100 - model.rawPctSum);
+            const diffText =
+              diff > 0
+                ? "Add " + formatPct(diff) + "% more to reach 100%."
+                : "Reduce by " + formatPct(Math.abs(diff)) + "% to reach 100%.";
+            el.shareWarning.textContent =
+              "Custom shares currently total " +
+              formatPct(model.rawPctSum) +
+              "%. " +
+              diffText +
+              " Settlement math and PDF export require exactly 100%.";
+          }
         }
       } else {
-        el.shareTotalBadge.hidden = true;
-        el.shareTotalBadge.style.display = "none";
-        el.shareWarning.hidden = true;
-        el.shareWarning.style.display = "none";
+        if (el.shareTotalBadge) {
+          el.shareTotalBadge.hidden = true;
+          el.shareTotalBadge.style.display = "none";
+        }
+        if (el.shareWarning) {
+          el.shareWarning.hidden = true;
+          el.shareWarning.style.display = "none";
+        }
       }
 
       // 2. Left Builder Summary Bar
-      el.totalExpensesOut.textContent = formatMoney(model.totalExpenses, sym, false);
-      el.totalPaidUpfrontOut.textContent = formatMoney(model.totalUpfront, sym, false);
-      el.totalUnpaidOut.textContent = formatMoney(model.totalUnpaid, sym, false);
+      if (el.totalExpensesOut) {
+        el.totalExpensesOut.textContent = formatMoney(model.totalExpenses, sym, false);
+      }
+      if (el.totalPaidUpfrontOut) {
+        el.totalPaidUpfrontOut.textContent = formatMoney(model.totalUpfront, sym, false);
+      }
+      if (el.totalUnpaidOut) {
+        el.totalUnpaidOut.textContent = formatMoney(model.totalUnpaid, sym, false);
+      }
 
       // 3. Left Builder Live Shares & Who Owes Whom Card
-      el.liveSharesList.innerHTML = "";
-      model.memberStats.forEach((ms) => {
-        const li = document.createElement("li");
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = ms.name + " (" + formatPct(ms.displayPct) + "%)";
+      if (el.liveSharesList) {
+        el.liveSharesList.innerHTML = "";
+        model.memberStats.forEach((ms) => {
+          const li = document.createElement("li");
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = ms.name + " (" + formatPct(ms.displayPct) + "%)";
 
-        const valSpan = document.createElement("span");
-        if (!model.isPctValid) {
-          valSpan.className = "hes-bal-settled";
-          valSpan.textContent = "Fix % to 100%";
-        } else {
-          valSpan.textContent = formatMoney(ms.fairShare, sym, false);
-          if (ms.netBalance > 0.004) {
-            valSpan.className = "hes-bal-pos";
-          } else if (ms.netBalance < -0.004) {
-            valSpan.className = "hes-bal-neg";
-          } else {
+          const valSpan = document.createElement("span");
+          if (!model.isPctValid) {
             valSpan.className = "hes-bal-settled";
-          }
-        }
-
-        li.appendChild(nameSpan);
-        li.appendChild(valSpan);
-        el.liveSharesList.appendChild(li);
-      });
-
-      const settlementLines = buildSettlementLines(model, sym, false);
-      el.liveSettlementsList.innerHTML = "";
-      settlementLines.forEach((lineText) => {
-        const li = document.createElement("li");
-        li.textContent = lineText;
-        el.liveSettlementsList.appendChild(li);
-      });
-
-      // 4. Right WYSIWYG Paper Preview Header & Payment Bar
-      const displayTitle = state.title.trim() || "Shared Household Expense Split";
-      el.sheetTitle.textContent = displayTitle;
-      el.sheetSubtitle.textContent = model.isCustomMode
-        ? "Custom Share (%) Split Worksheet"
-        : "Equal Split Worksheet";
-      el.sheetPeriod.textContent = state.month + " " + sanitizeYear(state.year);
-
-      const paymentNoteTrimmed = state.paymentNote.trim();
-      el.sheetPaymentBar.hidden = !paymentNoteTrimmed;
-      el.sheetPaymentBar.style.display = paymentNoteTrimmed ? "flex" : "none";
-      el.sheetPaymentText.textContent = paymentNoteTrimmed;
-
-      // Sheet KPIs
-      el.sheetTotal.textContent = formatMoney(model.totalExpenses, sym, false);
-      el.sheetUpfront.textContent = formatMoney(model.totalUpfront, sym, false);
-      el.sheetDirect.textContent = formatMoney(model.totalUnpaid, sym, false);
-      el.sheetMemberCount.textContent = String(state.members.length);
-
-      // 5. Paper Preview: Member Breakdown & Settlement Table
-      el.sheetMembersTbody.innerHTML = "";
-      model.memberStats.forEach((ms) => {
-        const tr = document.createElement("tr");
-
-        const tdName = document.createElement("td");
-        tdName.textContent = ms.name;
-
-        const tdPct = document.createElement("td");
-        tdPct.className = "hes-pct-cell";
-        tdPct.textContent = formatPct(ms.displayPct) + "%";
-
-        const tdFair = document.createElement("td");
-        tdFair.className = "hbw-num-cell";
-        tdFair.textContent = model.isPctValid ? formatMoney(ms.fairShare, sym, false) : "\u2014";
-
-        const tdPaid = document.createElement("td");
-        tdPaid.className = "hbw-num-cell";
-        tdPaid.textContent = formatMoney(ms.alreadyPaid, sym, false);
-
-        const tdNet = document.createElement("td");
-        tdNet.className = "hes-net-cell";
-        tdNet.textContent = model.isPctValid ? formatNetLabel(ms.netBalance, sym, false) : "Fix % to 100%";
-
-        tr.appendChild(tdName);
-        tr.appendChild(tdPct);
-        tr.appendChild(tdFair);
-        tr.appendChild(tdPaid);
-        tr.appendChild(tdNet);
-        el.sheetMembersTbody.appendChild(tr);
-      });
-
-      // Paper Preview: Who Owes Whom Box
-      el.sheetSettlementList.innerHTML = "";
-      settlementLines.forEach((lineText) => {
-        const li = document.createElement("li");
-        li.textContent = "\u2022 " + lineText;
-        el.sheetSettlementList.appendChild(li);
-      });
-
-      // 6. Paper Preview: Itemized Shared Bills Table
-      el.sheetExpensesTbody.innerHTML = "";
-      if (state.expenses.length === 0) {
-        for (let i = 0; i < 6; i += 1) {
-          const tr = document.createElement("tr");
-          const tdItem = document.createElement("td");
-          tdItem.innerHTML = "&nbsp;";
-          const tdSplit = document.createElement("td");
-          tdSplit.className = "hes-split-cell";
-          tdSplit.innerHTML = "&nbsp;";
-          const tdPaid = document.createElement("td");
-          tdPaid.className = "hes-paidby-cell";
-          tdPaid.innerHTML = "&nbsp;";
-          const tdCost = document.createElement("td");
-          tdCost.className = "hbw-num-cell";
-          tdCost.innerHTML = "&nbsp;";
-          const tdShare = document.createElement("td");
-          tdShare.className = "hbw-num-cell";
-          tdShare.innerHTML = "&nbsp;";
-
-          tr.appendChild(tdItem);
-          tr.appendChild(tdSplit);
-          tr.appendChild(tdPaid);
-          tr.appendChild(tdCost);
-          tr.appendChild(tdShare);
-          el.sheetExpensesTbody.appendChild(tr);
-        }
-      } else {
-        model.expenseRows.forEach((row) => {
-          const tr = document.createElement("tr");
-
-          const tdItem = document.createElement("td");
-          tdItem.textContent = row.name;
-
-          const tdSplit = document.createElement("td");
-          tdSplit.className = "hes-split-cell";
-          const tag = document.createElement("span");
-          tag.className = "hes-split-tag";
-          tag.textContent = row.splitLabel;
-          tdSplit.appendChild(tag);
-
-          const tdPaid = document.createElement("td");
-          tdPaid.className = "hes-paidby-cell";
-          tdPaid.textContent = row.paidByName;
-
-          const tdCost = document.createElement("td");
-          tdCost.className = "hbw-num-cell";
-          tdCost.textContent = formatMoney(row.cost, sym, false);
-
-          const tdShare = document.createElement("td");
-          tdShare.className = "hbw-num-cell";
-          if (row.isCustomForRow) {
-            tdShare.textContent = model.isPctValid ? "By Share %" : "\u2014";
+            valSpan.textContent = "Fix % to 100%";
           } else {
-            tdShare.textContent = formatMoney(row.equalPerPerson, sym, false) + " ea";
+            valSpan.textContent = formatMoney(ms.fairShare, sym, false);
+            if (ms.netBalance > 0.004) {
+              valSpan.className = "hes-bal-pos";
+            } else if (ms.netBalance < -0.004) {
+              valSpan.className = "hes-bal-neg";
+            } else {
+              valSpan.className = "hes-bal-settled";
+            }
           }
 
-          tr.appendChild(tdItem);
-          tr.appendChild(tdSplit);
-          tr.appendChild(tdPaid);
-          tr.appendChild(tdCost);
-          tr.appendChild(tdShare);
-          el.sheetExpensesTbody.appendChild(tr);
+          li.appendChild(nameSpan);
+          li.appendChild(valSpan);
+          el.liveSharesList.appendChild(li);
         });
       }
 
-      el.sheetExpensesTotal.textContent =
-        state.expenses.length === 0 ? "\u00A0" : formatMoney(model.totalExpenses, sym, false);
+      const settlementLines = buildSettlementLines(model, sym, false);
+      if (el.liveSettlementsList) {
+        el.liveSettlementsList.innerHTML = "";
+        settlementLines.forEach((lineText) => {
+          const li = document.createElement("li");
+          li.textContent = lineText;
+          el.liveSettlementsList.appendChild(li);
+        });
+      }
 
-      // 7. Paper Preview: Settlement Check-Off Grid
-      el.sheetSignoffList.innerHTML = "";
-      model.memberStats.forEach((ms) => {
-        const item = document.createElement("div");
-        item.className = "hes-signoff-item";
+      // 4. Single Live WYSIWYG Paper Preview Header & Payment Bar
+      const displayTitle = state.title.trim() || "Shared Household Expense Split";
+      if (el.sheetTitle) {
+        el.sheetTitle.textContent = displayTitle;
+      }
+      if (el.sheetSubtitle) {
+        el.sheetSubtitle.textContent = model.isCustomMode
+          ? "Custom Share (%) Split Worksheet"
+          : "Equal Split Worksheet";
+      }
+      if (el.sheetPeriod) {
+        el.sheetPeriod.textContent = state.month + " " + sanitizeYear(state.year);
+      }
 
-        const check = document.createElement("span");
-        check.className = "hes-signoff-check";
-        check.textContent = "\u2610";
+      const paymentNoteTrimmed = state.paymentNote.trim();
+      if (el.sheetPaymentBar) {
+        el.sheetPaymentBar.hidden = !paymentNoteTrimmed;
+        el.sheetPaymentBar.style.display = paymentNoteTrimmed ? "flex" : "none";
+      }
+      if (el.sheetPaymentText) {
+        el.sheetPaymentText.textContent = paymentNoteTrimmed;
+      }
 
-        const nameSpan = document.createElement("span");
-        nameSpan.className = "hes-signoff-name";
-        nameSpan.textContent = ms.name + ":";
+      // Sheet KPIs
+      if (el.sheetTotal) {
+        el.sheetTotal.textContent = formatMoney(model.totalExpenses, sym, false);
+      }
+      if (el.sheetUpfront) {
+        el.sheetUpfront.textContent = formatMoney(model.totalUpfront, sym, false);
+      }
+      if (el.sheetDirect) {
+        el.sheetDirect.textContent = formatMoney(model.totalUnpaid, sym, false);
+      }
+      if (el.sheetMemberCount) {
+        el.sheetMemberCount.textContent = String(state.members.length);
+      }
 
-        const line = document.createElement("span");
-        line.className = "hes-signoff-line";
-        line.textContent = "Initials / Date";
+      // 5. Paper Preview: Member Breakdown & Settlement Table
+      if (el.sheetMembersTbody) {
+        el.sheetMembersTbody.innerHTML = "";
+        model.memberStats.forEach((ms) => {
+          const tr = document.createElement("tr");
 
-        item.appendChild(check);
-        item.appendChild(nameSpan);
-        item.appendChild(line);
-        el.sheetSignoffList.appendChild(item);
-      });
+          const tdName = document.createElement("td");
+          tdName.textContent = ms.name;
 
-      // 8. Paper Preview: Household Notes Box
-      el.sheetNotesContent.innerHTML = "";
-      const notesTrimmed = state.notes.trim();
-      if (notesTrimmed) {
-        const p = document.createElement("p");
-        p.className = "hbw-sheet-notes-text";
-        p.textContent = notesTrimmed;
-        el.sheetNotesContent.appendChild(p);
-      } else {
-        for (let i = 0; i < 3; i += 1) {
-          const line = document.createElement("div");
-          line.className = "hbw-note-line";
-          el.sheetNotesContent.appendChild(line);
+          const tdPct = document.createElement("td");
+          tdPct.className = "hes-pct-cell";
+          tdPct.textContent = formatPct(ms.displayPct) + "%";
+
+          const tdFair = document.createElement("td");
+          tdFair.className = "hbw-num-cell";
+          tdFair.textContent = model.isPctValid ? formatMoney(ms.fairShare, sym, false) : "\u2014";
+
+          const tdPaid = document.createElement("td");
+          tdPaid.className = "hbw-num-cell";
+          tdPaid.textContent = formatMoney(ms.alreadyPaid, sym, false);
+
+          const tdNet = document.createElement("td");
+          tdNet.className = "hes-net-cell";
+          tdNet.textContent = model.isPctValid ? formatNetLabel(ms.netBalance, sym, false) : "Fix % to 100%";
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdPct);
+          tr.appendChild(tdFair);
+          tr.appendChild(tdPaid);
+          tr.appendChild(tdNet);
+          el.sheetMembersTbody.appendChild(tr);
+        });
+      }
+
+      // Paper Preview: Who Owes Whom Box
+      if (el.sheetSettlementList) {
+        el.sheetSettlementList.innerHTML = "";
+        settlementLines.forEach((lineText) => {
+          const li = document.createElement("li");
+          li.textContent = "\u2022 " + lineText;
+          el.sheetSettlementList.appendChild(li);
+        });
+      }
+
+      // 6. Paper Preview: Itemized Shared Bills Table
+      if (el.sheetExpensesTbody) {
+        el.sheetExpensesTbody.innerHTML = "";
+        if (state.expenses.length === 0) {
+          for (let i = 0; i < 6; i += 1) {
+            const tr = document.createElement("tr");
+            const tdItem = document.createElement("td");
+            tdItem.innerHTML = "&nbsp;";
+            const tdSplit = document.createElement("td");
+            tdSplit.className = "hes-split-cell";
+            tdSplit.innerHTML = "&nbsp;";
+            const tdPaid = document.createElement("td");
+            tdPaid.className = "hes-paidby-cell";
+            tdPaid.innerHTML = "&nbsp;";
+            const tdCost = document.createElement("td");
+            tdCost.className = "hbw-num-cell";
+            tdCost.innerHTML = "&nbsp;";
+            const tdShare = document.createElement("td");
+            tdShare.className = "hbw-num-cell";
+            tdShare.innerHTML = "&nbsp;";
+
+            tr.appendChild(tdItem);
+            tr.appendChild(tdSplit);
+            tr.appendChild(tdPaid);
+            tr.appendChild(tdCost);
+            tr.appendChild(tdShare);
+            el.sheetExpensesTbody.appendChild(tr);
+          }
+        } else {
+          model.expenseRows.forEach((row) => {
+            const tr = document.createElement("tr");
+
+            const tdItem = document.createElement("td");
+            tdItem.textContent = row.name;
+
+            const tdSplit = document.createElement("td");
+            tdSplit.className = "hes-split-cell";
+            const tag = document.createElement("span");
+            tag.className = "hes-split-tag";
+            tag.textContent = row.splitLabel;
+            tdSplit.appendChild(tag);
+
+            const tdPaid = document.createElement("td");
+            tdPaid.className = "hes-paidby-cell";
+            tdPaid.textContent = row.paidByName;
+
+            const tdCost = document.createElement("td");
+            tdCost.className = "hbw-num-cell";
+            tdCost.textContent = formatMoney(row.cost, sym, false);
+
+            const tdShare = document.createElement("td");
+            tdShare.className = "hbw-num-cell";
+            if (row.isCustomForRow) {
+              tdShare.textContent = model.isPctValid ? "By Share %" : "\u2014";
+            } else {
+              tdShare.textContent = formatMoney(row.equalPerPerson, sym, false) + " ea";
+            }
+
+            tr.appendChild(tdItem);
+            tr.appendChild(tdSplit);
+            tr.appendChild(tdPaid);
+            tr.appendChild(tdCost);
+            tr.appendChild(tdShare);
+            el.sheetExpensesTbody.appendChild(tr);
+          });
         }
       }
 
-      syncModalPreviewIfOpen();
+      if (el.sheetExpensesTotal) {
+        el.sheetExpensesTotal.textContent =
+          state.expenses.length === 0 ? "\u00A0" : formatMoney(model.totalExpenses, sym, false);
+      }
+
+      // 7. Paper Preview: Settlement Check-Off Grid
+      if (el.sheetSignoffList) {
+        el.sheetSignoffList.innerHTML = "";
+        model.memberStats.forEach((ms) => {
+          const item = document.createElement("div");
+          item.className = "hes-signoff-item";
+
+          const check = document.createElement("span");
+          check.className = "hes-signoff-check";
+          check.textContent = "\u2610";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "hes-signoff-name";
+          nameSpan.textContent = ms.name + ":";
+
+          const line = document.createElement("span");
+          line.className = "hes-signoff-line";
+          line.textContent = "Initials / Date";
+
+          item.appendChild(check);
+          item.appendChild(nameSpan);
+          item.appendChild(line);
+          el.sheetSignoffList.appendChild(item);
+        });
+      }
+
+      // 8. Paper Preview: Household Notes Box
+      if (el.sheetNotesContent) {
+        el.sheetNotesContent.innerHTML = "";
+        const notesTrimmed = state.notes.trim();
+        if (notesTrimmed) {
+          const p = document.createElement("p");
+          p.className = "hbw-sheet-notes-text";
+          p.textContent = notesTrimmed;
+          el.sheetNotesContent.appendChild(p);
+        } else {
+          for (let i = 0; i < 3; i += 1) {
+            const line = document.createElement("div");
+            line.className = "hbw-note-line";
+            el.sheetNotesContent.appendChild(line);
+          }
+        }
+      }
     }
 
     function persistAndRefresh() {
@@ -960,7 +986,7 @@
     }
 
     // ----------------------------------------------------------------------
-    // Mobile Preview Modal Controls (100dvh)
+    // Single-DOM Mobile Preview Modal Controls (Moves Live #hes-paper-sheet)
     // ----------------------------------------------------------------------
     function applyModalZoom() {
       el.modalZoomStage.style.transformOrigin = modalZoom < 1 ? "top center" : "top left";
@@ -974,15 +1000,23 @@
     function openPreviewModal() {
       lastFocusedBeforeModal = document.activeElement;
       modalZoom = 1;
+      updateOutputs();
+      const modalHost = el.modalSheetHost || el.modalZoomStage;
+      if (modalHost && el.paperSheet) {
+        modalHost.appendChild(el.paperSheet);
+      }
       el.modal.hidden = false;
       document.body.style.overflow = "hidden";
-      syncModalPreviewIfOpen();
+      applyModalZoom();
       el.modalCloseBtn.focus();
     }
 
     function closePreviewModal() {
       if (el.modal.hidden) {
         return;
+      }
+      if (desktopPaperStage && el.paperSheet) {
+        desktopPaperStage.appendChild(el.paperSheet);
       }
       el.modal.hidden = true;
       document.body.style.overflow = "";
