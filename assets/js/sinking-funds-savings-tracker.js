@@ -132,7 +132,7 @@
     return prefix + formatNumber(safe, false);
   }
 
-  function sanitizeFilename(title, fallbackName) {
+    function sanitizeFilename(title, fallbackName) {
     const base = String(title || "")
       .trim()
       .replace(/[^a-zA-Z0-9\s-_]/g, "")
@@ -141,6 +141,18 @@
       .replace(/^-|-$/g, "");
     return (base || fallbackName) + ".pdf";
   }
+
+  function sanitizePdfText(raw) {
+    return String(raw || "")
+      .replace(/\u20B9/g, "INR ")
+      .replace(/\u20AC/g, "EUR ")
+      .replace(/\u00A5/g, "JPY ")
+      .replace(/[\u2013\u2014]/g, "-")
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/\u2022/g, "-");
+  }
+
 
   function normalizeGoals(rows) {
     if (!Array.isArray(rows)) {
@@ -881,7 +893,7 @@
       doc.setFillColor(255, 255, 255);
       doc.rect(margin, notesBoxY, printableWidth, boxHeight, "FD");
 
-      const notesTrimmed = String(notesRaw || "").trim();
+   const notesTrimmed = sanitizePdfText(notesRaw).trim();
       if (notesTrimmed) {
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9);
@@ -912,10 +924,16 @@
       let cursorY = margin;
 
       // 1. Header
+      const safeTitleA = sanitizePdfText(displayTitle);
+      let titleSizeA = 16;
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(16);
+      doc.setFontSize(titleSizeA);
+      while (titleSizeA > 11 && doc.getTextWidth(safeTitleA) > printableWidth - 28) {
+        titleSizeA -= 0.5;
+        doc.setFontSize(titleSizeA);
+      }
       doc.setTextColor(17, 17, 17);
-      doc.text(displayTitle, margin, cursorY + 5);
+      doc.text(safeTitleA, margin, cursorY + 5);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(9);
@@ -982,9 +1000,10 @@
       const tableBody =
         summary.rows.length > 0
           ? summary.rows.map((row) => {
+              const cleanName = sanitizePdfText(row.name);
               const goalLabel = row.isFunded
-                ? row.name + " (" + row.months + "m) [FUNDED]"
-                : row.name + " (" + row.months + "m)";
+                ? cleanName + " (" + row.months + "m) [FUNDED]"
+                : cleanName + " (" + row.months + "m)";
               const depositText = row.isFunded
                 ? formatMoney(0, sym, true)
                 : formatMoney(row.monthly, sym, true) + " / " + formatMoney(row.biWeekly, sym, true);
@@ -1124,11 +1143,17 @@
 
       let cursorY = margin;
 
-      // 1. Header
+            // 1. Header
+      const safeTitleB = sanitizePdfText(displayTitle);
+      let titleSizeB = 15.5;
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(15.5);
+      doc.setFontSize(titleSizeB);
+      while (titleSizeB > 11 && doc.getTextWidth(safeTitleB) > printableWidth - 28) {
+        titleSizeB -= 0.5;
+        doc.setFontSize(titleSizeB);
+      }
       doc.setTextColor(17, 17, 17);
-      doc.text(displayTitle, margin, cursorY + 5);
+      doc.text(safeTitleB, margin, cursorY + 5);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.8);
