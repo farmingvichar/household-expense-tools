@@ -2113,3 +2113,388 @@
   -moz-appearance: textfield;
   appearance: textfield;
 }
+/* ==========================================================================
+   Tool #4: Sinking Funds & Savings Challenge Visual Tracker (.sft-*)
+   Append-only scoped rules — zero overrides to Tool #1/#2/#3
+   ========================================================================== */
+
+/* Mode Switching (Form Panels & Paper Preview Views — works inside modal too) */
+.sft-shell[data-mode="sinking-funds"] #sft-panel-sinking,
+.sft-shell[data-mode="challenge-grid"] #sft-panel-challenge {
+  display: block;
+}
+
+.sft-shell[data-mode="sinking-funds"] #sft-panel-challenge,
+.sft-shell[data-mode="challenge-grid"] #sft-panel-sinking {
+  display: none;
+}
+
+.sft-paper-sheet[data-sheet-mode="sinking-funds"] #sft-sheet-sinking-view,
+.sft-paper-sheet[data-sheet-mode="challenge-grid"] #sft-sheet-challenge-view {
+  display: block;
+}
+
+.sft-paper-sheet[data-sheet-mode="sinking-funds"] #sft-sheet-challenge-view,
+.sft-paper-sheet[data-sheet-mode="challenge-grid"] #sft-sheet-sinking-view {
+  display: none;
+}
+
+/* Settings Bar Year Input */
+.sft-shell .sft-year-input {
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-strong, #111827);
+  background: var(--color-surface, #ffffff);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+/* Mode A: Dynamic Sinking Fund Goal Cards (Zero Floating Suffixes, Max 2 Inputs/Line) */
+.sft-shell .sft-goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sft-shell .sft-goal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  background: var(--color-bg-soft, #f4f9f7);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+.sft-shell .sft-goal-line {
+  display: grid;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.sft-shell .sft-goal-line-1 {
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+}
+
+.sft-shell .sft-goal-line-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sft-shell .sft-goal-line-3 {
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+}
+
+.sft-shell .sft-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.sft-shell .sft-mini-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-muted, #4b5563);
+}
+
+.sft-shell .sft-goal-row input[type="text"],
+.sft-shell .sft-goal-row input[type="number"] {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.625rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--color-surface, #ffffff);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-sm, 0.375rem);
+}
+
+.sft-shell .sft-goal-remove {
+  inline-size: 2.75rem;
+  block-size: 2.625rem;
+  align-self: end;
+}
+
+.sft-shell .sft-goal-deposit-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.625rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-primary-dark, #0f6848);
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #cbd5e1);
+  border-radius: var(--radius-sm, 0.375rem);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sft-shell .sft-goal-deposit-pill.is-funded {
+  color: #065f46;
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+/* Mode B: Visual Challenge Grid Form Inputs (Strict 2-Column Max) */
+.sft-shell .sft-challenge-title-field {
+  margin-block-end: 0.75rem;
+}
+
+.sft-shell .sft-challenge-grid-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+
+.sft-shell .sft-challenge-grid-inputs .form-field {
+  min-inline-size: 0;
+}
+
+/* Clean Number Input Spinners (Desktop & Mobile) */
+.sft-shell input[type="number"]::-webkit-outer-spin-button,
+.sft-shell input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.sft-shell input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Paper Preview — Mode A Sinking Funds Table (Exact 32/16/16/20/16 Proportions) */
+.sft-paper-sheet .sft-sheet-table {
+  table-layout: fixed;
+  inline-size: 100%;
+}
+
+.sft-paper-sheet .sft-col-goal {
+  inline-size: 32%;
+}
+
+.sft-paper-sheet .sft-col-target,
+.sft-paper-sheet .sft-col-saved {
+  inline-size: 16%;
+  text-align: right;
+}
+
+.sft-paper-sheet .sft-col-deposit {
+  inline-size: 20%;
+  text-align: right;
+}
+
+.sft-paper-sheet .sft-col-milestones {
+  inline-size: 16%;
+  text-align: center;
+}
+
+.sft-paper-sheet .sft-milestone-boxes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: #111111;
+  letter-spacing: 0;
+}
+
+.sft-paper-sheet .sft-milestone-sq {
+  display: inline-block;
+  inline-size: 9px;
+  block-size: 9px;
+  border: 1px solid #111111;
+  background: #ffffff;
+}
+
+.sft-paper-sheet .sft-funded-tag {
+  display: inline-block;
+  margin-inline-start: 4px;
+  padding: 1px 4px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #111111;
+  border: 1px solid #111111;
+  border-radius: 2px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* Paper Preview — Mode B Visual Savings Challenge Grid (Monochrome Ink-Saver) */
+.sft-paper-sheet .sft-grid-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.35rem;
+}
+
+.sft-paper-sheet .sft-grid-heading-row .hbw-sheet-section-title {
+  margin-block-end: 0;
+}
+
+.sft-paper-sheet .sft-sheet-ch-progress {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #333333;
+  white-space: nowrap;
+}
+
+.sft-paper-sheet .sft-box-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  inline-size: 100%;
+}
+
+.sft-paper-sheet .sft-box-grid[data-cols="10"] {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.sft-paper-sheet .sft-grid-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.35rem;
+  padding: 0.55rem 0.15rem 0.25rem;
+  background: #ffffff;
+  border: 1px solid #222222;
+  color: #111111;
+  text-align: center;
+  overflow: hidden;
+}
+
+.sft-paper-sheet .sft-box-num {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 3px;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #555555;
+}
+
+.sft-paper-sheet .sft-box-amt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #111111;
+  word-break: break-word;
+}
+
+.sft-paper-sheet .sft-box-amt.is-long-amt {
+  font-size: 0.6rem;
+}
+
+/* Compact 10x10 (100-Box) Grid Scaling for Single-Page Fit */
+.sft-paper-sheet .sft-box-grid[data-cols="10"] .sft-grid-box {
+  min-block-size: 1.7rem;
+  padding: 0.45rem 0.08rem 0.15rem;
+}
+
+.sft-paper-sheet .sft-box-grid[data-cols="10"] .sft-box-num {
+  inset-block-start: 1px;
+  inset-inline-start: 2px;
+  font-size: 0.48rem;
+}
+
+.sft-paper-sheet .sft-box-grid[data-cols="10"] .sft-box-amt {
+  font-size: 0.56rem;
+}
+
+.sft-paper-sheet .sft-box-grid[data-cols="10"] .sft-box-amt.is-long-amt {
+  font-size: 0.47rem;
+}
+
+/* Completed Box State (Clean Ink-Saver X Mark) */
+.sft-paper-sheet .sft-grid-box.is-completed {
+  background: #f5f5f5;
+  border-color: #111111;
+}
+
+.sft-paper-sheet .sft-grid-box.is-completed::before {
+  content: "\2715";
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 3px;
+  font-size: 0.625rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #111111;
+}
+
+.sft-paper-sheet .sft-box-grid[data-cols="10"] .sft-grid-box.is-completed::before {
+  inset-block-start: 1px;
+  inset-inline-end: 2px;
+  font-size: 0.5rem;
+}
+
+.sft-paper-sheet .sft-grid-box.is-completed .sft-box-amt {
+  text-decoration: line-through;
+  color: #444444;
+}
+
+/* Single-DOM Mobile Modal Sheet Host */
+#sft-modal-sheet-host {
+  inline-size: 100%;
+}
+
+#sft-modal-sheet-host .sft-paper-sheet {
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+/* Mobile Chrome & Touch Ergonomics (< 900px) */
+@media (max-width: 899px) {
+  .sft-shell .sft-year-input,
+  .sft-shell .sft-goal-row input[type="text"],
+  .sft-shell .sft-goal-row input[type="number"],
+  .sft-shell #sft-sinking-title,
+  .sft-shell #sft-challenge-title,
+  .sft-shell #sft-challenge-target,
+  .sft-shell #sft-challenge-boxes,
+  .sft-shell #sft-challenge-pattern,
+  .sft-shell #sft-challenge-completed,
+  .sft-shell #sft-notes {
+    font-size: 16px;
+  }
+
+  .sft-shell .sft-goal-row {
+    padding: 0.625rem;
+    gap: 0.5rem;
+  }
+
+  .sft-shell .sft-goal-line-1 {
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+  }
+
+  .sft-shell .sft-goal-line-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sft-shell .sft-goal-line-3 {
+    grid-template-columns: minmax(0, 6.25rem) minmax(0, 1fr);
+  }
+
+  .sft-shell .sft-goal-deposit-pill {
+    font-size: 0.8125rem;
+    padding-inline: 0.35rem;
+  }
+
+  .sft-shell .sft-challenge-grid-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
