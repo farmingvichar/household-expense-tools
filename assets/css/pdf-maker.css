@@ -2343,29 +2343,78 @@
   appearance: textfield;
 }
 
-/* Paper Preview — Mode A Sinking Funds Table (Exact 32/16/16/20/16 Proportions) */
+/* Paper Preview — Top KPI Strip Tight Fit */
+.sft-paper-sheet .hbw-sheet-kpi {
+  padding: 0.35rem 0.28rem;
+}
+
+.sft-paper-sheet .hbw-sheet-kpi strong {
+  font-size: 0.66rem;
+}
+
+/* Paper Preview — Mode A Sinking Funds Table (Zero-Overlap 5-Column Proportions) */
 .sft-paper-sheet .sft-sheet-table {
   table-layout: fixed;
   inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.sft-paper-sheet .sft-sheet-table th,
+.sft-paper-sheet .sft-sheet-table td {
+  padding: 0.22rem 0.16rem;
+  font-size: 0.54rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.sft-paper-sheet .sft-sheet-table thead th {
+  font-size: 0.48rem;
+  letter-spacing: 0;
+}
+
+.sft-paper-sheet .sft-sheet-table tfoot th,
+.sft-paper-sheet .sft-sheet-table tfoot td {
+  font-size: 0.54rem;
+}
+
+.sft-paper-sheet .sft-sheet-table .hbw-num-cell {
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
 }
 
 .sft-paper-sheet .sft-col-goal {
-  inline-size: 32%;
+  inline-size: 24%;
 }
 
-.sft-paper-sheet .sft-col-target,
+.sft-paper-sheet .sft-col-target {
+  inline-size: 18%;
+  text-align: right;
+}
+
 .sft-paper-sheet .sft-col-saved {
-  inline-size: 16%;
+  inline-size: 17%;
   text-align: right;
 }
 
 .sft-paper-sheet .sft-col-deposit {
-  inline-size: 20%;
+  inline-size: 23%;
   text-align: right;
 }
 
 .sft-paper-sheet .sft-col-milestones {
-  inline-size: 16%;
+  inline-size: 18%;
+  text-align: center;
+}
+
+.sft-paper-sheet .sft-sheet-table thead .sft-col-target,
+.sft-paper-sheet .sft-sheet-table thead .sft-col-saved,
+.sft-paper-sheet .sft-sheet-table thead .sft-col-deposit {
+  text-align: right;
+}
+
+.sft-paper-sheet .sft-sheet-table thead .sft-col-milestones {
   text-align: center;
 }
 
@@ -2374,7 +2423,7 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   line-height: 1;
   color: #111111;
   letter-spacing: 0;
@@ -2382,11 +2431,12 @@
 
 .sft-paper-sheet .sft-milestone-sq {
   display: inline-block;
-  inline-size: 9px;
-  block-size: 9px;
+  inline-size: 7px;
+  block-size: 7px;
   border: 1px solid #111111;
   background: #ffffff;
 }
+
 
 .sft-paper-sheet .sft-funded-tag {
   display: inline-block;
@@ -2529,7 +2579,16 @@
 }
 
 /* Mobile Chrome & Touch Ergonomics (< 900px) */
-@media (max-width: 899px) {
+@media (max-width: 899.98px) {
+  .sft-shell .hbw-settings-bar .hbw-setting-group:first-child .hbw-chip {
+    min-inline-size: 0;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.74rem;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+
   .sft-shell .sft-year-input,
   .sft-shell .sft-goal-row input[type="text"],
   .sft-shell .sft-goal-row input[type="number"],
