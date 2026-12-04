@@ -2361,8 +2361,8 @@
 
 .sft-paper-sheet .sft-sheet-table th,
 .sft-paper-sheet .sft-sheet-table td {
-  padding: 0.22rem 0.16rem;
-  font-size: 0.54rem;
+  padding: 0.22rem 0.12rem;
+  font-size: 0.5rem;
   line-height: 1.25;
   overflow-wrap: break-word;
   word-wrap: break-word;
@@ -2370,13 +2370,13 @@
 }
 
 .sft-paper-sheet .sft-sheet-table thead th {
-  font-size: 0.48rem;
+  font-size: 0.45rem;
   letter-spacing: 0;
 }
 
 .sft-paper-sheet .sft-sheet-table tfoot th,
 .sft-paper-sheet .sft-sheet-table tfoot td {
-  font-size: 0.54rem;
+  font-size: 0.49rem;
 }
 
 .sft-paper-sheet .sft-sheet-table .hbw-num-cell {
@@ -2385,28 +2385,29 @@
 }
 
 .sft-paper-sheet .sft-col-goal {
-  inline-size: 24%;
+  inline-size: 21%;
 }
 
 .sft-paper-sheet .sft-col-target {
-  inline-size: 18%;
+  inline-size: 19%;
   text-align: right;
 }
 
 .sft-paper-sheet .sft-col-saved {
-  inline-size: 17%;
+  inline-size: 19%;
   text-align: right;
 }
 
 .sft-paper-sheet .sft-col-deposit {
-  inline-size: 23%;
+  inline-size: 22%;
   text-align: right;
 }
 
 .sft-paper-sheet .sft-col-milestones {
-  inline-size: 18%;
+  inline-size: 19%;
   text-align: center;
 }
+
 
 .sft-paper-sheet .sft-sheet-table thead .sft-col-target,
 .sft-paper-sheet .sft-sheet-table thead .sft-col-saved,
