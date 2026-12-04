@@ -74,6 +74,13 @@
     <loc>https://householdexpensetools.com/tools/household-expense-split-sheet/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
+    <url>
+    <loc>https://householdexpensetools.com/tools/sinking-funds-savings-tracker/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 
   <!-- Supporting Static Pages -->
 
