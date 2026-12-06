@@ -2631,3 +2631,620 @@
   }
 }
 
+/* ==========================================================================
+   Tool #5: Debt Snowball & Avalanche Payoff Sheet (.dpt-*)
+   Append-only scoped rules — zero impact on Tool #1/#2/#3/#4
+   ========================================================================== */
+
+/* Mode Switching (Form Panels & Single Live Paper Sheet inside Desktop or Modal) */
+.dpt-shell[data-mode="payoff-plan"] #dpt-panel-plan,
+.dpt-shell[data-mode="visual-grid"] #dpt-panel-grid {
+  display: block;
+}
+
+.dpt-shell[data-mode="payoff-plan"] #dpt-panel-grid,
+.dpt-shell[data-mode="visual-grid"] #dpt-panel-plan {
+  display: none;
+}
+
+.dpt-paper-sheet[data-sheet-mode="payoff-plan"] #dpt-sheet-plan-view,
+.dpt-paper-sheet[data-sheet-mode="visual-grid"] #dpt-sheet-grid-view {
+  display: block;
+}
+
+.dpt-paper-sheet[data-sheet-mode="payoff-plan"] #dpt-sheet-grid-view,
+.dpt-paper-sheet[data-sheet-mode="visual-grid"] #dpt-sheet-plan-view {
+  display: none;
+}
+
+/* Settings Bar: Start Month & Year Pair */
+.dpt-shell .dpt-period-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.75rem;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.dpt-shell .dpt-year-input {
+  min-inline-size: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dpt-shell[data-mode="visual-grid"] .dpt-month-select {
+  opacity: 0.65;
+}
+
+/* Mode A Panel Spacing, Strategy Switcher & Extra Payment */
+.dpt-shell .dpt-mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.dpt-shell[data-mode="payoff-plan"] #dpt-panel-plan,
+.dpt-shell[data-mode="visual-grid"] #dpt-panel-grid {
+  display: flex;
+}
+
+.dpt-shell .dpt-title-field {
+  margin-block-end: var(--space-4);
+}
+
+.dpt-shell .dpt-strategy-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.dpt-shell .dpt-strategy-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  inline-size: 100%;
+}
+
+.dpt-shell .dpt-strategy-pills .hbw-chip {
+  min-inline-size: 0;
+  padding: 0.4rem 0.45rem;
+  font-size: 0.78rem;
+  white-space: normal;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Mode A: Dynamic Debt Cards (Max 2 Inputs Per Line, Zero Floating Suffixes) */
+.dpt-shell .dpt-block-head {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dpt-shell .dpt-debts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dpt-shell .dpt-debt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  background: var(--color-surface-soft, #f4f9f7);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+.dpt-shell .dpt-debt-line {
+  display: grid;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.dpt-shell .dpt-debt-line-1 {
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+}
+
+.dpt-shell .dpt-debt-line-2,
+.dpt-shell .dpt-debt-line-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dpt-shell .dpt-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.dpt-shell .dpt-mini-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-muted, #4b5563);
+}
+
+.dpt-shell .dpt-debt-row input[type="text"],
+.dpt-shell .dpt-debt-row input[type="number"] {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.625rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--color-bg, #ffffff);
+  border: var(--border-width, 1px) solid var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-sm, 0.375rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.dpt-shell .dpt-debt-remove {
+  inline-size: 2.75rem;
+  block-size: 2.625rem;
+  align-self: end;
+}
+
+.dpt-shell .dpt-row-payoff-pill,
+.dpt-shell .dpt-box-value-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.625rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-primary-dark, #0f6848);
+  background: var(--color-bg, #ffffff);
+  border: 1px solid var(--color-primary-light, #a7f3d0);
+  border-radius: var(--radius-sm, 0.375rem);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.dpt-shell .dpt-row-payoff-pill.is-warning {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* Mode A: Live Snowball vs. Avalanche Side-by-Side Comparison Card */
+.dpt-shell .dpt-compare-title {
+  margin-block-end: var(--space-3);
+}
+
+.dpt-shell .dpt-math-warning {
+  padding: var(--space-3);
+  margin-block-end: var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: var(--border-width) solid #fecaca;
+  border-radius: var(--radius-md);
+}
+
+.dpt-shell .dpt-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.dpt-shell .dpt-compare-col {
+  padding: var(--space-3);
+  background: var(--color-bg, #ffffff);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md);
+}
+
+.dpt-shell .dpt-compare-col.is-selected {
+  border-color: var(--color-primary, #0f766e);
+  background: var(--color-surface-soft, #f4f9f7);
+}
+
+.dpt-shell .dpt-compare-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding-block-end: 0.4rem;
+  margin-block-end: 0.45rem;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.dpt-shell .dpt-compare-head strong {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-strong);
+}
+
+.dpt-shell .dpt-compare-sub {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-soft);
+}
+
+.dpt-shell .dpt-compare-stats {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dpt-shell .dpt-compare-stats > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: var(--font-size-xs);
+}
+
+.dpt-shell .dpt-compare-stats dt {
+  color: var(--color-text-muted);
+}
+
+.dpt-shell .dpt-compare-stats dd {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.dpt-shell .dpt-compare-verdict {
+  margin: var(--space-3) 0 0;
+  padding: 0.5rem 0.65rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+  border: var(--border-width) solid var(--color-primary-light);
+  border-radius: var(--radius-sm);
+}
+
+/* Mode B: Visual Payoff Grid Inputs (Strict 2-Column Max) */
+.dpt-shell .dpt-grid-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.dpt-shell .dpt-grid-inputs .form-field {
+  min-inline-size: 0;
+}
+
+/* Hide Number Input Spinners (Desktop & Mobile) */
+.dpt-shell input[type="number"]::-webkit-outer-spin-button,
+.dpt-shell input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.dpt-shell input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ==========================================================================
+   Paper Preview (#dpt-paper-sheet) — Strict Anti-Bleed Monochrome Layout
+   ========================================================================== */
+.dpt-paper-sheet .hbw-sheet-kpi {
+  padding: 0.34rem 0.26rem;
+}
+
+.dpt-paper-sheet .hbw-sheet-kpi span {
+  font-size: 0.52rem;
+}
+
+.dpt-paper-sheet .hbw-sheet-kpi strong {
+  font-size: 0.65rem;
+  overflow-wrap: break-word;
+}
+
+.dpt-paper-sheet .dpt-sheet-compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.28rem 0.42rem;
+  margin-block-end: 0.55rem;
+  font-size: 0.58rem;
+  line-height: 1.3;
+  color: #111111;
+  background: #ffffff;
+  border: 1px solid #111111;
+}
+
+/* Mode A: 5-Column Auto-Sorted Payoff Table (Anti-Bleed Fixed Layout) */
+.dpt-paper-sheet .dpt-plan-table {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.dpt-paper-sheet .dpt-plan-table th,
+.dpt-paper-sheet .dpt-plan-table td {
+  padding: 0.22rem 0.14rem;
+  font-size: 0.55rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.dpt-paper-sheet .dpt-plan-table thead th {
+  font-size: 0.49rem;
+  letter-spacing: 0;
+}
+
+.dpt-paper-sheet .dpt-plan-table tfoot th,
+.dpt-paper-sheet .dpt-plan-table tfoot td {
+  font-size: 0.54rem;
+}
+
+.dpt-paper-sheet .dpt-plan-table .hbw-num-cell {
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.dpt-paper-sheet .dpt-col-debt {
+  inline-size: 27%;
+  text-align: left;
+}
+
+.dpt-paper-sheet .dpt-col-balance {
+  inline-size: 18%;
+  text-align: right;
+}
+
+.dpt-paper-sheet .dpt-col-apr {
+  inline-size: 12%;
+  text-align: center;
+}
+
+.dpt-paper-sheet .dpt-col-pay {
+  inline-size: 18%;
+  text-align: right;
+}
+
+.dpt-paper-sheet .dpt-col-payoff {
+  inline-size: 25%;
+  text-align: right;
+}
+
+.dpt-paper-sheet .dpt-plan-table thead .dpt-col-balance,
+.dpt-paper-sheet .dpt-plan-table thead .dpt-col-pay,
+.dpt-paper-sheet .dpt-plan-table thead .dpt-col-payoff {
+  text-align: right;
+}
+
+.dpt-paper-sheet .dpt-plan-table thead .dpt-col-apr {
+  text-align: center;
+}
+
+.dpt-paper-sheet .dpt-apr-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dpt-paper-sheet .dpt-payoff-cell {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dpt-paper-sheet .dpt-payoff-check {
+  display: inline-block;
+  margin-inline-start: 0.18rem;
+  font-size: 0.66rem;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Mode B: Visual Payoff Box Grid on Paper (5-Col for 12-50, 10-Col for 100) */
+.dpt-paper-sheet .dpt-grid-dates-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin-block-end: 0.5rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+.dpt-paper-sheet .dpt-grid-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.35rem;
+}
+
+.dpt-paper-sheet .dpt-grid-heading-row .hbw-sheet-section-title {
+  margin-block-end: 0;
+}
+
+.dpt-paper-sheet .dpt-sheet-grid-progress {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #333333;
+  white-space: nowrap;
+}
+
+.dpt-paper-sheet .dpt-box-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  inline-size: 100%;
+}
+
+.dpt-paper-sheet .dpt-box-grid[data-cols="10"] {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.dpt-paper-sheet .dpt-grid-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.3rem;
+  padding: 0.55rem 0.14rem 0.22rem;
+  background: #ffffff;
+  border: 1px solid #222222;
+  color: #111111;
+  text-align: center;
+  overflow: hidden;
+}
+
+.dpt-paper-sheet .dpt-box-num {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 3px;
+  font-size: 0.54rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #555555;
+}
+
+.dpt-paper-sheet .dpt-box-amt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #111111;
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.dpt-paper-sheet .dpt-box-amt.is-long-amt {
+  font-size: 0.56rem;
+}
+
+/* Compact 10x10 (100-Box) Scaling for Single-Page Fit */
+.dpt-paper-sheet .dpt-box-grid[data-cols="10"] .dpt-grid-box {
+  min-block-size: 1.65rem;
+  padding: 0.42rem 0.08rem 0.14rem;
+}
+
+.dpt-paper-sheet .dpt-box-grid[data-cols="10"] .dpt-box-num {
+  inset-block-start: 1px;
+  inset-inline-start: 2px;
+  font-size: 0.46rem;
+}
+
+.dpt-paper-sheet .dpt-box-grid[data-cols="10"] .dpt-box-amt {
+  font-size: 0.54rem;
+}
+
+.dpt-paper-sheet .dpt-box-grid[data-cols="10"] .dpt-box-amt.is-long-amt {
+  font-size: 0.44rem;
+}
+
+/* Pre-Checked Paid-Off Box State (Crisp Monochrome X Mark) */
+.dpt-paper-sheet .dpt-grid-box.is-completed {
+  background: #f5f5f5;
+  border-color: #111111;
+}
+
+.dpt-paper-sheet .dpt-grid-box.is-completed::before {
+  content: "\2715";
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 3px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #111111;
+}
+
+.dpt-paper-sheet .dpt-box-grid[data-cols="10"] .dpt-grid-box.is-completed::before {
+  inset-block-start: 1px;
+  inset-inline-end: 2px;
+  font-size: 0.48rem;
+}
+
+.dpt-paper-sheet .dpt-grid-box.is-completed .dpt-box-amt {
+  text-decoration: line-through;
+  color: #444444;
+}
+
+/* Single-DOM Mobile Modal Sheet Host */
+#dpt-modal-sheet-host {
+  inline-size: 100%;
+}
+
+#dpt-modal-sheet-host .dpt-paper-sheet {
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+/* Mobile Chrome UX (< 900px) — Scoped to .dpt-* Only */
+@media (max-width: 899.98px) {
+  /* Allow long Tracker Mode labels to wrap cleanly inside top pill */
+  .dpt-shell .hbw-settings-bar .hbw-setting-group:first-child .hbw-chip {
+    min-inline-size: 0;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.74rem;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Stack Start Month & Year cleanly in 33% mobile settings slot */
+  .dpt-shell .dpt-period-inputs {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .dpt-shell .dpt-month-select,
+  .dpt-shell .dpt-year-input {
+    min-block-size: 2.25rem;
+    padding: 0.3rem 0.35rem;
+  }
+
+  /* Strict 16px on all Tool #5 inputs, selects & textarea to block mobile auto-zoom */
+  .dpt-shell input[type="text"],
+  .dpt-shell input[type="number"],
+  .dpt-shell select,
+  .dpt-shell textarea {
+    font-size: 16px;
+  }
+
+  .dpt-shell .dpt-strategy-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .dpt-shell .dpt-strategy-pills .hbw-chip {
+    font-size: 0.75rem;
+    padding: 0.45rem 0.35rem;
+  }
+
+  .dpt-shell .dpt-debt-row {
+    padding: 0.625rem;
+    gap: 0.5rem;
+  }
+
+  .dpt-shell .dpt-debt-line-1 {
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+  }
+
+  .dpt-shell .dpt-debt-line-2,
+  .dpt-shell .dpt-debt-line-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dpt-shell .dpt-row-payoff-pill,
+  .dpt-shell .dpt-box-value-pill {
+    font-size: 0.78rem;
+    padding-inline: 0.35rem;
+  }
+
+  .dpt-shell .dpt-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dpt-shell .dpt-grid-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
