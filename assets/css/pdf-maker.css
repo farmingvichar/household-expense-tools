@@ -3250,3 +3250,483 @@
     gap: 0.5rem;
   }
 }
+
+/* ==========================================================================
+   Tool #6: No-Spend Challenge & Daily Spending Log (.nsc-*)
+   Append-only scoped rules — zero impact on Tool #1/#2/#3/#4/#5
+   ========================================================================== */
+
+/* Mode Switching (Form Panels & Single Live Paper Sheet inside Desktop or Modal) */
+.nsc-shell .nsc-mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.nsc-shell[data-mode="calendar-grid"] #nsc-panel-calendar,
+.nsc-shell[data-mode="spending-log"] #nsc-panel-log {
+  display: flex;
+}
+
+.nsc-shell[data-mode="calendar-grid"] #nsc-panel-log,
+.nsc-shell[data-mode="spending-log"] #nsc-panel-calendar {
+  display: none;
+}
+
+.nsc-paper-sheet[data-sheet-mode="calendar-grid"] #nsc-sheet-calendar-view,
+.nsc-paper-sheet[data-sheet-mode="spending-log"] #nsc-sheet-log-view {
+  display: block;
+}
+
+.nsc-paper-sheet[data-sheet-mode="calendar-grid"] #nsc-sheet-log-view,
+.nsc-paper-sheet[data-sheet-mode="spending-log"] #nsc-sheet-calendar-view {
+  display: none;
+}
+
+/* Settings Bar: Challenge Month & Year Pair */
+.nsc-shell .nsc-period-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.75rem;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.nsc-shell .nsc-year-input {
+  min-inline-size: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mode A Form Spacing & 2-Column Targets */
+.nsc-shell .nsc-title-field,
+.nsc-shell .nsc-rules-field {
+  margin-block-end: var(--space-4);
+}
+
+.nsc-shell .nsc-two-col-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.nsc-shell .nsc-two-col-inputs .form-field {
+  min-inline-size: 0;
+}
+
+/* Mode B: Dynamic Log Entry Cards (Max 2 Inputs Per Line, Zero Floating Suffixes) */
+.nsc-shell .nsc-block-head {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.nsc-shell .nsc-logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nsc-shell .nsc-log-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  background: var(--color-surface-soft, #f4f9f7);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+.nsc-shell .nsc-log-line {
+  display: grid;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.nsc-shell .nsc-log-line-1 {
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+}
+
+.nsc-shell .nsc-log-line-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.nsc-shell .nsc-log-line-3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nsc-shell .nsc-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.nsc-shell .nsc-mini-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-muted, #4b5563);
+}
+
+.nsc-shell .nsc-log-row input[type="text"],
+.nsc-shell .nsc-log-row input[type="number"],
+.nsc-shell .nsc-log-row select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.625rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--color-bg, #ffffff);
+  border: var(--border-width, 1px) solid var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-sm, 0.375rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.nsc-shell .nsc-log-remove {
+  inline-size: 2.75rem;
+  block-size: 2.625rem;
+  align-self: end;
+}
+
+/* 4-Metric Live Summary Bar (Clean 2x2 Grid so Labels Never Squish) */
+.nsc-shell .nsc-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Hide Number Input Spinners (Desktop & Mobile) */
+.nsc-shell input[type="number"]::-webkit-outer-spin-button,
+.nsc-shell input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.nsc-shell input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ==========================================================================
+   Paper Preview (#nsc-paper-sheet) — Strict Anti-Bleed Monochrome Layout
+   ========================================================================== */
+
+/* Mode A: 2-Column Rules Box */
+.nsc-paper-sheet .nsc-sheet-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-block-end: 0.55rem;
+}
+
+.nsc-paper-sheet .nsc-rule-box {
+  padding: 0.34rem 0.4rem;
+  background: #ffffff;
+  border: 1px solid #222222;
+  min-inline-size: 0;
+}
+
+.nsc-paper-sheet .nsc-rule-heading {
+  margin: 0 0 0.18rem;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.nsc-paper-sheet .nsc-rule-text {
+  margin: 0;
+  font-size: 0.55rem;
+  line-height: 1.3;
+  color: #222222;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Mode A: Real 7-Column Sun-Sat Calendar Grid */
+.nsc-paper-sheet .nsc-cal-section {
+  margin-block-end: 0.55rem;
+}
+
+.nsc-paper-sheet .nsc-cal-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-block-end: 0.28rem;
+}
+
+.nsc-paper-sheet .nsc-cal-header-row .hbw-sheet-section-title {
+  margin-block-end: 0;
+}
+
+.nsc-paper-sheet .nsc-sheet-cal-count {
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: #333333;
+  white-space: nowrap;
+}
+
+.nsc-paper-sheet .nsc-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin-block-end: 2px;
+}
+
+.nsc-paper-sheet .nsc-cal-weekdays span {
+  padding: 0.18rem 0.1rem;
+  font-size: 0.52rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #111111;
+  background: #ffffff;
+  border: 1px solid #111111;
+}
+
+.nsc-paper-sheet .nsc-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  inline-size: 100%;
+}
+
+.nsc-paper-sheet .nsc-cal-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.15rem;
+  padding: 0.48rem 0.1rem 0.18rem;
+  background: #ffffff;
+  border: 1px solid #222222;
+  color: #111111;
+  overflow: hidden;
+}
+
+.nsc-paper-sheet .nsc-cal-grid[data-rows="6"] .nsc-cal-cell {
+  min-block-size: 1.9rem;
+}
+
+.nsc-paper-sheet .nsc-cal-cell.is-empty {
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+}
+
+.nsc-paper-sheet .nsc-cal-day-num {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 3px;
+  font-size: 0.52rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+}
+
+.nsc-paper-sheet .nsc-cal-check-hint {
+  font-size: 0.48rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #bbbbbb;
+  letter-spacing: 0.01em;
+}
+
+/* Mode A: Weekly Check-In Tally Strip */
+.nsc-paper-sheet .nsc-weekly-checkin {
+  margin-block-end: 0.55rem;
+}
+
+.nsc-paper-sheet .nsc-weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.nsc-paper-sheet .nsc-week-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding: 0.26rem 0.3rem;
+  background: #ffffff;
+  border: 1px solid #222222;
+  text-align: center;
+}
+
+.nsc-paper-sheet .nsc-week-cell span {
+  font-size: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #444444;
+}
+
+.nsc-paper-sheet .nsc-week-cell strong {
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: #111111;
+  white-space: nowrap;
+}
+
+/* Mode B: 3-Box Summary Strip, Cap Bar & 4-Column Anti-Bleed Table */
+.nsc-paper-sheet .nsc-log-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nsc-paper-sheet .hbw-sheet-kpi {
+  padding: 0.34rem 0.22rem;
+}
+
+.nsc-paper-sheet .hbw-sheet-kpi span {
+  font-size: 0.52rem;
+}
+
+.nsc-paper-sheet .hbw-sheet-kpi strong {
+  font-size: 0.62rem;
+  overflow-wrap: break-word;
+}
+
+.nsc-paper-sheet .nsc-sheet-cap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.28rem 0.42rem;
+  margin-block-end: 0.55rem;
+  font-size: 0.58rem;
+  line-height: 1.3;
+  color: #111111;
+  background: #ffffff;
+  border: 1px solid #111111;
+}
+
+.nsc-paper-sheet .nsc-log-table {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.nsc-paper-sheet .nsc-log-table th,
+.nsc-paper-sheet .nsc-log-table td {
+  padding: 0.24rem 0.16rem;
+  font-size: 0.56rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.nsc-paper-sheet .nsc-log-table thead th {
+  font-size: 0.5rem;
+  letter-spacing: 0;
+}
+
+.nsc-paper-sheet .nsc-log-table tfoot th,
+.nsc-paper-sheet .nsc-log-table tfoot td {
+  font-size: 0.55rem;
+}
+
+.nsc-paper-sheet .nsc-log-table .hbw-num-cell {
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.nsc-paper-sheet .nsc-col-date {
+  inline-size: 18%;
+  text-align: left;
+}
+
+.nsc-paper-sheet .nsc-col-item {
+  inline-size: 42%;
+  text-align: left;
+}
+
+.nsc-paper-sheet .nsc-col-type {
+  inline-size: 20%;
+  text-align: center;
+}
+
+.nsc-paper-sheet .nsc-col-amt {
+  inline-size: 20%;
+  text-align: right;
+}
+
+.nsc-paper-sheet .nsc-log-table thead .nsc-col-type {
+  text-align: center;
+}
+
+.nsc-paper-sheet .nsc-log-table thead .nsc-col-amt {
+  text-align: right;
+}
+
+.nsc-paper-sheet .nsc-type-cell {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Single-DOM Mobile Modal Sheet Host */
+#nsc-modal-sheet-host {
+  inline-size: 100%;
+}
+
+#nsc-modal-sheet-host .nsc-paper-sheet {
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+/* Mobile Chrome UX (< 900px) — Scoped to .nsc-* Only */
+@media (max-width: 899.98px) {
+  .nsc-shell .hbw-settings-bar .hbw-setting-group:first-child .hbw-chip {
+    min-inline-size: 0;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.74rem;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .nsc-shell .nsc-period-inputs {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .nsc-shell .nsc-month-select,
+  .nsc-shell .nsc-year-input {
+    min-block-size: 2.25rem;
+    padding: 0.3rem 0.35rem;
+  }
+
+  /* Strict 16px on all Tool #6 inputs, selects & textarea to block mobile auto-zoom */
+  .nsc-shell input[type="text"],
+  .nsc-shell input[type="number"],
+  .nsc-shell select,
+  .nsc-shell textarea {
+    font-size: 16px;
+  }
+
+  .nsc-shell .nsc-two-col-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .nsc-shell .nsc-log-row {
+    padding: 0.625rem;
+    gap: 0.5rem;
+  }
+
+  .nsc-shell .nsc-log-line-1 {
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+  }
+
+  .nsc-shell .nsc-log-line-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nsc-shell .nsc-log-line-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nsc-shell .nsc-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
