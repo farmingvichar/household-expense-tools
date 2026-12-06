@@ -3548,25 +3548,26 @@
   display: flex;
   flex-direction: column;
   gap: 0.12rem;
-  padding: 0.26rem 0.3rem;
+  padding: 0.22rem 0.14rem;
   background: #ffffff;
   border: 1px solid #222222;
   text-align: center;
 }
 
 .nsc-paper-sheet .nsc-week-cell span {
-  font-size: 0.5rem;
+  font-size: 0.48rem;
   font-weight: 700;
   text-transform: uppercase;
   color: #444444;
 }
 
 .nsc-paper-sheet .nsc-week-cell strong {
-  font-size: 0.56rem;
+  font-size: 0.5rem;
   font-weight: 600;
   color: #111111;
   white-space: nowrap;
 }
+
 
 /* Mode B: 3-Box Summary Strip, Cap Bar & 4-Column Anti-Bleed Table */
 .nsc-paper-sheet .nsc-log-summary {
@@ -3725,8 +3726,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .nsc-shell .nsc-summary-bar {
+    .nsc-shell .nsc-summary-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
   }
+
+  .nsc-shell .nsc-summary-bar .hbw-summary-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18rem;
+  }
+
 }
