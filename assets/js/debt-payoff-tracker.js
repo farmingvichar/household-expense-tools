@@ -1635,7 +1635,7 @@
       const gapY = cols === 10 ? 1.5 : 2.5;
       const boxW = (printableWidth - gapX * (cols - 1)) / cols;
 
-      const notesReserve = 32; // heading + 20mm notes box + spacing
+      const notesReserve = 40; // keeps >=39mm for heading + 20mm notes box on 1 single page
       const footerReserve = margin + 4;
       const availableGridH = pageHeight - footerReserve - notesReserve - cursorY;
       const rawBoxH = (availableGridH - gapY * (rows - 1)) / rows;
