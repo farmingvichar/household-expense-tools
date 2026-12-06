@@ -2927,17 +2927,18 @@
    Paper Preview (#dpt-paper-sheet) — Strict Anti-Bleed Monochrome Layout
    ========================================================================== */
 .dpt-paper-sheet .hbw-sheet-kpi {
-  padding: 0.34rem 0.26rem;
+  padding: 0.34rem 0.18rem;
 }
 
 .dpt-paper-sheet .hbw-sheet-kpi span {
-  font-size: 0.52rem;
+  font-size: 0.5rem;
 }
 
 .dpt-paper-sheet .hbw-sheet-kpi strong {
-  font-size: 0.65rem;
+  font-size: 0.58rem;
   overflow-wrap: break-word;
 }
+
 
 .dpt-paper-sheet .dpt-sheet-compare-bar {
   display: flex;
@@ -2961,8 +2962,8 @@
 
 .dpt-paper-sheet .dpt-plan-table th,
 .dpt-paper-sheet .dpt-plan-table td {
-  padding: 0.22rem 0.14rem;
-  font-size: 0.55rem;
+  padding: 0.22rem 0.12rem;
+  font-size: 0.52rem;
   line-height: 1.25;
   overflow-wrap: break-word;
   word-wrap: break-word;
@@ -2970,13 +2971,13 @@
 }
 
 .dpt-paper-sheet .dpt-plan-table thead th {
-  font-size: 0.49rem;
+  font-size: 0.48rem;
   letter-spacing: 0;
 }
 
 .dpt-paper-sheet .dpt-plan-table tfoot th,
 .dpt-paper-sheet .dpt-plan-table tfoot td {
-  font-size: 0.54rem;
+  font-size: 0.51rem;
 }
 
 .dpt-paper-sheet .dpt-plan-table .hbw-num-cell {
@@ -2985,19 +2986,20 @@
 }
 
 .dpt-paper-sheet .dpt-col-debt {
-  inline-size: 27%;
+  inline-size: 25%;
   text-align: left;
 }
 
 .dpt-paper-sheet .dpt-col-balance {
-  inline-size: 18%;
+  inline-size: 21%;
   text-align: right;
 }
 
 .dpt-paper-sheet .dpt-col-apr {
-  inline-size: 12%;
+  inline-size: 11%;
   text-align: center;
 }
+
 
 .dpt-paper-sheet .dpt-col-pay {
   inline-size: 18%;
