@@ -77,7 +77,7 @@
       startYear: getDefaultYear(),
       planTitle: "Household Debt Payoff Plan",
       extraPayment: "250",
-      debts: [
+            debts: [
         { id: nextId("debt"), name: "Credit Card A", balance: "2400", apr: "22.9", min: "75" },
         { id: nextId("debt"), name: "Personal / Student Loan", balance: "5200", apr: "8.9", min: "115" },
         { id: nextId("debt"), name: "Auto Loan", balance: "8500", apr: "6.5", min: "210" }
