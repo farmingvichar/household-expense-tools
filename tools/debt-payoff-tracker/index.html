@@ -106,7 +106,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css" />
   <link rel="stylesheet" href="../../assets/css/utilities.css" />
   <link rel="stylesheet" href="../../assets/css/responsive.css" />
-  <link rel="stylesheet" href="../../assets/css/pdf-maker.css" />
+ <link rel="stylesheet" href="../../assets/css/pdf-maker.css?v=6" />
 </head>
 
 <body>
@@ -292,7 +292,7 @@
                     <div class="dpt-strategy-row">
                       <div class="form-field">
                         <span class="hbw-setting-label" id="dpt-strategy-label">Print Order Strategy</span>
-                        <div class="hbw-pill-group dpt-strategy-pills" role="radiogroup" aria-labelledby="dpt-strategy-label">
+                         <div class="hbw-pill-group dpt-strategy-pills" role="radiogroup" aria-labelledby="dpt-strategy-label" aria-describedby="dpt-strategy-help">
                           <button
                             type="button"
                             class="quick-chip hbw-chip is-active"
@@ -560,11 +560,11 @@
               </form>
 
               <!-- HTML5 Template: Dynamic Debt Row (Max 2 Inputs Per Mobile Row, Zero Floating Suffixes) -->
-              <template id="dpt-debt-row-tpl">
+                            <template id="dpt-debt-row-tpl">
                 <div class="dpt-debt-row">
                   <div class="dpt-debt-line dpt-debt-line-1">
                     <div class="dpt-mini-field">
-                      <label class="dpt-mini-label">Debt Name</label>
+                      <span class="dpt-mini-label" aria-hidden="true">Debt Name</span>
                       <input
                         type="text"
                         class="dpt-debt-name"
@@ -578,7 +578,7 @@
 
                   <div class="dpt-debt-line dpt-debt-line-2">
                     <div class="dpt-mini-field">
-                      <label class="dpt-mini-label">Current Balance</label>
+                      <span class="dpt-mini-label" aria-hidden="true">Current Balance</span>
                       <input
                         type="number"
                         class="dpt-debt-balance"
@@ -590,7 +590,7 @@
                       />
                     </div>
                     <div class="dpt-mini-field">
-                      <label class="dpt-mini-label">APR (%)</label>
+                      <span class="dpt-mini-label" aria-hidden="true">APR (%)</span>
                       <input
                         type="number"
                         class="dpt-debt-apr"
@@ -606,7 +606,7 @@
 
                   <div class="dpt-debt-line dpt-debt-line-3">
                     <div class="dpt-mini-field">
-                      <label class="dpt-mini-label">Min. Monthly Payment</label>
+                      <span class="dpt-mini-label" aria-hidden="true">Min. Monthly Payment</span>
                       <input
                         type="number"
                         class="dpt-debt-min"
@@ -912,7 +912,8 @@
         <p>
           Paying only minimums with no rollover takes <strong>79 months</strong> and costs
           <strong>$7,401.35</strong> in total interest. Adding $250/month and rolling cleared
-          minimums into the next debt changes the timeline dramatically:
+          minimums into the next debt cuts both the timeline and interest cost:
+
         </p>
         <ul>
           <li>
