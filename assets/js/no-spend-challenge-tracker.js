@@ -1053,12 +1053,19 @@
 
       cursorY += rulesBoxH + 4;
 
+            const zeroTagPdf = sanitizePdfText(formatZeroTag(sym, true));
+
       // Calendar Grid Section Heading
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.3);
       doc.setTextColor(17, 17, 17);
-      doc.text("DAILY NO-SPEND CALENDAR (CHECK BOX EACH $0 NON-ESSENTIAL DAY)", margin, cursorY + 2.2);
+      doc.text(
+        "DAILY NO-SPEND CALENDAR (CHECK BOX EACH " + zeroTagPdf + " NON-ESSENTIAL DAY)",
+        margin,
+        cursorY + 2.2
+      );
       cursorY += 4;
+
 
       // 7-Column Weekday Header Row
       const cols = 7;
@@ -1085,9 +1092,8 @@
       const maxContentBottom = pageHeight - margin - 2;
       const bottomReserve = 47; // Weekly Check-In (20mm) + Notes (26.5mm) + buffer
       const availCalH = maxContentBottom - bottomReserve - cursorY;
-      const rawCellH = (availCalH - gapY * (cal.numRows - 1)) / cal.numRows;
+            const rawCellH = (availCalH - gapY * (cal.numRows - 1)) / cal.numRows;
       const cellH = Math.max(13.5, Math.min(25, rawCellH));
-      const zeroTagPdf = sanitizePdfText(formatZeroTag(sym, true));
 
       for (let i = 0; i < cal.cells.length; i += 1) {
         const r = Math.floor(i / cols);
@@ -1277,9 +1283,8 @@
         rowPageBreak: "avoid",
         head: [["Day / Date", "Expense / Temptation", "Type", "Amount"]],
         body: tableBody,
-        foot: [[
-          "Total Logged Spend",
-          "",
+         foot: [[
+          { content: "Total Logged Spend", colSpan: 2 },
           log.rows.length > 0 ? log.rows.length + (log.rows.length === 1 ? " entry" : " entries") : "",
           log.rows.length > 0 ? formatMoney(log.totalSpent, sym, true) : ""
         ]],
