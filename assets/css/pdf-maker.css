@@ -3738,3 +3738,471 @@
   }
 
 }
+/* ==========================================================================
+   Tool #7: Paycheck Budget & Cash Envelope Sheet (.pbw-*)
+   Append-only scoped rules — zero impact on Tool #1–#6
+   ========================================================================== */
+
+/* Mode Switching (Form Panels & Single Live Paper Sheet inside Desktop or Modal) */
+.pbw-shell .pbw-mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pbw-shell[data-mode="paycheck-plan"] #pbw-panel-paycheck,
+.pbw-shell[data-mode="cash-envelope"] #pbw-panel-envelope {
+  display: flex;
+}
+
+.pbw-shell[data-mode="paycheck-plan"] #pbw-panel-envelope,
+.pbw-shell[data-mode="cash-envelope"] #pbw-panel-paycheck {
+  display: none;
+}
+
+.pbw-paper-sheet[data-sheet-mode="paycheck-plan"] #pbw-sheet-paycheck-view,
+.pbw-paper-sheet[data-sheet-mode="cash-envelope"] #pbw-sheet-envelope-view {
+  display: block;
+}
+
+.pbw-paper-sheet[data-sheet-mode="paycheck-plan"] #pbw-sheet-envelope-view,
+.pbw-paper-sheet[data-sheet-mode="cash-envelope"] #pbw-sheet-paycheck-view {
+  display: none;
+}
+
+/* Form Spacing & 2-Column Inputs */
+.pbw-shell .pbw-title-field {
+  margin-block-end: var(--space-4);
+}
+
+.pbw-shell .pbw-two-col-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.pbw-shell .pbw-two-col-inputs .form-field {
+  min-inline-size: 0;
+}
+
+.pbw-shell .pbw-two-col-inputs input[type="date"],
+.pbw-shell .pbw-two-col-inputs input[type="number"] {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Dynamic Item & Envelope Rows (Max 2 Inputs Per Line, Zero Floating Suffixes) */
+.pbw-shell .pbw-block-head {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pbw-shell .pbw-rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pbw-shell .pbw-entry-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  background: var(--color-surface-soft, #f4f9f7);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+.pbw-shell .pbw-row-line {
+  display: grid;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.pbw-shell .pbw-row-line-1 {
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+}
+
+.pbw-shell .pbw-row-line-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pbw-shell .pbw-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.pbw-shell .pbw-mini-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-muted, #4b5563);
+}
+
+.pbw-shell .pbw-entry-row input[type="text"],
+.pbw-shell .pbw-entry-row input[type="number"] {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.625rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--color-bg, #ffffff);
+  border: var(--border-width, 1px) solid var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-sm, 0.375rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.pbw-shell .pbw-item-remove,
+.pbw-shell .pbw-env-remove {
+  inline-size: 2.75rem;
+  block-size: 2.625rem;
+  align-self: end;
+}
+
+.pbw-shell .pbw-env-breakdown-pill {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.625rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text, #111827);
+  background: var(--color-bg, #ffffff);
+  border: var(--border-width, 1px) dashed var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-sm, 0.375rem);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mode B: Live Bank Teller Denomination Summary Box */
+.pbw-shell .pbw-teller-live-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.25rem;
+}
+
+.pbw-shell .pbw-teller-live-total {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary, #0f766e);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pbw-shell .pbw-teller-live-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block-start: 0.625rem;
+}
+
+.pbw-shell .pbw-denom-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  padding: 0.45rem 0.35rem;
+  background: var(--color-surface-soft, #f4f9f7);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-sm, 0.375rem);
+  text-align: center;
+}
+
+.pbw-shell .pbw-denom-chip span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #4b5563);
+}
+
+.pbw-shell .pbw-denom-chip strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text, #111827);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4-Metric Live Summary Bar (Clean 2x2 Grid so Labels Never Squish) */
+.pbw-shell .pbw-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Hide Number Input Spinners (Desktop & Mobile) */
+.pbw-shell input[type="number"]::-webkit-outer-spin-button,
+.pbw-shell input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.pbw-shell input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ==========================================================================
+   Paper Preview (#pbw-paper-sheet) — Strict Anti-Bleed Monochrome Layout
+   ========================================================================== */
+
+/* Mode A: 3-Box Summary Strip & Zero-Based Check Bar */
+.pbw-paper-sheet .pbw-paycheck-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pbw-paper-sheet .hbw-sheet-kpi {
+  padding: 0.34rem 0.22rem;
+}
+
+.pbw-paper-sheet .hbw-sheet-kpi span {
+  font-size: 0.52rem;
+}
+
+.pbw-paper-sheet .hbw-sheet-kpi strong {
+  font-size: 0.62rem;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.pbw-paper-sheet .pbw-sheet-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.28rem 0.42rem;
+  margin-block-end: 0.55rem;
+  font-size: 0.56rem;
+  line-height: 1.3;
+  color: #111111;
+  background: #ffffff;
+  border: 1px solid #111111;
+}
+
+/* Mode B: Teller Section Header Row */
+.pbw-paper-sheet .pbw-section-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-block-end: 0.28rem;
+}
+
+.pbw-paper-sheet .pbw-section-meta-row .hbw-sheet-section-title {
+  margin-block-end: 0;
+}
+
+.pbw-paper-sheet .pbw-sheet-meta-note {
+  font-size: 0.52rem;
+  font-weight: 600;
+  color: #333333;
+  white-space: nowrap;
+}
+
+.pbw-paper-sheet .pbw-teller-section {
+  margin-block-end: 0.65rem;
+}
+
+/* Shared Anti-Bleed Table Rules (.pbw-plan-table, .pbw-teller-table, .pbw-env-table) */
+.pbw-paper-sheet .pbw-plan-table,
+.pbw-paper-sheet .pbw-teller-table,
+.pbw-paper-sheet .pbw-env-table {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.pbw-paper-sheet .pbw-plan-table th,
+.pbw-paper-sheet .pbw-plan-table td,
+.pbw-paper-sheet .pbw-teller-table th,
+.pbw-paper-sheet .pbw-teller-table td,
+.pbw-paper-sheet .pbw-env-table th,
+.pbw-paper-sheet .pbw-env-table td {
+  padding: 0.24rem 0.16rem;
+  font-size: 0.55rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.pbw-paper-sheet .pbw-plan-table thead th,
+.pbw-paper-sheet .pbw-teller-table thead th,
+.pbw-paper-sheet .pbw-env-table thead th {
+  font-size: 0.5rem;
+  letter-spacing: 0;
+}
+
+.pbw-paper-sheet .pbw-plan-table tfoot th,
+.pbw-paper-sheet .pbw-plan-table tfoot td,
+.pbw-paper-sheet .pbw-teller-table tfoot th,
+.pbw-paper-sheet .pbw-teller-table tfoot td,
+.pbw-paper-sheet .pbw-env-table tfoot th,
+.pbw-paper-sheet .pbw-env-table tfoot td {
+  font-size: 0.54rem;
+}
+
+.pbw-paper-sheet .hbw-num-cell {
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.pbw-paper-sheet .pbw-center-cell,
+.pbw-paper-sheet .pbw-check-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pbw-paper-sheet .pbw-check-box {
+  display: inline-block;
+  inline-size: 0.58rem;
+  block-size: 0.58rem;
+  border: 1px solid #111111;
+  background: #ffffff;
+  vertical-align: middle;
+}
+
+/* Mode A Table Column Widths (Total = 100%) */
+.pbw-paper-sheet .pbw-col-due {
+  inline-size: 18%;
+  text-align: left;
+}
+
+.pbw-paper-sheet .pbw-col-item {
+  inline-size: 44%;
+  text-align: left;
+}
+
+.pbw-paper-sheet .pbw-col-amt {
+  inline-size: 24%;
+  text-align: right;
+}
+
+.pbw-paper-sheet .pbw-col-paid {
+  inline-size: 14%;
+  text-align: center;
+}
+
+.pbw-paper-sheet .pbw-plan-table thead .pbw-col-amt {
+  text-align: right;
+}
+
+.pbw-paper-sheet .pbw-plan-table thead .pbw-col-paid {
+  text-align: center;
+}
+
+/* Mode B Teller Table Column Widths (Total = 100%) */
+.pbw-paper-sheet .pbw-tcol-denom {
+  inline-size: 36%;
+  text-align: left;
+}
+
+.pbw-paper-sheet .pbw-tcol-qty {
+  inline-size: 30%;
+  text-align: center;
+}
+
+.pbw-paper-sheet .pbw-tcol-sub {
+  inline-size: 34%;
+  text-align: right;
+}
+
+.pbw-paper-sheet .pbw-teller-table thead .pbw-tcol-qty {
+  text-align: center;
+}
+
+.pbw-paper-sheet .pbw-teller-table thead .pbw-tcol-sub {
+  text-align: right;
+}
+
+/* Mode B Envelopes Table Column Widths (Total = 100%) */
+.pbw-paper-sheet .pbw-ecol-cat {
+  inline-size: 30%;
+  text-align: left;
+}
+
+.pbw-paper-sheet .pbw-ecol-amt {
+  inline-size: 20%;
+  text-align: right;
+}
+
+.pbw-paper-sheet .pbw-ecol-break {
+  inline-size: 36%;
+  text-align: left;
+}
+
+.pbw-paper-sheet .pbw-ecol-chk {
+  inline-size: 14%;
+  text-align: center;
+}
+
+.pbw-paper-sheet .pbw-env-table thead .pbw-ecol-amt {
+  text-align: right;
+}
+
+.pbw-paper-sheet .pbw-env-table thead .pbw-ecol-chk {
+  text-align: center;
+}
+
+/* Single-DOM Mobile Modal Sheet Host */
+#pbw-modal-sheet-host {
+  inline-size: 100%;
+}
+
+#pbw-modal-sheet-host .pbw-paper-sheet {
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+/* Mobile Chrome UX (< 900px) — Scoped to .pbw-* Only */
+@media (max-width: 899.98px) {
+  .pbw-shell .hbw-settings-bar .hbw-setting-group:first-child .hbw-chip {
+    min-inline-size: 0;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.74rem;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Strict 16px on all Tool #7 inputs, selects & textarea to block mobile auto-zoom */
+  .pbw-shell input[type="text"],
+  .pbw-shell input[type="number"],
+  .pbw-shell input[type="date"],
+  .pbw-shell select,
+  .pbw-shell textarea {
+    font-size: 16px;
+  }
+
+  .pbw-shell .pbw-two-col-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .pbw-shell .pbw-entry-row {
+    padding: 0.625rem;
+    gap: 0.5rem;
+  }
+
+  .pbw-shell .pbw-row-line-1 {
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+  }
+
+  .pbw-shell .pbw-row-line-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pbw-shell .pbw-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .pbw-shell .pbw-summary-bar .hbw-summary-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18rem;
+  }
+}
