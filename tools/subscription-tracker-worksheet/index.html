@@ -55,7 +55,7 @@
             "name": "How do I track monthly and yearly subscriptions without linking my bank account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Review your last 12 months of card statements, phone app-store subscriptions, and PayPal recurring payments, then enter each service name, billing cycle, and price here. Everything calculates locally in your browser with no bank credentials or third-party aggregator access."
+              "text": "Review your last 90 days and 12 months of card statements, phone app-store subscriptions, and PayPal recurring payments, then enter each service name, billing cycle, and price here. Everything calculates locally in your browser with no bank credentials or third-party aggregator access."
             }
           },
           {
@@ -322,7 +322,8 @@
                 </div>
 
                 <!-- Shared Optional Audit Notes & Cancellation Reminders -->
-                <div class="hbw-card-block">
+                <fieldset class="hbw-card-block hbw-fieldset">
+                  <legend class="visually-hidden">Audit notes and cancellation reminders</legend>
                   <div class="form-field">
                     <label for="sat-notes">Audit notes &amp; cancellation reminders <span aria-hidden="true">(optional)</span></label>
                     <textarea
@@ -335,7 +336,7 @@
                     ></textarea>
                     <small id="sat-notes-help">Prints inside the bottom notes box on your PDF sheet.</small>
                   </div>
-                </div>
+                </fieldset>
 
                 <!-- Context-Aware 4-Metric Live Summary Card + Secondary Breakdown Strip -->
                 <div class="hbw-summary-bar sat-summary-bar" aria-label="Live subscription audit summary">
@@ -382,27 +383,28 @@
                 </div>
               </form>
 
-              <!-- HTML5 Template: Mode A Active Subscription Row (Max 2 Controls Per Mobile Row) -->
+              <!-- HTML5 Template: Mode A Active Subscription Row (Valid Fieldset + Semantic Labels, Max 2 Controls Per Row) -->
               <template id="sat-mode-a-row-tpl">
-                <div class="sat-entry-row sat-sub-row">
+                <fieldset class="sat-entry-row sat-sub-row">
+                  <legend class="visually-hidden">Active subscription entry</legend>
+
                   <div class="sat-row-line sat-row-line-1">
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Service Name</span>
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Service Name</span>
                       <input
                         type="text"
                         class="sat-sub-name"
                         maxlength="40"
                         placeholder="e.g. Streaming Bundle"
-                        aria-label="Subscription service name"
                       />
-                    </div>
+                    </label>
                     <button type="button" class="hbw-row-remove sat-sub-remove" aria-label="Remove subscription row">&times;</button>
                   </div>
 
                   <div class="sat-row-line sat-row-line-2">
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Category</span>
-                      <select class="sat-sub-category" aria-label="Subscription category">
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Category</span>
+                      <select class="sat-sub-category">
                         <option value="Streaming">Streaming</option>
                         <option value="Software &amp; Cloud">Software &amp; Cloud</option>
                         <option value="Fitness &amp; Health">Fitness &amp; Health</option>
@@ -411,10 +413,10 @@
                         <option value="Utilities &amp; Telecom">Utilities &amp; Telecom</option>
                         <option value="Other">Other</option>
                       </select>
-                    </div>
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Billing Cycle</span>
-                      <select class="sat-sub-cycle" aria-label="Billing cycle">
+                    </label>
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Billing Cycle</span>
+                      <select class="sat-sub-cycle">
                         <option value="Weekly">Weekly</option>
                         <option value="Bi-Weekly">Bi-Weekly</option>
                         <option value="Monthly" selected>Monthly</option>
@@ -422,12 +424,12 @@
                         <option value="Semi-Annual">Semi-Annual</option>
                         <option value="Yearly">Yearly</option>
                       </select>
-                    </div>
+                    </label>
                   </div>
 
                   <div class="sat-row-line sat-row-line-2">
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Cost per Cycle</span>
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Cost per Cycle</span>
                       <input
                         type="number"
                         class="sat-sub-cost"
@@ -435,11 +437,10 @@
                         min="0"
                         inputmode="decimal"
                         placeholder="0.00"
-                        aria-label="Cost per billing cycle"
                       />
-                    </div>
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Billing Day (1&ndash;31)</span>
+                    </label>
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Billing Day (1&ndash;31)</span>
                       <input
                         type="number"
                         class="sat-sub-day"
@@ -449,49 +450,49 @@
                         inputmode="numeric"
                         pattern="[0-9]*"
                         placeholder="15"
-                        aria-label="Billing day of month from 1 to 31"
                       />
-                    </div>
+                    </label>
                   </div>
 
                   <div class="sat-row-line sat-row-line-2">
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Action Tag</span>
-                      <select class="sat-sub-action" aria-label="Keep, review, or cancel action tag">
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Action Tag</span>
+                      <select class="sat-sub-action">
                         <option value="Keep">Keep</option>
                         <option value="Review">Review</option>
                         <option value="Cancel">Cancel</option>
                       </select>
-                    </div>
+                    </label>
                     <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">True Annual Cost</span>
+                      <span class="sat-mini-label">True Annual Cost</span>
                       <output class="sat-sub-annual-pill" aria-live="polite">$0.00 / yr</output>
                     </div>
                   </div>
-                </div>
+                </fieldset>
               </template>
 
-              <!-- HTML5 Template: Mode B Annual Renewal Row (Max 2 Controls Per Mobile Row) -->
+              <!-- HTML5 Template: Mode B Annual Renewal Row (Valid Fieldset + Semantic Labels, Max 2 Controls Per Row) -->
               <template id="sat-mode-b-row-tpl">
-                <div class="sat-entry-row sat-ren-row">
+                <fieldset class="sat-entry-row sat-ren-row">
+                  <legend class="visually-hidden">Annual renewal entry</legend>
+
                   <div class="sat-row-line sat-row-line-1">
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Service / Membership Name</span>
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Service / Membership Name</span>
                       <input
                         type="text"
                         class="sat-ren-name"
                         maxlength="40"
                         placeholder="e.g. Annual Warehouse Membership"
-                        aria-label="Annual renewal service or membership name"
                       />
-                    </div>
+                    </label>
                     <button type="button" class="hbw-row-remove sat-ren-remove" aria-label="Remove annual renewal row">&times;</button>
                   </div>
 
                   <div class="sat-row-line sat-row-line-2">
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Renewal Month</span>
-                      <select class="sat-ren-month" aria-label="Renewal month">
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Renewal Month</span>
+                      <select class="sat-ren-month">
                         <option value="1">January</option>
                         <option value="2">February</option>
                         <option value="3">March</option>
@@ -505,9 +506,9 @@
                         <option value="11">November</option>
                         <option value="12">December</option>
                       </select>
-                    </div>
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Renewal Day (1&ndash;31)</span>
+                    </label>
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Renewal Day (1&ndash;31)</span>
                       <input
                         type="number"
                         class="sat-ren-day"
@@ -517,14 +518,13 @@
                         inputmode="numeric"
                         pattern="[0-9]*"
                         placeholder="15"
-                        aria-label="Renewal day of month from 1 to 31"
                       />
-                    </div>
+                    </label>
                   </div>
 
                   <div class="sat-row-line sat-row-line-2">
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Annual Cost</span>
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Annual Cost</span>
                       <input
                         type="number"
                         class="sat-ren-cost"
@@ -532,18 +532,17 @@
                         min="0"
                         inputmode="decimal"
                         placeholder="0.00"
-                        aria-label="Annual renewal cost"
                       />
-                    </div>
-                    <div class="sat-mini-field">
-                      <span class="sat-mini-label" aria-hidden="true">Renewal Type</span>
-                      <select class="sat-ren-type" aria-label="Auto-renew or manual payment type">
+                    </label>
+                    <label class="sat-mini-field">
+                      <span class="sat-mini-label">Renewal Type</span>
+                      <select class="sat-ren-type">
                         <option value="Auto-Renew">Auto-Renew</option>
                         <option value="Manual">Manual</option>
                       </select>
-                    </div>
+                    </label>
                   </div>
-                </div>
+                </fieldset>
               </template>
             </div>
 
@@ -710,7 +709,7 @@
     <!-- Mobile Zoomable Preview Modal (100dvh, Single Live DOM Host) -->
     <div
       id="sat-preview-modal"
-      class="hbw-modal"
+      class="hbw-modal sat-modal"
       role="dialog"
       aria-modal="true"
       aria-labelledby="sat-modal-title"
@@ -866,17 +865,17 @@
                 <td>Forgotten fitness apps, photo editors, cloud tiers, and mobile games</td>
               </tr>
               <tr>
-                <td><strong>2. Payment wallets &amp; hubs</strong></td>
+                <td><strong>2. PayPal &amp; wallet auto-pay</strong></td>
                 <td>PayPal Automatic Payments &amp; Amazon Channels</td>
                 <td>Add-on video channels, software licenses, and digital news memberships</td>
               </tr>
               <tr>
-                <td><strong>3. 12-month statements</strong></td>
+                <td><strong>3. 90-day &amp; 12-month statements</strong></td>
                 <td>Primary checking account &amp; every secondary credit card</td>
-                <td>Once-a-year charges: Prime, warehouse clubs, domains, antivirus, roadside cover</td>
+                <td>Monthly/quarterly leaks (last 90 days) plus annual Prime, club, domain, and roadside renewals</td>
               </tr>
               <tr>
-                <td><strong>4. Free-trial traps</strong></td>
+                <td><strong>4. Free-trial reminders</strong></td>
                 <td>Email inbox search for &ldquo;trial&rdquo;, &ldquo;renewal&rdquo;, or &ldquo;receipt&rdquo;</td>
                 <td>Introductory offers set to auto-renew at full price in the next 30 days</td>
               </tr>
@@ -924,7 +923,7 @@
           <article class="faq-item feature-card">
             <details>
               <summary>How do I track monthly and yearly subscriptions without linking my bank account?</summary>
-              <p>Review your last 12 months of card statements, phone app-store subscriptions, and PayPal recurring payments, then enter each service name, billing cycle, and price here. Everything calculates locally in your browser with no bank credentials or third-party aggregator access.</p>
+              <p>Review your last 90 days and 12 months of card statements, phone app-store subscriptions, and PayPal recurring payments, then enter each service name, billing cycle, and price here. Everything calculates locally in your browser with no bank credentials or third-party aggregator access.</p>
             </details>
           </article>
 
