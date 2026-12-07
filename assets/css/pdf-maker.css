@@ -3825,7 +3825,9 @@
 
 .pbw-shell .pbw-row-line-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
 }
+
 
 .pbw-shell .pbw-mini-field {
   display: flex;
@@ -3907,12 +3909,14 @@
   align-items: center;
   justify-content: center;
   gap: 0.12rem;
-  padding: 0.45rem 0.35rem;
+  min-inline-size: 0;
+  padding: 0.45rem 0.25rem;
   background: var(--color-surface-soft, #f4f9f7);
   border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
   border-radius: var(--radius-sm, 0.375rem);
   text-align: center;
 }
+
 
 .pbw-shell .pbw-denom-chip span {
   font-size: 0.72rem;
@@ -3932,6 +3936,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
+}
+
+.pbw-shell .pbw-summary-bar .hbw-summary-stat,
+.pbw-shell .pbw-summary-bar .hbw-stat-value {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
 }
 
 /* Hide Number Input Spinners (Desktop & Mobile) */
@@ -4045,6 +4055,13 @@
   font-size: 0.54rem;
 }
 
+.pbw-paper-sheet .pbw-plan-table tfoot th,
+.pbw-paper-sheet .pbw-teller-table tfoot th,
+.pbw-paper-sheet .pbw-env-table tfoot th {
+  text-align: left;
+}
+
+
 .pbw-paper-sheet .hbw-num-cell {
   white-space: normal;
   font-variant-numeric: tabular-nums;
@@ -4120,12 +4137,12 @@
 
 /* Mode B Envelopes Table Column Widths (Total = 100%) */
 .pbw-paper-sheet .pbw-ecol-cat {
-  inline-size: 30%;
+  inline-size: 27%;
   text-align: left;
 }
 
 .pbw-paper-sheet .pbw-ecol-amt {
-  inline-size: 20%;
+  inline-size: 22%;
   text-align: right;
 }
 
@@ -4135,9 +4152,10 @@
 }
 
 .pbw-paper-sheet .pbw-ecol-chk {
-  inline-size: 14%;
+  inline-size: 15%;
   text-align: center;
 }
+
 
 .pbw-paper-sheet .pbw-env-table thead .pbw-ecol-amt {
   text-align: right;
@@ -4159,10 +4177,31 @@
 
 /* Mobile Chrome UX (< 900px) — Scoped to .pbw-* Only */
 @media (max-width: 899.98px) {
-  .pbw-shell .hbw-settings-bar .hbw-setting-group:first-child .hbw-chip {
+  .pbw-shell .pbw-settings-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 0.5rem;
+  }
+
+  .pbw-shell .pbw-settings-bar .hbw-setting-group:nth-child(1),
+  .pbw-shell .pbw-settings-bar .hbw-setting-group:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .pbw-shell .pbw-settings-bar .hbw-setting-group {
     min-inline-size: 0;
-    padding: 0.4rem 0.35rem;
-    font-size: 0.74rem;
+  }
+
+  .pbw-shell .pbw-settings-bar .hbw-pill-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: 100%;
+  }
+
+  .pbw-shell .pbw-settings-bar .hbw-chip {
+    min-inline-size: 0;
+    padding: 0.42rem 0.35rem;
+    font-size: 0.75rem;
     white-space: normal;
     line-height: 1.2;
     text-align: center;
@@ -4178,9 +4217,14 @@
   }
 
   .pbw-shell .pbw-two-col-inputs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
     gap: 0.5rem;
   }
+
+  .pbw-shell .pbw-two-col-inputs input[type="date"] {
+    padding-inline: 0.45rem;
+  }
+
 
   .pbw-shell .pbw-entry-row {
     padding: 0.625rem;
