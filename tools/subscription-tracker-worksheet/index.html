@@ -167,26 +167,26 @@
           <div class="hbw-settings-bar sat-settings-bar" role="region" aria-label="Subscription tracker sheet settings">
             <div class="hbw-setting-group sat-mode-group">
               <span class="hbw-setting-label" id="sat-mode-label">Sheet Mode</span>
-              <div class="hbw-pill-group" role="tablist" aria-labelledby="sat-mode-label">
+            <div class="hbw-pill-group" role="tablist" aria-labelledby="sat-mode-label">
                 <button
                   type="button"
                   class="quick-chip hbw-chip is-active"
-                  id="sat-tab-audit"
+                  id="sat-tab-mode-a"
                   data-mode="audit"
                   role="tab"
                   aria-selected="true"
-                  aria-controls="sat-panel-audit"
+                  aria-controls="sat-panel-mode-a"
                 >
                   Active Subscriptions Audit
                 </button>
                 <button
                   type="button"
                   class="quick-chip hbw-chip"
-                  id="sat-tab-calendar"
+                  id="sat-tab-mode-b"
                   data-mode="calendar"
                   role="tab"
                   aria-selected="false"
-                  aria-controls="sat-panel-calendar"
+                  aria-controls="sat-panel-mode-b"
                 >
                   12-Month Annual Renewals
                 </button>
@@ -195,7 +195,7 @@
 
             <div class="hbw-setting-group sat-paper-group">
               <span class="hbw-setting-label" id="sat-paper-label">Paper Size</span>
-              <div class="hbw-pill-group" role="radiogroup" aria-labelledby="sat-paper-label">
+              <div id="sat-paper-size" class="hbw-pill-group" role="radiogroup" aria-labelledby="sat-paper-label">
                 <button
                   type="button"
                   class="quick-chip hbw-chip is-active"
@@ -256,36 +256,37 @@
                     <small id="sat-sheet-title-help">Prints as the main heading at the top of your PDF worksheet.</small>
                   </div>
 
-                  <div class="form-field">
-                    <label for="sat-audit-period">Audit date or period note</label>
+                                    <div class="form-field">
+                    <label for="sat-sheet-subtitle">Audit date or period note</label>
                     <input
-                      id="sat-audit-period"
-                      name="sat-audit-period"
+                      id="sat-sheet-subtitle"
+                      name="sat-sheet-subtitle"
                       type="text"
                       maxlength="32"
                       value="Q1 2027 Review"
                       placeholder="e.g. Jan 2027 or Q1 Review"
-                      aria-describedby="sat-audit-period-help"
+                      aria-describedby="sat-sheet-subtitle-help"
                     />
-                    <small id="sat-audit-period-help">Leave blank if you prefer a handwritten Date line on paper.</small>
+                    <small id="sat-sheet-subtitle-help">Leave blank if you prefer a handwritten Date line on paper.</small>
                   </div>
                 </fieldset>
 
                 <!-- MODE A PANEL: Active Subscriptions Audit -->
                 <div
-                  id="sat-panel-audit"
+                  id="sat-panel-mode-a"
                   class="sat-mode-panel"
                   role="tabpanel"
-                  aria-labelledby="sat-tab-audit"
+                  aria-labelledby="sat-tab-mode-a"
                 >
                   <fieldset id="sat-mode-a-block" class="hbw-card-block hbw-fieldset sat-list-block">
                     <legend class="visually-hidden">Active subscriptions and recurring charges</legend>
                     <div class="hbw-block-head sat-block-head">
                       <h3 class="hbw-block-title">Active subscriptions &amp; recurring services</h3>
-                      <button type="button" id="sat-add-sub" class="button button-secondary hbw-btn-sm">
+                      <button type="button" id="sat-add-sub-btn" class="button button-secondary hbw-btn-sm">
                         + Add Subscription
                       </button>
                     </div>
+
                     <p class="hbw-block-desc">
                       Add streaming, software, fitness, delivery, or membership plans. Tag any
                       service <strong>Cancel</strong> to calculate instant annual savings. Never
@@ -296,18 +297,18 @@
                   </fieldset>
                 </div>
 
-                <!-- MODE B PANEL: 12-Month Annual Renewals Calendar -->
+              <!-- MODE B PANEL: 12-Month Annual Renewals Calendar -->
                 <div
-                  id="sat-panel-calendar"
+                  id="sat-panel-mode-b"
                   class="sat-mode-panel"
                   role="tabpanel"
-                  aria-labelledby="sat-tab-calendar"
+                  aria-labelledby="sat-tab-mode-b"
                 >
                   <fieldset id="sat-mode-b-block" class="hbw-card-block hbw-fieldset sat-list-block">
                     <legend class="visually-hidden">12-month annual renewals schedule</legend>
                     <div class="hbw-block-head sat-block-head">
                       <h3 class="hbw-block-title">12-month annual renewals (Jan&ndash;Dec)</h3>
-                      <button type="button" id="sat-add-ren" class="button button-secondary hbw-btn-sm">
+                      <button type="button" id="sat-add-renewal-btn" class="button button-secondary hbw-btn-sm">
                         + Add Annual Renewal
                       </button>
                     </div>
@@ -363,7 +364,7 @@
 
                 <!-- Form Utility Actions -->
                 <div class="hbw-actions-row">
-                  <button type="button" id="sat-download-pdf" class="button button-primary hbw-btn-download">
+               <button type="button" id="sat-download-pdf-btn" class="button button-primary hbw-btn-download">
                     &#11015;&#65039; Download PDF
                   </button>
                   <button type="button" id="sat-clear-btn" class="button button-secondary">
@@ -723,7 +724,7 @@
             <button type="button" id="sat-zoom-out" class="hbw-zoom-btn" aria-label="Zoom out">&minus;</button>
             <span id="sat-zoom-level" class="hbw-zoom-level">100%</span>
             <button type="button" id="sat-zoom-in" class="hbw-zoom-btn" aria-label="Zoom in">+</button>
-            <button type="button" id="sat-modal-close" class="hbw-modal-close" aria-label="Close preview">&times;</button>
+          <button type="button" id="sat-close-modal-btn" class="hbw-modal-close" aria-label="Close preview">&times;</button>
           </div>
         </div>
         <div id="sat-modal-body" class="hbw-modal-body">
