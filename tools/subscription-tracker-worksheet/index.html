@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Free Printable Subscription Tracker PDF (Auto-Math Audit &amp; Annual Calendar)</title>
+  <meta name="description" content="Build a custom printable subscription tracker PDF for free. Auto-calculate true annual costs, tag Keep or Cancel to see savings, and print US Letter or A4 sheets with zero login." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="canonical" href="https://householdexpensetools.com/tools/subscription-tracker-worksheet/" />
+
+  <meta property="og:title" content="Free Printable Subscription Tracker PDF (Auto-Math Audit &amp; Annual Calendar)" />
+  <meta property="og:description" content="Audit weekly, monthly, quarterly, and yearly subscriptions in your browser, tag Keep or Cancel to tally annual savings, and export an ink-saver US Letter or A4 PDF with no sign-up." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://householdexpensetools.com/tools/subscription-tracker-worksheet/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free Printable Subscription Tracker PDF (Auto-Math Audit &amp; Annual Calendar)" />
+  <meta name="twitter:description" content="Calculate true yearly subscription costs, map 12-month renewals, and print a clean black-and-white cancellation checklist PDF locally." />
+
+  <!-- Structured Data: WebApplication + Exact-Match FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://householdexpensetools.com/tools/subscription-tracker-worksheet/#app",
+        "name": "Printable Subscription Tracker & Audit Worksheet PDF",
+        "url": "https://householdexpensetools.com/tools/subscription-tracker-worksheet/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based subscription audit worksheet and 12-month annual renewals calendar with automatic billing-cycle normalization, Keep/Review/Cancel savings math, and ink-saver US Letter or A4 PDF export."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://householdexpensetools.com/tools/subscription-tracker-worksheet/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this printable subscription tracker PDF completely free to download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can customize your list or click Clear / Start Blank to download an unlimited number of clean US Letter or A4 PDFs at zero cost, with no account, email signup, or paid upgrade required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I track monthly and yearly subscriptions without linking my bank account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Review your last 12 months of card statements, phone app-store subscriptions, and PayPal recurring payments, then enter each service name, billing cycle, and price here. Everything calculates locally in your browser with no bank credentials or third-party aggregator access."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I print this subscription audit sheet on both US Letter and A4 paper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Paper Size toggle at the top to switch between US Letter (8.5 x 11 inches) and international A4 (210 x 297 mm). Both layouts use 12.7 mm binder-friendly margins and pure white ink-saver tables."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Keep, Review, and Cancel savings calculation work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every subscription is converted into its true yearly cost based on its billing cycle. Marking an item as Cancel adds its annual cost to Potential Annual Savings and subtracts it from your total to show your revised yearly spend, while Review flags borderline charges to check before renewal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a subscription tracker and a monthly bill tracker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A monthly bill tracker focuses on essential recurring household bills like rent, utilities, and loan due dates so nothing is paid late. A subscription tracker isolates optional streaming, software, gym, and annual memberships so you can spot forgotten charges and cancel unused services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often should I audit my recurring subscriptions and annual renewals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run a full active subscription audit once every quarter—roughly every three months—to catch unused streaming channels and expired free trials, and review your 12-month annual renewals calendar at the start of each month so yearly charges never surprise your checking account."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../../manifest.json" />
+
+  <link rel="stylesheet" href="../../assets/css/reset.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/typography.css" />
+  <link rel="stylesheet" href="../../assets/css/layout.css" />
+  <link rel="stylesheet" href="../../assets/css/components.css" />
+  <link rel="stylesheet" href="../../assets/css/utilities.css" />
+  <link rel="stylesheet" href="../../assets/css/responsive.css" />
+  <link rel="stylesheet" href="../../assets/css/pdf-maker.css?v=10" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Household Expense Tools home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" focusable="false">
+            <rect x="4" y="3" width="20" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M9 9h10M9 14h10M9 19h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Household Expense Tools</span>
+      </a>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../">Tools</a></li>
+          <li><a href="../../#why-use">Why Use Us</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="container hbw-container">
+        <p class="eyebrow">Subscription audit &amp; annual renewals PDF</p>
+        <div class="hero-text">
+          <h1>Printable Subscription Tracker &amp; Audit Worksheet PDF</h1>
+          <p>
+            Calculate the true annual cost of weekly, monthly, quarterly, and yearly subscriptions,
+            tag services to Keep, Review, or Cancel for instant savings totals, or print a 12-month
+            renewals calendar on US Letter or A4 paper with zero login.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section hbw-tool-section" aria-labelledby="sat-tracker-heading">
+      <div class="container hbw-container">
+        <article id="sat-shell" class="tool-card hbw-shell sat-shell" data-mode="audit">
+          <div class="section-heading hbw-header-row">
+            <div>
+              <h2 id="sat-tracker-heading">Build your printable subscription audit or annual renewals calendar</h2>
+              <p>
+                Enter your recurring services below for automatic yearly totals and cancellation
+                savings, or click Clear / Start Blank to print a clean empty checklist right away.
+              </p>
+            </div>
+          </div>
+
+          <!-- Top Settings Bar -->
+          <div class="hbw-settings-bar sat-settings-bar" role="region" aria-label="Subscription tracker sheet settings">
+            <div class="hbw-setting-group sat-mode-group">
+              <span class="hbw-setting-label" id="sat-mode-label">Sheet Mode</span>
+              <div class="hbw-pill-group" role="tablist" aria-labelledby="sat-mode-label">
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip is-active"
+                  id="sat-tab-audit"
+                  data-mode="audit"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="sat-panel-audit"
+                >
+                  Active Subscriptions Audit
+                </button>
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip"
+                  id="sat-tab-calendar"
+                  data-mode="calendar"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="sat-panel-calendar"
+                >
+                  12-Month Annual Renewals
+                </button>
+              </div>
+            </div>
+
+            <div class="hbw-setting-group sat-paper-group">
+              <span class="hbw-setting-label" id="sat-paper-label">Paper Size</span>
+              <div class="hbw-pill-group" role="radiogroup" aria-labelledby="sat-paper-label">
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip is-active"
+                  id="sat-paper-letter"
+                  data-paper="letter"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  US Letter (8.5&Prime; &times; 11&Prime;)
+                </button>
+                <button
+                  type="button"
+                  class="quick-chip hbw-chip"
+                  id="sat-paper-a4"
+                  data-paper="a4"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  A4 (210 &times; 297 mm)
+                </button>
+              </div>
+            </div>
+
+            <div class="hbw-setting-group hbw-select-group sat-currency-group">
+              <label class="hbw-setting-label" for="sat-currency">Currency</label>
+              <select id="sat-currency" class="hbw-select" aria-describedby="sat-currency-note">
+                <option value="$" data-code="USD" selected>$ USD</option>
+                <option value="C$" data-code="CAD">C$ CAD</option>
+                <option value="£" data-code="GBP">&pound; GBP</option>
+                <option value="A$" data-code="AUD">A$ AUD</option>
+                <option value="€" data-code="EUR">&euro; EUR</option>
+                <option value="₹" data-code="INR">&#8377; INR</option>
+                <option value="¥" data-code="JPY">&yen; JPY</option>
+              </select>
+              <small id="sat-currency-note" class="hbw-micro-note">Display symbol only. No live exchange-rate conversion.</small>
+            </div>
+          </div>
+
+          <!-- 2-Column Split Workspace -->
+          <div class="hbw-workspace">
+            <!-- Left Column: Builder Form -->
+            <div class="hbw-builder-panel">
+              <form id="sat-form" class="hbw-form" novalidate>
+                <!-- Worksheet Header Inputs -->
+                <fieldset class="hbw-card-block hbw-fieldset">
+                  <legend class="visually-hidden">Worksheet title and audit period</legend>
+                  <div class="form-field sat-title-field">
+                    <label for="sat-sheet-title">Worksheet title</label>
+                    <input
+                      id="sat-sheet-title"
+                      name="sat-sheet-title"
+                      type="text"
+                      maxlength="64"
+                      value="Household Subscription &amp; Recurring Bills Audit"
+                      placeholder="e.g. Household Subscription &amp; Recurring Bills Audit"
+                      aria-describedby="sat-sheet-title-help"
+                    />
+                    <small id="sat-sheet-title-help">Prints as the main heading at the top of your PDF worksheet.</small>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="sat-audit-period">Audit date or period note</label>
+                    <input
+                      id="sat-audit-period"
+                      name="sat-audit-period"
+                      type="text"
+                      maxlength="32"
+                      value="Q1 2027 Review"
+                      placeholder="e.g. Jan 2027 or Q1 Review"
+                      aria-describedby="sat-audit-period-help"
+                    />
+                    <small id="sat-audit-period-help">Leave blank if you prefer a handwritten Date line on paper.</small>
+                  </div>
+                </fieldset>
+
+                <!-- MODE A PANEL: Active Subscriptions Audit -->
+                <div
+                  id="sat-panel-audit"
+                  class="sat-mode-panel"
+                  role="tabpanel"
+                  aria-labelledby="sat-tab-audit"
+                >
+                  <fieldset id="sat-mode-a-block" class="hbw-card-block hbw-fieldset sat-list-block">
+                    <legend class="visually-hidden">Active subscriptions and recurring charges</legend>
+                    <div class="hbw-block-head sat-block-head">
+                      <h3 class="hbw-block-title">Active subscriptions &amp; recurring services</h3>
+                      <button type="button" id="sat-add-sub" class="button button-secondary hbw-btn-sm">
+                        + Add Subscription
+                      </button>
+                    </div>
+                    <p class="hbw-block-desc">
+                      Add streaming, software, fitness, delivery, or membership plans. Tag any
+                      service <strong>Cancel</strong> to calculate instant annual savings. Never
+                      enter card numbers, bank accounts, or passwords.
+                    </p>
+
+                    <div id="sat-mode-a-list" class="sat-rows-list" aria-label="Active subscriptions list"></div>
+                  </fieldset>
+                </div>
+
+                <!-- MODE B PANEL: 12-Month Annual Renewals Calendar -->
+                <div
+                  id="sat-panel-calendar"
+                  class="sat-mode-panel"
+                  role="tabpanel"
+                  aria-labelledby="sat-tab-calendar"
+                >
+                  <fieldset id="sat-mode-b-block" class="hbw-card-block hbw-fieldset sat-list-block">
+                    <legend class="visually-hidden">12-month annual renewals schedule</legend>
+                    <div class="hbw-block-head sat-block-head">
+                      <h3 class="hbw-block-title">12-month annual renewals (Jan&ndash;Dec)</h3>
+                      <button type="button" id="sat-add-ren" class="button button-secondary hbw-btn-sm">
+                        + Add Annual Renewal
+                      </button>
+                    </div>
+                    <p class="hbw-block-desc">
+                      List once-a-year charges such as Prime, warehouse clubs, insurance, car
+                      registration, domains, or roadside cover. Entries sort automatically from
+                      January to December.
+                    </p>
+
+                    <div id="sat-mode-b-list" class="sat-rows-list" aria-label="Annual renewals list"></div>
+                  </fieldset>
+                </div>
+
+                <!-- Shared Optional Audit Notes & Cancellation Reminders -->
+                <div class="hbw-card-block">
+                  <div class="form-field">
+                    <label for="sat-notes">Audit notes &amp; cancellation reminders <span aria-hidden="true">(optional)</span></label>
+                    <textarea
+                      id="sat-notes"
+                      name="sat-notes"
+                      rows="2"
+                      maxlength="240"
+                      placeholder="Leave blank for ruled writing lines on paper, or note reminders (e.g. Cancel gym app before the 18th; check Apple Subscriptions and PayPal autopay)."
+                      aria-describedby="sat-notes-help"
+                    ></textarea>
+                    <small id="sat-notes-help">Prints inside the bottom notes box on your PDF sheet.</small>
+                  </div>
+                </div>
+
+                <!-- Context-Aware 4-Metric Live Summary Card + Secondary Breakdown Strip -->
+                <div class="hbw-summary-bar sat-summary-bar" aria-label="Live subscription audit summary">
+                  <div class="hbw-summary-stat">
+                    <span id="sat-sum-label-1" class="hbw-stat-label">Monthly Equivalent</span>
+                    <strong id="sat-sum-val-1" class="hbw-stat-value">$51.38</strong>
+                  </div>
+                  <div class="hbw-summary-stat">
+                    <span id="sat-sum-label-2" class="hbw-stat-label">Total Annual Spend</span>
+                    <strong id="sat-sum-val-2" class="hbw-stat-value">$616.52</strong>
+                  </div>
+                  <div class="hbw-summary-stat">
+                    <span id="sat-sum-label-3" class="hbw-stat-label">Cancel Savings / Yr</span>
+                    <strong id="sat-sum-val-3" class="hbw-stat-value">$179.88</strong>
+                  </div>
+                  <div class="hbw-summary-stat hbw-stat-balance">
+                    <span id="sat-sum-label-4" class="hbw-stat-label">New Annual Spend</span>
+                    <strong id="sat-sum-val-4" class="hbw-stat-value">$436.64</strong>
+                  </div>
+                  <div id="sat-sum-meta-row" class="sat-summary-meta-row">
+                    <span id="sat-sum-meta-text">5 active services &bull; Review flagged: $119.88/yr</span>
+                  </div>
+                </div>
+
+                <!-- Form Utility Actions -->
+                <div class="hbw-actions-row">
+                  <button type="button" id="sat-download-pdf" class="button button-primary hbw-btn-download">
+                    &#11015;&#65039; Download PDF
+                  </button>
+                  <button type="button" id="sat-clear-btn" class="button button-secondary">
+                    Clear / Start Blank
+                  </button>
+                  <button type="button" id="sat-reset-btn" class="button button-secondary">
+                    Reset Sample Data
+                  </button>
+                </div>
+
+                <p class="privacy-note hbw-trust-badge">
+                  &#128274; 100% Private: Saved only in your browser (<code>sat_subscription_tracker_v1</code>) with zero server uploads and no bank linking. Never enter SSN, bank account/routing numbers, full credit card numbers, or passwords.
+                </p>
+
+                <div id="sat-status" class="status-message" role="status" aria-live="polite">
+                  Customize your subscriptions or annual renewals above, check the live sheet, then download your ink-saver PDF.
+                </div>
+              </form>
+
+              <!-- HTML5 Template: Mode A Active Subscription Row (Max 2 Controls Per Mobile Row) -->
+              <template id="sat-mode-a-row-tpl">
+                <div class="sat-entry-row sat-sub-row">
+                  <div class="sat-row-line sat-row-line-1">
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Service Name</span>
+                      <input
+                        type="text"
+                        class="sat-sub-name"
+                        maxlength="40"
+                        placeholder="e.g. Streaming Bundle"
+                        aria-label="Subscription service name"
+                      />
+                    </div>
+                    <button type="button" class="hbw-row-remove sat-sub-remove" aria-label="Remove subscription row">&times;</button>
+                  </div>
+
+                  <div class="sat-row-line sat-row-line-2">
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Category</span>
+                      <select class="sat-sub-category" aria-label="Subscription category">
+                        <option value="Streaming">Streaming</option>
+                        <option value="Software &amp; Cloud">Software &amp; Cloud</option>
+                        <option value="Fitness &amp; Health">Fitness &amp; Health</option>
+                        <option value="Delivery &amp; Shopping">Delivery &amp; Shopping</option>
+                        <option value="News &amp; Gaming">News &amp; Gaming</option>
+                        <option value="Utilities &amp; Telecom">Utilities &amp; Telecom</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Billing Cycle</span>
+                      <select class="sat-sub-cycle" aria-label="Billing cycle">
+                        <option value="Weekly">Weekly</option>
+                        <option value="Bi-Weekly">Bi-Weekly</option>
+                        <option value="Monthly" selected>Monthly</option>
+                        <option value="Quarterly">Quarterly</option>
+                        <option value="Semi-Annual">Semi-Annual</option>
+                        <option value="Yearly">Yearly</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="sat-row-line sat-row-line-2">
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Cost per Cycle</span>
+                      <input
+                        type="number"
+                        class="sat-sub-cost"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="0.00"
+                        aria-label="Cost per billing cycle"
+                      />
+                    </div>
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Billing Day (1&ndash;31)</span>
+                      <input
+                        type="number"
+                        class="sat-sub-day"
+                        step="1"
+                        min="1"
+                        max="31"
+                        inputmode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="15"
+                        aria-label="Billing day of month from 1 to 31"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="sat-row-line sat-row-line-2">
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Action Tag</span>
+                      <select class="sat-sub-action" aria-label="Keep, review, or cancel action tag">
+                        <option value="Keep">Keep</option>
+                        <option value="Review">Review</option>
+                        <option value="Cancel">Cancel</option>
+                      </select>
+                    </div>
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">True Annual Cost</span>
+                      <output class="sat-sub-annual-pill" aria-live="polite">$0.00 / yr</output>
+                    </div>
+                  </div>
+                </div>
+              </template>
+
+              <!-- HTML5 Template: Mode B Annual Renewal Row (Max 2 Controls Per Mobile Row) -->
+              <template id="sat-mode-b-row-tpl">
+                <div class="sat-entry-row sat-ren-row">
+                  <div class="sat-row-line sat-row-line-1">
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Service / Membership Name</span>
+                      <input
+                        type="text"
+                        class="sat-ren-name"
+                        maxlength="40"
+                        placeholder="e.g. Annual Warehouse Membership"
+                        aria-label="Annual renewal service or membership name"
+                      />
+                    </div>
+                    <button type="button" class="hbw-row-remove sat-ren-remove" aria-label="Remove annual renewal row">&times;</button>
+                  </div>
+
+                  <div class="sat-row-line sat-row-line-2">
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Renewal Month</span>
+                      <select class="sat-ren-month" aria-label="Renewal month">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                      </select>
+                    </div>
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Renewal Day (1&ndash;31)</span>
+                      <input
+                        type="number"
+                        class="sat-ren-day"
+                        step="1"
+                        min="1"
+                        max="31"
+                        inputmode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="15"
+                        aria-label="Renewal day of month from 1 to 31"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="sat-row-line sat-row-line-2">
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Annual Cost</span>
+                      <input
+                        type="number"
+                        class="sat-ren-cost"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="0.00"
+                        aria-label="Annual renewal cost"
+                      />
+                    </div>
+                    <div class="sat-mini-field">
+                      <span class="sat-mini-label" aria-hidden="true">Renewal Type</span>
+                      <select class="sat-ren-type" aria-label="Auto-renew or manual payment type">
+                        <option value="Auto-Renew">Auto-Renew</option>
+                        <option value="Manual">Manual</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+
+            <!-- Right Column: Single Live WYSIWYG Ink-Saver Paper Preview -->
+            <aside class="hbw-preview-panel" aria-label="Live printable subscription tracker preview">
+              <div class="hbw-preview-toolbar">
+                <span class="hbw-preview-badge">Live Print Preview</span>
+                <span id="sat-preview-meta" class="hbw-preview-meta">US Letter &bull; Ink-Saver B&amp;W</span>
+              </div>
+
+              <div class="hbw-paper-stage">
+                <div
+                  id="sat-paper-sheet"
+                  class="hbw-paper-sheet sat-paper-sheet"
+                  data-paper="letter"
+                  data-sheet-mode="audit"
+                >
+                  <!-- Shared Ink-Saver Sheet Header -->
+                  <header class="hbw-sheet-header">
+                    <div>
+                      <h3 id="sat-sheet-title-out" class="hbw-sheet-title">Household Subscription &amp; Recurring Bills Audit</h3>
+                      <p id="sat-sheet-subtitle-out" class="hbw-sheet-subtitle">Active Subscriptions Audit &bull; USD &bull; US Letter</p>
+                    </div>
+                    <div class="hbw-sheet-date-box">
+                      <span class="hbw-sheet-date-label">Audit Period:</span>
+                      <span id="sat-sheet-date-out" class="hbw-sheet-date-value">Q1 2027 Review</span>
+                    </div>
+                  </header>
+
+                  <!-- MODE A PAPER VIEW: Active Subscriptions Audit -->
+                  <div id="sat-sheet-audit-view">
+                    <section class="hbw-sheet-summary sat-kpi-grid" aria-label="Subscription audit totals">
+                      <div class="hbw-sheet-kpi">
+                        <span>Monthly Equivalent</span>
+                        <strong id="sat-sheet-a-monthly">$51.38</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Total Annual Spend</span>
+                        <strong id="sat-sheet-a-annual">$616.52</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Cancel Savings / Yr</span>
+                        <strong id="sat-sheet-a-savings">$179.88</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>New Annual Spend</span>
+                        <strong id="sat-sheet-a-revised">$436.64</strong>
+                      </div>
+                    </section>
+
+                    <div id="sat-sheet-a-meta-bar" class="sat-sheet-status-bar">
+                      <strong>Audit Snapshot:</strong>
+                      <span id="sat-sheet-a-meta-text">5 active services &bull; Review flagged: $119.88/yr</span>
+                    </div>
+
+                    <section class="hbw-sheet-block" aria-label="Active subscriptions checklist table">
+                      <h4 class="hbw-sheet-section-title">Active Subscriptions &amp; Cancellation Checklist</h4>
+                      <table class="hbw-sheet-table sat-audit-table">
+                        <thead>
+                          <tr>
+                            <th scope="col" class="sat-acol-service">Service &amp; Details</th>
+                            <th scope="col" class="sat-acol-cycle">Cycle &amp; Cost</th>
+                            <th scope="col" class="sat-acol-monthly">Monthly Eq.</th>
+                            <th scope="col" class="sat-acol-annual">True Annual</th>
+                            <th scope="col" class="sat-acol-action">Action</th>
+                            <th scope="col" class="sat-acol-chk">Cancelled [&#9744;]</th>
+                          </tr>
+                        </thead>
+                        <tbody id="sat-sheet-a-tbody"></tbody>
+                        <tfoot>
+                          <tr>
+                            <th scope="row" colspan="2">Total Active Spend</th>
+                            <td id="sat-sheet-a-foot-monthly" class="hbw-num-cell">$51.38</td>
+                            <td id="sat-sheet-a-foot-annual" class="hbw-num-cell">$616.52</td>
+                            <td colspan="2" id="sat-sheet-a-foot-savings" class="sat-center-cell">Save $179.88/yr</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </section>
+                  </div>
+
+                  <!-- MODE B PAPER VIEW: 12-Month Annual Renewals Calendar -->
+                  <div id="sat-sheet-calendar-view">
+                    <section class="hbw-sheet-summary sat-kpi-grid" aria-label="Annual renewals summary totals">
+                      <div class="hbw-sheet-kpi">
+                        <span>Total Renewals</span>
+                        <strong id="sat-sheet-b-total">$0.00</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Auto-Renew Total</span>
+                        <strong id="sat-sheet-b-auto">$0.00</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Manual-Renew Total</span>
+                        <strong id="sat-sheet-b-manual">$0.00</strong>
+                      </div>
+                      <div class="hbw-sheet-kpi">
+                        <span>Peak Spend Month</span>
+                        <strong id="sat-sheet-b-peak">&mdash;</strong>
+                      </div>
+                    </section>
+
+                    <section class="hbw-sheet-block sat-month-strip-block" aria-label="12-month renewal subtotals">
+                      <h4 class="hbw-sheet-section-title">Monthly Renewal Subtotals (Jan&ndash;Dec)</h4>
+                      <div id="sat-sheet-b-month-strip" class="sat-month-strip"></div>
+                    </section>
+
+                    <section class="hbw-sheet-block" aria-label="12-month annual renewals checklist">
+                      <h4 class="hbw-sheet-section-title">Annual Renewals Schedule</h4>
+                      <table class="hbw-sheet-table sat-calendar-table">
+                        <thead>
+                          <tr>
+                            <th scope="col" class="sat-bcol-date">Month / Day</th>
+                            <th scope="col" class="sat-bcol-service">Service / Membership</th>
+                            <th scope="col" class="sat-bcol-cost">Annual Cost</th>
+                            <th scope="col" class="sat-bcol-type">Billing Type</th>
+                            <th scope="col" class="sat-bcol-chk">Paid [&#9744;]</th>
+                          </tr>
+                        </thead>
+                        <tbody id="sat-sheet-b-tbody"></tbody>
+                        <tfoot>
+                          <tr>
+                            <th scope="row" colspan="2">Total Scheduled Renewals</th>
+                            <td id="sat-sheet-b-foot-total" class="hbw-num-cell">$0.00</td>
+                            <td colspan="2" id="sat-sheet-b-foot-count" class="sat-center-cell">0 renewals</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </section>
+                  </div>
+
+                  <!-- Shared Audit Notes Box -->
+                  <section class="hbw-sheet-notes" aria-label="Audit notes and cancellation reminders">
+                    <h4 class="hbw-sheet-section-title">Audit Notes &amp; Cancellation Reminders</h4>
+                    <div id="sat-sheet-notes-content" class="hbw-sheet-notes-box">
+                      <div class="hbw-note-line"></div>
+                      <div class="hbw-note-line"></div>
+                      <div class="hbw-note-line"></div>
+                    </div>
+                  </section>
+
+                  <footer class="hbw-sheet-footer">
+                    <span>householdexpensetools.com</span>
+                    <span>Print at 100% scale &bull; Ink-saver layout</span>
+                  </footer>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mobile Sticky Thumb-Bar (<900px) -->
+    <div class="hbw-mobile-bar" role="region" aria-label="Quick subscription tracker actions">
+      <button type="button" id="sat-mobile-preview-btn" class="button button-secondary hbw-mobile-btn">
+        &#128065;&#65039; Preview Sheet
+      </button>
+      <button type="button" id="sat-mobile-download-btn" class="button button-primary hbw-mobile-btn">
+        &#11015;&#65039; Download PDF
+      </button>
+    </div>
+
+    <!-- Mobile Zoomable Preview Modal (100dvh, Single Live DOM Host) -->
+    <div
+      id="sat-preview-modal"
+      class="hbw-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sat-modal-title"
+      hidden
+    >
+      <div class="hbw-modal-backdrop" data-close-modal="true"></div>
+      <div class="hbw-modal-dialog">
+        <div class="hbw-modal-header">
+          <h3 id="sat-modal-title">Subscription Sheet Preview</h3>
+          <div class="hbw-modal-controls">
+            <button type="button" id="sat-zoom-out" class="hbw-zoom-btn" aria-label="Zoom out">&minus;</button>
+            <span id="sat-zoom-level" class="hbw-zoom-level">100%</span>
+            <button type="button" id="sat-zoom-in" class="hbw-zoom-btn" aria-label="Zoom in">+</button>
+            <button type="button" id="sat-modal-close" class="hbw-modal-close" aria-label="Close preview">&times;</button>
+          </div>
+        </div>
+        <div id="sat-modal-body" class="hbw-modal-body">
+          <div id="sat-modal-zoom-stage" class="hbw-modal-zoom-stage">
+            <div id="sat-modal-sheet-host"></div>
+          </div>
+        </div>
+        <div class="hbw-modal-footer">
+          <button type="button" id="sat-modal-download-btn" class="button button-primary">
+            &#11015;&#65039; Download PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO-CONTENT-START -->
+    <section class="content-section">
+      <div class="narrow-container">
+        <h2>1. How to customize and print your subscription tracker</h2>
+        <p>
+          Small recurring charges slip past a normal monthly budget because they hit on different
+          days, hide inside app stores, or renew quietly once a year. Build a free printable
+          subscription tracker PDF download in three steps:
+        </p>
+        <ol>
+          <li>
+            <strong>Pick your sheet mode:</strong> Choose <em>Active Subscriptions Audit</em> to
+            normalize weekly, bi-weekly, monthly, quarterly, semi-annual, and yearly services into
+            one annual total, or switch to <em>12-Month Annual Renewals</em> to map once-a-year
+            memberships from January to December.
+          </li>
+          <li>
+            <strong>Select currency, paper size, and action tags:</strong> Choose US Letter or A4,
+            pick your local currency symbol, and enter each service with a <em>Keep</em>,
+            <em>Review</em>, or <em>Cancel</em> tag. Prefer writing by hand? Click <strong>Clear /
+            Start Blank</strong> to print a clean empty template.
+          </li>
+          <li>
+            <strong>Download and print at home:</strong> Export the vector PDF and print on
+            standard 20 lb (80 gsm) paper in black-and-white Draft mode at <strong>100%
+            scale</strong>. Every sheet keeps crisp 12.7 mm margins and printable
+            <strong>[&#9744;] Cancelled</strong> or <strong>[&#9744;] Paid</strong> checkboxes.
+          </li>
+        </ol>
+
+        <h2>2. Active Subscriptions Audit vs. 12-Month Annual Renewals Calendar</h2>
+        <p>
+          Use both layouts together as a complete monthly and yearly subscription tracker: audit
+          every ongoing charge on Mode A, then place once-a-year memberships on Mode B so big
+          renewal months never catch your checking account short.
+        </p>
+
+        <div class="tp-table-wrap">
+          <table class="tp-benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Mode A: Active Subscriptions Audit</th>
+                <th scope="col">Mode B: 12-Month Annual Renewals</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Best for</strong></td>
+                <td>Spotting subscription creep and calculating savings from cancelling unused apps</td>
+                <td>Preventing surprise yearly charges like Prime, warehouse clubs, and insurance</td>
+              </tr>
+              <tr>
+                <td><strong>Billing cycles covered</strong></td>
+                <td>Weekly, Bi-Weekly, Monthly, Quarterly, Semi-Annual, and Yearly</td>
+                <td>Once-a-year renewals sorted chronologically from January through December</td>
+              </tr>
+              <tr>
+                <td><strong>Key auto-math output</strong></td>
+                <td>True Monthly Eq., Total Annual Spend, Cancel Savings / Yr, and Revised Spend</td>
+                <td>Total Annual Renewals, Auto-Renew vs. Manual Totals, and Peak Spend Month</td>
+              </tr>
+              <tr>
+                <td><strong>Printable checkboxes</strong></td>
+                <td>Action tag (Keep / Review / Cancel) plus a crisp [&#9744;] Cancelled box</td>
+                <td>Billing type (Auto-Renew / Manual) plus a [&#9744;] Paid / Reviewed box</td>
+              </tr>
+              <tr>
+                <td><strong>Review frequency</strong></td>
+                <td>Every 3 months (quarterly audit) or after any price increase notice</td>
+                <td>At the start of each month to check upcoming renewals 14 days early</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Worked real-world household subscription audit example</h2>
+        <p>
+          To compare different billing cycles fairly, every service is converted to its true annual
+          cost (Weekly &times; 52, Bi-Weekly &times; 26, Monthly &times; 12, Quarterly &times; 4,
+          Semi-Annual &times; 2, Yearly &times; 1) and divided by 12 for its monthly equivalent.
+          Here is how a five-service household audit adds up:
+        </p>
+        <ul>
+          <li><strong>Streaming Bundle:</strong> $17.99/mo = <strong>$215.88/yr</strong> &mdash; <em>Keep</em></li>
+          <li><strong>Cloud Storage:</strong> $2.99/mo = <strong>$35.88/yr</strong> &mdash; <em>Keep</em></li>
+          <li><strong>Unused Gym App:</strong> $14.99/mo = <strong>$179.88/yr</strong> &mdash; <em>Cancel</em></li>
+          <li><strong>Delivery Pass:</strong> $9.99/mo = <strong>$119.88/yr</strong> &mdash; <em>Review</em></li>
+          <li><strong>Annual Warehouse Membership:</strong> $65.00/yr ($5.42/mo eq.) = <strong>$65.00/yr</strong> &mdash; <em>Keep</em></li>
+        </ul>
+        <p>
+          Together, those five charges total <strong>$616.52 per year</strong> ($51.38/month).
+          Cancelling just the unused gym app saves <strong>$179.88 per year</strong>, dropping the
+          household&rsquo;s revised annual spend to <strong>$436.64/yr</strong> ($36.39/month),
+          while the $119.88/yr delivery pass stays flagged under <em>Review</em> before its next
+          renewal date.
+        </p>
+
+        <h2>4. US Letter vs. A4 paper sizes &amp; 4-point subscription audit checklist</h2>
+        <p>
+          Choose the paper format loaded in your home printer—both preserve a 12.7 mm (0.5 inch)
+          safe margin suitable for hole-punching into a household bill binder—and run through the
+          four-point sweep below to uncover ghost subscriptions before printing your final sheet.
+        </p>
+
+        <div class="tp-table-wrap">
+          <table class="tp-benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col">Print Spec or Audit Step</th>
+                <th scope="col">Details / Where to Check</th>
+                <th scope="col">What to Look For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>US Letter vs. A4 PDF</strong></td>
+                <td>US Letter: 8.5&Prime; &times; 11&Prime; &bull; A4: 210 &times; 297 mm</td>
+                <td>Print at 100% scale, B&amp;W Draft mode, 12.7 mm margins on 20 lb / 80 gsm paper</td>
+              </tr>
+              <tr>
+                <td><strong>1. App store billing</strong></td>
+                <td>Apple ID Subscriptions &amp; Google Play Payments</td>
+                <td>Forgotten fitness apps, photo editors, cloud tiers, and mobile games</td>
+              </tr>
+              <tr>
+                <td><strong>2. Payment wallets &amp; hubs</strong></td>
+                <td>PayPal Automatic Payments &amp; Amazon Channels</td>
+                <td>Add-on video channels, software licenses, and digital news memberships</td>
+              </tr>
+              <tr>
+                <td><strong>3. 12-month statements</strong></td>
+                <td>Primary checking account &amp; every secondary credit card</td>
+                <td>Once-a-year charges: Prime, warehouse clubs, domains, antivirus, roadside cover</td>
+              </tr>
+              <tr>
+                <td><strong>4. Free-trial traps</strong></td>
+                <td>Email inbox search for &ldquo;trial&rdquo;, &ldquo;renewal&rdquo;, or &ldquo;receipt&rdquo;</td>
+                <td>Introductory offers set to auto-renew at full price in the next 30 days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Privacy, browser storage &amp; YMYL safety notice</h2>
+        <p>
+          This free printable subscription tracker PDF runs 100% inside your browser using
+          <code>jsPDF</code>. Your entries are saved only on your device under local storage key
+          <code>sat_subscription_tracker_v1</code>—there is no account creation, no cloud upload,
+          and no bank login or third-party account linking. For your safety, never enter Social
+          Security numbers, bank account or routing numbers, full credit card digits, or service
+          passwords into any form or printed checklist.
+        </p>
+        <p>
+          This worksheet is an educational personal budgeting aid, not financial, tax, or legal
+          advice. Currency selectors change display symbols only and do not apply live exchange
+          rates; verify cancellation cutoff windows directly with each provider.
+        </p>
+        <p>
+          <strong>Related household tools:</strong> Track essential rent and utility due dates with
+          our <a href="../monthly-bill-tracker/">Printable Monthly Bill Tracker</a>, map your full
+          monthly cash flow inside the
+          <a href="../monthly-budget-worksheet-maker/">Custom Monthly Budget Worksheet Maker</a>,
+          and curb impulse sign-ups with the
+          <a href="../no-spend-challenge-tracker/">No-Spend Challenge &amp; Daily Spending Log</a>.
+        </p>
+
+        <div class="section-header tp-faq-header">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 id="faq-heading">6. Printable Subscription Tracker FAQs</h2>
+          <p>Clear answers on tracking recurring bills, Keep/Cancel math, and printing US Letter or A4 sheets.</p>
+        </div>
+
+        <div class="faq-list feature-grid tp-faq-list">
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Is this printable subscription tracker PDF completely free to download?</summary>
+              <p>Yes. You can customize your list or click Clear / Start Blank to download an unlimited number of clean US Letter or A4 PDFs at zero cost, with no account, email signup, or paid upgrade required.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How do I track monthly and yearly subscriptions without linking my bank account?</summary>
+              <p>Review your last 12 months of card statements, phone app-store subscriptions, and PayPal recurring payments, then enter each service name, billing cycle, and price here. Everything calculates locally in your browser with no bank credentials or third-party aggregator access.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Can I print this subscription audit sheet on both US Letter and A4 paper?</summary>
+              <p>Yes. Use the Paper Size toggle at the top to switch between US Letter (8.5 x 11 inches) and international A4 (210 x 297 mm). Both layouts use 12.7 mm binder-friendly margins and pure white ink-saver tables.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How does the Keep, Review, and Cancel savings calculation work?</summary>
+              <p>Every subscription is converted into its true yearly cost based on its billing cycle. Marking an item as Cancel adds its annual cost to Potential Annual Savings and subtracts it from your total to show your revised yearly spend, while Review flags borderline charges to check before renewal.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>What is the difference between a subscription tracker and a monthly bill tracker?</summary>
+              <p>A monthly bill tracker focuses on essential recurring household bills like rent, utilities, and loan due dates so nothing is paid late. A subscription tracker isolates optional streaming, software, gym, and annual memberships so you can spot forgotten charges and cancel unused services.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How often should I audit my recurring subscriptions and annual renewals?</summary>
+              <p>Run a full active subscription audit once every quarter—roughly every three months—to catch unused streaming channels and expired free trials, and review your 12-month annual renewals calendar at the start of each month so yearly charges never surprise your checking account.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- SEO-CONTENT-END -->
+  </main>
+
+  <footer class="section site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Household Expense Tools</p>
+        <p class="footer-text">
+          Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../../about/">About</a>
+        <a href="../">Tools</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../faq/">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Household Expense Tools. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="../../assets/js/app.js" defer></script>
+  <script src="../../assets/js/subscription-tracker-worksheet.js" defer></script>
+</body>
+</html>
