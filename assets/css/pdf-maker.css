@@ -4250,3 +4250,494 @@
     gap: 0.18rem;
   }
 }
+/* ==========================================================================
+   Tool #8: Subscription & Recurring Bills Audit Tracker (.sat-*)
+   Append-only scoped rules — zero impact on Tools #1–#7
+   ========================================================================== */
+
+/* Dual-Mode Switching (Form Panels & Single Live Paper Sheet in Desktop or Modal) */
+.sat-shell .sat-mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sat-shell[data-mode="audit"] #sat-panel-audit,
+.sat-shell[data-mode="calendar"] #sat-panel-calendar {
+  display: flex;
+}
+
+.sat-shell[data-mode="audit"] #sat-panel-calendar,
+.sat-shell[data-mode="calendar"] #sat-panel-audit {
+  display: none;
+}
+
+.sat-paper-sheet[data-sheet-mode="audit"] #sat-sheet-audit-view,
+.sat-paper-sheet[data-sheet-mode="calendar"] #sat-sheet-calendar-view {
+  display: block;
+}
+
+.sat-paper-sheet[data-sheet-mode="audit"] #sat-sheet-calendar-view,
+.sat-paper-sheet[data-sheet-mode="calendar"] #sat-sheet-audit-view {
+  display: none;
+}
+
+/* Form Spacing & Dynamic Fieldset Entry Rows (Max 2 Controls Per Row, Zero Floating Suffixes) */
+.sat-shell .sat-title-field {
+  margin-block-end: var(--space-4);
+}
+
+.sat-shell .sat-block-head {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sat-shell .sat-rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sat-shell .sat-entry-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--color-surface-soft, #f4f9f7);
+  border: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+.sat-shell .sat-row-line {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sat-shell .sat-row-line-1 {
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+  align-items: end;
+}
+
+.sat-shell .sat-row-line-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.sat-shell .sat-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.sat-shell .sat-mini-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-muted, #4b5563);
+}
+
+.sat-shell .sat-entry-row input[type="text"],
+.sat-shell .sat-entry-row input[type="number"],
+.sat-shell .sat-entry-row select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.625rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--color-bg, #ffffff);
+  border: var(--border-width, 1px) solid var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-sm, 0.375rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.sat-shell .sat-sub-remove,
+.sat-shell .sat-ren-remove {
+  inline-size: 2.75rem;
+  block-size: 2.625rem;
+  align-self: end;
+}
+
+.sat-shell .sat-sub-annual-pill {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.625rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text, #111827);
+  background: var(--color-bg, #ffffff);
+  border: var(--border-width, 1px) dashed var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-sm, 0.375rem);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4-Metric Live Summary Card + Secondary Breakdown Row */
+.sat-shell .sat-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.sat-shell .sat-summary-bar .hbw-summary-stat,
+.sat-shell .sat-summary-bar .hbw-stat-value {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.sat-shell .sat-summary-meta-row {
+  grid-column: 1 / -1;
+  padding-block-start: 0.4rem;
+  border-block-start: var(--border-width, 1px) solid var(--color-border, #d1d5db);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #4b5563);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide Number Input Spinners (Desktop & Mobile) */
+.sat-shell input[type="number"]::-webkit-outer-spin-button,
+.sat-shell input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.sat-shell input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ==========================================================================
+   Paper Preview (#sat-paper-sheet) — US Letter & A4 Anti-Bleed Monochrome
+   ========================================================================== */
+
+.sat-paper-sheet[data-paper="letter"] {
+  aspect-ratio: 8.5 / 11;
+}
+
+.sat-paper-sheet[data-paper="a4"] {
+  aspect-ratio: 210 / 297;
+}
+
+/* 4-Box Ink-Saver KPI Strip */
+.sat-paper-sheet .sat-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+
+.sat-paper-sheet .hbw-sheet-kpi {
+  min-inline-size: 0;
+  padding: 0.32rem 0.2rem;
+}
+
+.sat-paper-sheet .hbw-sheet-kpi span {
+  font-size: 0.48rem;
+  line-height: 1.2;
+}
+
+.sat-paper-sheet .hbw-sheet-kpi strong {
+  font-size: 0.58rem;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.sat-paper-sheet .sat-sheet-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.26rem 0.4rem;
+  margin-block-end: 0.52rem;
+  font-size: 0.54rem;
+  line-height: 1.3;
+  color: #111111;
+  background: #ffffff;
+  border: 1px solid #111111;
+}
+
+/* Mode B: Compact 12-Month Subtotal Strip (6x2 Monochrome Grid) */
+.sat-paper-sheet .sat-month-strip-block {
+  margin-block-end: 0.55rem;
+}
+
+.sat-paper-sheet .sat-month-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+
+.sat-paper-sheet .sat-month-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08rem;
+  min-inline-size: 0;
+  padding: 0.2rem 0.12rem;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  text-align: center;
+}
+
+.sat-paper-sheet .sat-month-cell.is-peak {
+  border-color: #111111;
+}
+
+.sat-paper-sheet .sat-month-cell span {
+  font-size: 0.46rem;
+  font-weight: 700;
+  color: #555555;
+  text-transform: uppercase;
+}
+
+.sat-paper-sheet .sat-month-cell strong {
+  font-size: 0.48rem;
+  font-weight: 700;
+  color: #111111;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Anti-Bleed Tables (.sat-audit-table & .sat-calendar-table) */
+.sat-paper-sheet .sat-audit-table,
+.sat-paper-sheet .sat-calendar-table {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.sat-paper-sheet .sat-audit-table th,
+.sat-paper-sheet .sat-audit-table td,
+.sat-paper-sheet .sat-calendar-table th,
+.sat-paper-sheet .sat-calendar-table td {
+  padding: 0.24rem 0.14rem;
+  font-size: 0.53rem;
+  line-height: 1.24;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.sat-paper-sheet .sat-audit-table thead th,
+.sat-paper-sheet .sat-calendar-table thead th {
+  font-size: 0.48rem;
+  letter-spacing: 0;
+}
+
+.sat-paper-sheet .sat-audit-table tfoot th,
+.sat-paper-sheet .sat-calendar-table tfoot th {
+  text-align: left;
+  font-size: 0.52rem;
+}
+
+.sat-paper-sheet .sat-audit-table tfoot td,
+.sat-paper-sheet .sat-calendar-table tfoot td {
+  font-size: 0.52rem;
+}
+
+.sat-paper-sheet .sat-sub-detail-meta {
+  display: block;
+  font-size: 0.46rem;
+  color: #555555;
+  margin-block-start: 0.08rem;
+}
+
+.sat-paper-sheet .sat-action-tag {
+  display: inline-block;
+  padding: 0.06rem 0.22rem;
+  font-size: 0.47rem;
+  font-weight: 700;
+  border: 1px solid #111111;
+  color: #111111;
+  background: #ffffff;
+  text-transform: uppercase;
+}
+
+.sat-paper-sheet .sat-action-tag.is-cancel {
+  background: #111111;
+  color: #ffffff;
+}
+
+.sat-paper-sheet .hbw-num-cell {
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.sat-paper-sheet .sat-center-cell,
+.sat-paper-sheet .sat-check-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sat-paper-sheet .sat-check-box {
+  display: inline-block;
+  inline-size: 0.56rem;
+  block-size: 0.56rem;
+  border: 1px solid #111111;
+  background: #ffffff;
+  vertical-align: middle;
+}
+
+/* Mode A Audit Table Column Widths (Total = 100%) */
+.sat-paper-sheet .sat-acol-service {
+  inline-size: 31%;
+  text-align: left;
+}
+
+.sat-paper-sheet .sat-acol-cycle {
+  inline-size: 18%;
+  text-align: left;
+}
+
+.sat-paper-sheet .sat-acol-monthly {
+  inline-size: 14%;
+  text-align: right;
+}
+
+.sat-paper-sheet .sat-acol-annual {
+  inline-size: 15%;
+  text-align: right;
+}
+
+.sat-paper-sheet .sat-acol-action {
+  inline-size: 11%;
+  text-align: center;
+}
+
+.sat-paper-sheet .sat-acol-chk {
+  inline-size: 11%;
+  text-align: center;
+}
+
+.sat-paper-sheet .sat-audit-table thead .sat-acol-monthly,
+.sat-paper-sheet .sat-audit-table thead .sat-acol-annual {
+  text-align: right;
+}
+
+.sat-paper-sheet .sat-audit-table thead .sat-acol-action,
+.sat-paper-sheet .sat-audit-table thead .sat-acol-chk {
+  text-align: center;
+}
+
+/* Mode B Calendar Table Column Widths (Total = 100%) */
+.sat-paper-sheet .sat-bcol-date {
+  inline-size: 18%;
+  text-align: left;
+}
+
+.sat-paper-sheet .sat-bcol-service {
+  inline-size: 36%;
+  text-align: left;
+}
+
+.sat-paper-sheet .sat-bcol-cost {
+  inline-size: 18%;
+  text-align: right;
+}
+
+.sat-paper-sheet .sat-bcol-type {
+  inline-size: 16%;
+  text-align: center;
+}
+
+.sat-paper-sheet .sat-bcol-chk {
+  inline-size: 12%;
+  text-align: center;
+}
+
+.sat-paper-sheet .sat-calendar-table thead .sat-bcol-cost {
+  text-align: right;
+}
+
+.sat-paper-sheet .sat-calendar-table thead .sat-bcol-type,
+.sat-paper-sheet .sat-calendar-table thead .sat-bcol-chk {
+  text-align: center;
+}
+
+/* Mobile Preview Modal 100dvh Lock + Single-DOM Sheet Host */
+#sat-preview-modal {
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+}
+
+#sat-preview-modal .hbw-modal-dialog {
+  max-block-size: calc(100dvh - 1rem);
+}
+
+#sat-modal-sheet-host {
+  inline-size: 100%;
+}
+
+#sat-modal-sheet-host .sat-paper-sheet {
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+/* Mobile Chrome UX (< 900px) — Scoped to .sat-* Only */
+@media (max-width: 899.98px) {
+  .sat-shell .sat-settings-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .sat-shell .sat-settings-bar .hbw-setting-group {
+    min-inline-size: 0;
+  }
+
+  .sat-shell .sat-settings-bar .hbw-pill-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: 100%;
+  }
+
+  .sat-shell .sat-settings-bar .hbw-chip {
+    min-inline-size: 0;
+    padding: 0.44rem 0.35rem;
+    font-size: 0.75rem;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Strict 16px on all Tool #8 inputs, selects & textarea to prevent mobile zoom */
+  .sat-shell input[type="text"],
+  .sat-shell input[type="number"],
+  .sat-shell select,
+  .sat-shell textarea {
+    font-size: 16px;
+  }
+
+  .sat-shell .sat-entry-row {
+    padding: 0.625rem;
+    gap: 0.5rem;
+  }
+
+  .sat-shell .sat-row-line-1 {
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+  }
+
+  .sat-shell .sat-row-line-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sat-shell .sat-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .sat-shell .sat-summary-bar .hbw-summary-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18rem;
+  }
+
+  .sat-paper-sheet .sat-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
