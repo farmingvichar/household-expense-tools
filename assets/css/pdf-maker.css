@@ -4262,15 +4262,16 @@
   gap: var(--space-5);
 }
 
-.sat-shell[data-mode="audit"] #sat-panel-audit,
-.sat-shell[data-mode="calendar"] #sat-panel-calendar {
+.sat-shell[data-mode="audit"] #sat-panel-mode-a,
+.sat-shell[data-mode="calendar"] #sat-panel-mode-b {
   display: flex;
 }
 
-.sat-shell[data-mode="audit"] #sat-panel-calendar,
-.sat-shell[data-mode="calendar"] #sat-panel-audit {
+.sat-shell[data-mode="audit"] #sat-panel-mode-b,
+.sat-shell[data-mode="calendar"] #sat-panel-mode-a {
   display: none;
 }
+
 
 .sat-paper-sheet[data-sheet-mode="audit"] #sat-sheet-audit-view,
 .sat-paper-sheet[data-sheet-mode="calendar"] #sat-sheet-calendar-view {
