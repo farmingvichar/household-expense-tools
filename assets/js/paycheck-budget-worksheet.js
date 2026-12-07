@@ -1936,7 +1936,7 @@
         if (!confirmed) {
           return;
         }
-                if (state.mode === "paycheck-plan") {
+                        if (state.mode === "paycheck-plan") {
           state.payDate = "";
           state.takeHome = "";
           state.items = [];
@@ -1944,8 +1944,7 @@
           if (!state.paycheckLabel.trim()) {
             state.paycheckLabel = "Paycheck Budget Worksheet";
           }
-        }
-
+        } else {
           state.envelopes = [];
           state.notes = "";
           if (!state.envTitle.trim()) {
