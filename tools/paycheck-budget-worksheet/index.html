@@ -106,7 +106,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css" />
   <link rel="stylesheet" href="../../assets/css/utilities.css" />
   <link rel="stylesheet" href="../../assets/css/responsive.css" />
-  <link rel="stylesheet" href="../../assets/css/pdf-maker.css" />
+  <link rel="stylesheet" href="../../assets/css/pdf-maker.css?v=9" />
 </head>
 
 <body>
@@ -333,10 +333,10 @@
 
                     <div class="form-field">
                       <label for="pbw-max-bill">Largest bill size preference</label>
-                      <select id="pbw-max-bill" class="hbw-select" aria-describedby="pbw-max-bill-help">
-                        <option value="all" selected>All Standard Bills (100, 50, 20, 10, 5, 1)</option>
-                        <option value="skip-top">Skip Largest Bill (50s &amp; Under)</option>
-                        <option value="small-only">Everyday Small Bills (20s &amp; Under)</option>
+                   <select id="pbw-max-bill" class="hbw-select" aria-describedby="pbw-max-bill-help">
+                        <option value="all" selected>All Standard Notes / Bills</option>
+                        <option value="skip-top">Skip Largest Bill (Mid &amp; Small)</option>
+                        <option value="small-only">Everyday Small Bills Only</option>
                       </select>
                       <small id="pbw-max-bill-help">Skip large notes if local stores prefer smaller change.</small>
                     </div>
@@ -368,13 +368,13 @@
                       Hand the printed slip to your bank teller or check off ATM withdrawals before
                       stuffing envelopes.
                     </p>
-                    <div id="pbw-teller-live-grid" class="pbw-teller-live-grid">
-                      <div class="pbw-denom-chip"><span>$100</span><strong>0</strong></div>
-                      <div class="pbw-denom-chip"><span>$50</span><strong>0</strong></div>
-                      <div class="pbw-denom-chip"><span>$20</span><strong>0</strong></div>
-                      <div class="pbw-denom-chip"><span>$10</span><strong>0</strong></div>
-                      <div class="pbw-denom-chip"><span>$5</span><strong>0</strong></div>
-                      <div class="pbw-denom-chip"><span>$1</span><strong>0</strong></div>
+                  <div id="pbw-teller-live-grid" class="pbw-teller-live-grid">
+                      <div class="pbw-denom-chip"><span>100s</span><strong>0</strong></div>
+                      <div class="pbw-denom-chip"><span>50s</span><strong>0</strong></div>
+                      <div class="pbw-denom-chip"><span>20s</span><strong>0</strong></div>
+                      <div class="pbw-denom-chip"><span>10s</span><strong>0</strong></div>
+                      <div class="pbw-denom-chip"><span>5s</span><strong>0</strong></div>
+                      <div class="pbw-denom-chip"><span>1s</span><strong>0</strong></div>
                     </div>
                   </div>
                 </div>
@@ -571,7 +571,7 @@
                     <!-- 4-Column Bills & Expenses Table -->
                     <section class="hbw-sheet-block" aria-label="Paycheck bills and expenses checklist">
                       <h4 class="hbw-sheet-section-title">Paycheck Bills &amp; Variable Spending Checklist</h4>
-                      <table class="hbw-sheet-table pbw-paycheck-table">
+                        <table class="hbw-sheet-table pbw-plan-table">
                         <thead>
                           <tr>
                             <th scope="col" class="pbw-col-due">Due / Note</th>
