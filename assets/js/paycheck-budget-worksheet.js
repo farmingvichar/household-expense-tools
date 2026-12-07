@@ -786,14 +786,15 @@
       if (el.sheetPDate) {
         el.sheetPDate.textContent = formattedDate;
       }
+            const isBlankPlan = plan.statusType === "blank";
       if (el.sheetPIncome) {
-        el.sheetPIncome.textContent = formatMoney(plan.takeHomePay, sym, false);
+        el.sheetPIncome.textContent = isBlankPlan ? "\u00A0" : formatMoney(plan.takeHomePay, sym, false);
       }
       if (el.sheetPAllocated) {
-        el.sheetPAllocated.textContent = formatMoney(plan.totalAllocated, sym, false);
+        el.sheetPAllocated.textContent = isBlankPlan ? "\u00A0" : formatMoney(plan.totalAllocated, sym, false);
       }
       if (el.sheetPLeftover) {
-        el.sheetPLeftover.textContent = formatMoney(plan.leftover, sym, false);
+        el.sheetPLeftover.textContent = isBlankPlan ? "\u00A0" : formatMoney(plan.leftover, sym, false);
       }
       if (el.sheetPStatusText) {
         el.sheetPStatusText.textContent = buildPaycheckStatusLine(plan, sym, false);
@@ -874,9 +875,11 @@
       if (el.sheetEFreq) {
         el.sheetEFreq.textContent = state.frequency;
       }
-      if (el.sheetTellerDate) {
-        el.sheetTellerDate.textContent = "Date: " + formatPayDate(state.payDate, "____________");
+            if (el.sheetTellerDate) {
+        el.sheetTellerDate.textContent =
+          "Date: " + (env.rows.length === 0 ? "____________" : formatPayDate(state.payDate, "____________"));
       }
+
 
       if (el.sheetTellerTbody) {
         el.sheetTellerTbody.innerHTML = "";
@@ -1262,18 +1265,20 @@
       doc.line(margin, cursorY, pageWidth - margin, cursorY);
       cursorY += 3.5;
 
-      // 3-Column Summary Strip (Take-Home Pay | Total Allocated | Leftover)
+            // 3-Column Summary Strip (Take-Home Pay | Total Allocated | Leftover)
+      const isBlankPlan = plan.statusType === "blank";
       cursorY = drawSummaryStrip(
         doc,
         [
-          { label: "Take-Home Pay", value: formatMoney(plan.takeHomePay, sym, true) },
-          { label: "Total Allocated", value: formatMoney(plan.totalAllocated, sym, true) },
-          { label: "Leftover", value: formatMoney(plan.leftover, sym, true) }
+          { label: "Take-Home Pay", value: isBlankPlan ? "" : formatMoney(plan.takeHomePay, sym, true) },
+          { label: "Total Allocated", value: isBlankPlan ? "" : formatMoney(plan.totalAllocated, sym, true) },
+          { label: "Leftover", value: isBlankPlan ? "" : formatMoney(plan.leftover, sym, true) }
         ],
         margin,
         cursorY,
         printableWidth
       );
+
       cursorY += 3.5;
 
       // Zero-Based Check Bar
@@ -1396,8 +1401,11 @@
       const sym = state.currency;
       let cursorY = margin;
 
-      const displayTitle = sanitizePdfText(state.envTitle.trim() || "Paycheck Cash Stuffing & Teller Slip");
-      const payDateStr = sanitizePdfText(formatPayDate(state.payDate, "____________"));
+            const displayTitle = sanitizePdfText(state.envTitle.trim() || "Paycheck Cash Stuffing & Teller Slip");
+      const payDateStr =
+        env.rows.length === 0
+          ? "____________"
+          : sanitizePdfText(formatPayDate(state.payDate, "____________"));
       const totalCashPdf = env.rows.length > 0 ? formatMoney(env.totalCash, sym, true) : "____________";
       const subtitle = sanitizePdfText(
         state.frequency + " Cash Stuffing - Total Withdrawal: " + totalCashPdf
@@ -1928,14 +1936,16 @@
         if (!confirmed) {
           return;
         }
-        if (state.mode === "paycheck-plan") {
+                if (state.mode === "paycheck-plan") {
+          state.payDate = "";
           state.takeHome = "";
           state.items = [];
           state.notes = "";
           if (!state.paycheckLabel.trim()) {
             state.paycheckLabel = "Paycheck Budget Worksheet";
           }
-        } else {
+        }
+
           state.envelopes = [];
           state.notes = "";
           if (!state.envTitle.trim()) {
