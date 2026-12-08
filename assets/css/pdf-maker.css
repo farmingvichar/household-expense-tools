@@ -4778,7 +4778,12 @@
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: 2.625rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--color-bg, #ffffff);
+  border: var(--border-width, 1px) solid var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-sm, 0.375rem);
 }
+
 
 /* Mode Switcher Bar */
 .wmp-shell .wmp-mode-bar {
@@ -5214,20 +5219,18 @@
 /* Mobile Chrome UX (< 900px) — Scoped to .wmp-* Only */
 @media (max-width: 899.98px) {
   .wmp-shell .wmp-settings-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
   }
 
   .wmp-shell .wmp-title-group,
   .wmp-shell .wmp-subtitle-group,
+  .wmp-shell .wmp-currency-group,
+  .wmp-shell .wmp-paper-group,
   .wmp-shell .wmp-week-group {
     grid-column: 1 / -1;
   }
 
-  .wmp-shell .wmp-currency-group,
-  .wmp-shell .wmp-paper-group {
-    grid-column: span 1;
-  }
 
   .wmp-shell .wmp-tab-group {
     grid-template-columns: minmax(0, 1fr);
