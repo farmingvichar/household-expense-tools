@@ -374,6 +374,26 @@
                   </div>
                 </fieldset>
 
+            <!-- Live Builder Summary Bar (Always Visible on Mobile While Typing) -->
+                <div id="wmp-builder-summary" class="hbw-summary-bar wmp-summary-bar" aria-label="Live budget and inventory summary">
+                  <div class="hbw-summary-stat">
+                    <span id="wmp-sum-label-1" class="hbw-stat-label">Weekly Budget</span>
+                    <strong id="wmp-sum-val-1" class="hbw-stat-value">$125.00</strong>
+                  </div>
+                  <div class="hbw-summary-stat">
+                    <span id="wmp-sum-label-2" class="hbw-stat-label">Estimated Cart</span>
+                    <strong id="wmp-sum-val-2" class="hbw-stat-value">$114.60</strong>
+                  </div>
+                  <div class="hbw-summary-stat hbw-stat-balance" id="wmp-sum-card-3">
+                    <span id="wmp-sum-label-3" class="hbw-stat-label">Remaining Buffer</span>
+                    <strong id="wmp-sum-val-3" class="hbw-stat-value">$10.40</strong>
+                  </div>
+                  <div class="hbw-summary-stat">
+                    <span id="wmp-sum-label-4" class="hbw-stat-label">Budget Used</span>
+                    <strong id="wmp-sum-val-4" class="hbw-stat-value">91.7%</strong>
+                  </div>
+                </div>
+
                 <!-- Bottom Action Toolbar -->
                 <div class="hbw-actions-row wmp-actions-row">
                   <button type="button" id="wmp-download-pdf-btn" class="button button-primary hbw-btn-download">
@@ -674,10 +694,10 @@
     <!-- SEO-CONTENT-START -->
     <section class="content-section">
       <div class="narrow-container">
-        <h2>1. How to customize and print your meal plan and grocery list</h2>
+     <h2>1. How to customize and print your meal plan and grocery list</h2>
         <p>
           Deciding what to cook at 6 PM usually ends in expensive takeout or unplanned store runs.
-          Create a clean, ink-saver weekly meal planner and grocery list printable PDF in three
+          Create a clean, ink-saver printable weekly meal planner and grocery list PDF in three
           quick steps:
         </p>
         <ol>
@@ -704,11 +724,12 @@
           </li>
         </ol>
 
-        <h2>2. Weekly Meal Plan &amp; Budget Grocery List vs. Pantry Inventory</h2>
+                <h2>2. Weekly Meal Plan &amp; Budget Grocery List vs. Pantry Inventory</h2>
         <p>
-          Spending five minutes in Mode B before building Mode A keeps your free printable meal
-          planner with grocery list grounded in what is already sitting in your kitchen.
+          Spending five minutes in Mode B before opening Mode A keeps your weekly meal plan and
+          shopping list grounded in what is already sitting in your kitchen.
         </p>
+
 
         <div class="tp-table-wrap">
           <table class="tp-benchmark-table">
@@ -754,7 +775,7 @@
           Suppose a household sets a <strong>$125.00</strong> weekly grocery budget—a practical
           target alongside typical single- and two-person home food plans. After planning seven
           simple dinners (including one Friday leftovers night) and checking the pantry first,
-          their budget grocery list template PDF breaks down across five store aisles:
+          their weekly budget grocery list breaks down across five store aisles:
         </p>
         <ul>
           <li><strong>Produce:</strong> <strong>$28.50</strong> (apples, bananas, onions, spinach, carrots, potatoes)</li>
@@ -819,7 +840,7 @@
 
         <h2>5. Privacy, local browser storage &amp; safety notice</h2>
         <p>
-          This weekly meal planner and pantry inventory checklist printable runs 100% inside your
+          This printable weekly meal planner and pantry inventory checklist runs 100% inside your
           browser using <code>jsPDF</code>. Your menus, grocery items, and inventory entries save
           only on your own device under local storage key
           <code>wmp_meal_grocery_planner_v1</code>—there is no account signup, no cloud storage,
