@@ -1119,20 +1119,26 @@
 
       // 2. Left Builder Summary Bar + Right Sheet 4-Box KPI Grid
       if (isModeA) {
+        const budgetText = modelA.hasBudget
+          ? formatMoney(modelA.weeklyBudget, sym, false)
+          : "\u2014";
         const bufferLabel = modelA.isOverBudget ? "Over Budget" : "Remaining Buffer";
-        const bufferText = modelA.isOverBudget
-          ? "-" + formatMoney(Math.abs(modelA.remainingBuffer), sym, false)
-          : formatMoney(modelA.remainingBuffer, sym, false);
-        const pctText = modelA.hasBudget ? modelA.budgetUsedPct.toFixed(1) + "%" : "0.0%";
+        const bufferText = !modelA.hasBudget
+          ? "\u2014"
+          : modelA.isOverBudget
+            ? "-" + formatMoney(Math.abs(modelA.remainingBuffer), sym, false)
+            : formatMoney(modelA.remainingBuffer, sym, false);
+        const pctText = modelA.hasBudget ? modelA.budgetUsedPct.toFixed(1) + "%" : "\u2014";
 
         if (el.sumLabel1) el.sumLabel1.textContent = "Weekly Budget";
-        if (el.sumVal1) el.sumVal1.textContent = formatMoney(modelA.weeklyBudget, sym, false);
+        if (el.sumVal1) el.sumVal1.textContent = budgetText;
         if (el.sumLabel2) el.sumLabel2.textContent = "Estimated Cart";
         if (el.sumVal2) el.sumVal2.textContent = formatMoney(modelA.estimatedCart, sym, false);
         if (el.sumLabel3) el.sumLabel3.textContent = bufferLabel;
         if (el.sumVal3) el.sumVal3.textContent = bufferText;
         if (el.sumLabel4) el.sumLabel4.textContent = "Budget Used";
         if (el.sumVal4) el.sumVal4.textContent = pctText;
+
 
         if (el.sumCard3) {
           el.sumCard3.classList.toggle("is-over-budget", modelA.isOverBudget);
@@ -1144,12 +1150,8 @@
           el.summaryGrid.innerHTML = "";
           const kFrag = document.createDocumentFragment();
           const blankKpi = modelA.isCompletelyBlank;
-          kFrag.appendChild(
-            buildKpiBox(
-              "Weekly Budget",
-              blankKpi ? "\u00A0" : formatMoney(modelA.weeklyBudget, sym, false),
-              ""
-            )
+                    kFrag.appendChild(
+            buildKpiBox("Weekly Budget", blankKpi ? "\u00A0" : budgetText, "")
           );
           kFrag.appendChild(
             buildKpiBox(
@@ -1495,12 +1497,17 @@
         printableWidth
       );
 
-      // 4 KPI Boxes
+            // 4 KPI Boxes
+      const budgetVal = modelA.hasBudget
+        ? formatMoney(modelA.weeklyBudget, sym, true)
+        : "-";
       const bufferLabel = modelA.isOverBudget ? "Over Budget" : "Remaining Buffer";
-      const bufferVal = modelA.isOverBudget
-        ? "-" + formatMoney(Math.abs(modelA.remainingBuffer), sym, true)
-        : formatMoney(modelA.remainingBuffer, sym, true);
-      const pctVal = modelA.hasBudget ? modelA.budgetUsedPct.toFixed(1) + "%" : "0.0%";
+      const bufferVal = !modelA.hasBudget
+        ? "-"
+        : modelA.isOverBudget
+          ? "-" + formatMoney(Math.abs(modelA.remainingBuffer), sym, true)
+          : formatMoney(modelA.remainingBuffer, sym, true);
+      const pctVal = modelA.hasBudget ? modelA.budgetUsedPct.toFixed(1) + "%" : "-";
       const blankKpi = modelA.isCompletelyBlank;
 
       cursorY = drawKpiStrip(
@@ -1508,8 +1515,9 @@
         [
           {
             label: "Weekly Budget",
-            value: blankKpi ? "" : formatMoney(modelA.weeklyBudget, sym, true)
+            value: blankKpi ? "" : budgetVal
           },
+
           {
             label: "Estimated Cart",
             value: blankKpi ? "" : formatMoney(modelA.estimatedCart, sym, true)
