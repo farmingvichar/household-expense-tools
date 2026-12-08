@@ -5191,9 +5191,10 @@
 }
 
 .wmp-paper-sheet .wmp-icol-item {
-  inline-size: 28%;
+  inline-size: 26%;
   text-align: left;
 }
+
 
 .wmp-paper-sheet .wmp-icol-qty {
   inline-size: 15%;
@@ -5211,9 +5212,10 @@
 }
 
 .wmp-paper-sheet .wmp-icol-chk {
-  inline-size: 11%;
+  inline-size: 13%;
   text-align: center;
 }
+
 
 .wmp-paper-sheet .wmp-inv-table thead .wmp-icol-status,
 .wmp-paper-sheet .wmp-inv-table thead .wmp-icol-chk {
@@ -5289,8 +5291,31 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  #wmp-grocery-list .wmp-row-line-2:first-of-type {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wmp-shell .wmp-inv-row-3 {
+    grid-template-columns: 1.45fr 0.75fr;
+  }
+
+  .wmp-shell textarea {
+    min-block-size: 5.75rem;
+  }
+
+  .wmp-shell .wmp-summary-bar .hbw-summary-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .wmp-shell .wmp-summary-bar .hbw-stat-value {
+    white-space: nowrap;
+  }
+
   .wmp-paper-sheet .wmp-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 
