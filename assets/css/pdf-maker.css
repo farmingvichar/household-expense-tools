@@ -5257,15 +5257,19 @@
   }
 
 
-  .wmp-shell .wmp-tab-group {
+    .wmp-shell .wmp-tab-group {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.45rem;
+    padding: 0.35rem;
+    border-radius: 0.75rem;
   }
 
   .wmp-shell .wmp-tab-group .hbw-chip {
     font-size: 0.82rem;
     padding: 0.55rem 0.6rem;
+    border-radius: 0.5rem;
   }
+
 
   /* Strict 16px on all Tool #9 inputs, selects & textarea to prevent mobile auto-zoom */
   .wmp-shell input[type="text"],
