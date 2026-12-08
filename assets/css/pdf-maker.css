@@ -4931,6 +4931,29 @@
   min-block-size: 2.625rem;
 }
 
+/* Live Builder Summary Bar (2x2 Grid on Desktop & Mobile) */
+.wmp-shell .wmp-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.wmp-shell .wmp-summary-bar .hbw-summary-stat,
+.wmp-shell .wmp-summary-bar .hbw-stat-value {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.wmp-shell .wmp-summary-bar .hbw-summary-stat.is-over-budget {
+  border-color: #991b1b;
+  background: #fef2f2;
+}
+
+.wmp-shell .wmp-summary-bar .hbw-summary-stat.is-over-budget .hbw-stat-value {
+  color: #991b1b;
+}
+
 /* Hide Number Input Spinners (Desktop & Mobile) */
 .wmp-shell input[type="number"]::-webkit-outer-spin-button,
 .wmp-shell input[type="number"]::-webkit-inner-spin-button {
