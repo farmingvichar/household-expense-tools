@@ -991,7 +991,7 @@
         { text: "Qty on Hand", cls: "wmp-icol-qty" },
         { text: "Best-By / Note", cls: "wmp-icol-date" },
         { text: "Status", cls: "wmp-icol-status" },
-        { text: "Restock [\u2610]", cls: "wmp-icol-chk" }
+        { text: "Restock", cls: "wmp-icol-chk" }
       ].forEach((col) => {
         const th = document.createElement("th");
         th.scope = "col";
@@ -1095,12 +1095,15 @@
       const modelA = computeModeAModel(state);
       const modelB = computeModeBModel(state);
 
-      // 1. Sheet Header Metadata
-      const displayTitle =
-        state.title.trim() ||
-        (isModeA
-          ? "Weekly Family Meal Plan & Grocery List"
-          : "Pantry, Fridge & Freezer Inventory");
+       // 1. Sheet Header Metadata
+      const rawTitle = state.title.trim();
+      const isDefaultModeATitle = rawTitle === "Weekly Family Meal Plan & Grocery List";
+      const displayTitle = isModeA
+        ? rawTitle || "Weekly Family Meal Plan & Grocery List"
+        : !rawTitle || isDefaultModeATitle
+          ? "Pantry, Fridge & Freezer Inventory"
+          : rawTitle;
+
 
       if (el.previewTitle) {
         el.previewTitle.textContent = displayTitle;
@@ -1731,9 +1734,14 @@
       const currencyCode = CURRENCY_CODE_MAP[sym] || "USD";
       const paperLabel = state.paper === "a4" ? "A4" : "US Letter";
 
+            const rawTitle = state.title.trim();
+      const isDefaultModeATitle = rawTitle === "Weekly Family Meal Plan & Grocery List";
       const displayTitle = sanitizePdfText(
-        state.title.trim() || "Pantry, Fridge & Freezer Inventory"
+        !rawTitle || isDefaultModeATitle
+          ? "Pantry, Fridge & Freezer Inventory"
+          : rawTitle
       );
+
       const subtitle = sanitizePdfText(state.subtitle.trim() || "Inventory Check Date: ______________");
       const metaLine = sanitizePdfText(currencyCode + " - " + paperLabel);
 
@@ -1861,7 +1869,11 @@
       drawNotesBox(doc, state.notes, finalY, margin, printableWidth, pageWidth, pageHeight);
       drawFooters(doc, margin, pageWidth, pageHeight);
 
-      return sanitizeFilename(displayTitle, "Pantry-Fridge-Freezer-Inventory");
+            const pdfFileBase =
+        !rawTitle || isDefaultModeATitle
+          ? "Pantry-Fridge-Freezer-Inventory"
+          : displayTitle + "-Inventory";
+      return sanitizeFilename(pdfFileBase, "Pantry-Fridge-Freezer-Inventory");
     }
 
     function generatePdf(triggerBtn) {
