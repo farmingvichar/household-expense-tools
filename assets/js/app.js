@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return notice;
   }
 
-  function showNotice(message) {
+    function showNotice(message) {
     var notice = createNotice();
 
     window.clearTimeout(noticeTimer);
@@ -57,6 +57,19 @@ document.addEventListener("DOMContentLoaded", function () {
       notice.style.transform = "translateY(-0.5rem)";
     }, 2600);
   }
+
+  function hideNotice() {
+    var notice = document.getElementById("site-notice");
+
+    window.clearTimeout(noticeTimer);
+
+    if (notice) {
+      notice.textContent = "";
+      notice.style.opacity = "0";
+      notice.style.transform = "translateY(-0.5rem)";
+    }
+  }
+
 
   function closeNavigation() {
     if (!navToggle || !primaryNav) {
@@ -207,7 +220,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      if (searchInput.value.trim() === "") {
+        showAllToolCards();
+        hideNotice();
+      }
+    });
+  }
+
   document.querySelectorAll("[data-search-suggestion]").forEach(function (button) {
+
     button.addEventListener("click", function () {
       var query = button.getAttribute("data-search-suggestion") || "";
 
