@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Homepage -->
+    <!-- Homepage -->
   <url>
     <loc>https://householdexpensetools.com/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 
   <!-- Tools Hub -->
   <url>
     <loc>https://householdexpensetools.com/tools/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
+
 
   <!-- 16 Calculator Tools -->
   <url>
@@ -61,11 +64,12 @@
     <loc>https://householdexpensetools.com/tools/utility-bill-splitter/</loc>
   </url>
 
-  <!-- 3 Printable Budget & Bill PDF Tools -->
+    <!-- 9 Printable Budget & Bill PDF Tools -->
   <url>
     <loc>https://householdexpensetools.com/tools/monthly-budget-worksheet-maker/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
+
   <url>
     <loc>https://householdexpensetools.com/tools/monthly-bill-tracker/</loc>
     <lastmod>2026-12-01</lastmod>
@@ -92,15 +96,28 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+    <url>
     <loc>https://householdexpensetools.com/tools/paycheck-budget-worksheet/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://householdexpensetools.com/tools/subscription-tracker-worksheet/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://householdexpensetools.com/tools/weekly-meal-planner-grocery-list/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
 
   <!-- Supporting Static Pages -->
+
 
   <url>
     <loc>https://householdexpensetools.com/about/</loc>
