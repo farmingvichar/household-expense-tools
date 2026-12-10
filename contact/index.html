@@ -48,11 +48,11 @@
     <span class="brand-text">Household Expense Tools</span>
    </a>
 
-   <nav class="primary-nav" aria-label="Primary navigation">
+      <nav class="primary-nav" aria-label="Primary navigation">
     <ul>
      <li><a href="../">Home</a></li>
      <li><a href="../tools/">Tools</a></li>
-     <li><a href="../tools/daily-expense-tracker/">Daily Expense Tracker</a></li>
+     <li><a href="../#why-use">Why Use Us</a></li>
      <li><a href="../faq/">FAQ</a></li>
     </ul>
    </nav>
@@ -62,13 +62,14 @@
   <main id="main-content">
   <section class="hero section">
    <div class="container hero-grid">
-    <div class="hero-content">
+   <div class="hero-content">
      <p class="eyebrow">Contact</p>
      <h1>Contact Household Expense Tools</h1>
      <p class="hero-text">
-      Have a question about a calculator, spotted a math error, or want to suggest a simple household tool? Send a message below.
+      Have a question about a calculator or printable PDF sheet, spotted a math error, or want to suggest a simple household tool? Send a message below.
      </p>
     </div>
+
 
     <aside class="hero-card" aria-label="Before you write">
      <h2 class="card-title">Before you write</h2>
@@ -112,10 +113,11 @@
        </div>
       </div>
 
-      <div class="form-field">
+            <div class="form-field">
        <label for="contact-topic">Topic</label>
        <select id="contact-topic" name="topic" aria-describedby="contactTopicHelp">
         <option value="Calculator bug or math issue">Calculator bug or math issue</option>
+        <option value="Printable PDF worksheet issue">Printable PDF or print-layout issue</option>
         <option value="Tool suggestion">Suggest a new tool</option>
         <option value="Privacy or browser storage">Privacy or browser storage question</option>
         <option value="Content correction or feedback">Content correction or general feedback</option>
@@ -123,19 +125,20 @@
        <small id="contactTopicHelp">Choose the closest option so we can review it faster.</small>
       </div>
 
+
       <div class="form-field">
        <label for="contact-message">Message</label>
        <textarea id="contact-message" name="message" rows="5" required placeholder="Share the tool name, what happened, or your suggestion..." aria-describedby="contactMessageHelp"></textarea>
        <small id="contactMessageHelp">For bug reports, include the tool URL, the values you entered, and your phone or browser type.</small>
       </div>
 
-      <div class="form-actions">
+            <div class="form-actions">
        <button class="button-primary" type="submit">Send message</button>
        <button class="button-secondary" type="reset">Clear</button>
       </div>
 
       <p class="privacy-note">
-       Please do not send passwords, bank account numbers, card details, or personal tax documents. Details submitted here are used only to read and respond to your message.
+       Please do not send passwords, bank account numbers, card details, or personal tax documents. Messages sent through this form are delivered via Web3Forms and used only to read and respond to your inquiry. See our <a href="../privacy/">Privacy Policy</a> for details.
       </p>
      </form>
     </article>
@@ -153,9 +156,9 @@
     </div>
 
     <ul class="check-list">
-     <li>Unexpected math results or rounding errors in any calculator</li>
+     <li>Unexpected math results, rounding errors, or printable PDF formatting issues</li>
      <li>Broken links, slow pages, or mobile layout problems</li>
-     <li>Ideas for practical grocery, utility, or monthly budget tools</li>
+     <li>Ideas for practical grocery, utility, monthly budget, or printable worksheet tools</li>
      <li>Questions about browser-only calculations and local storage</li>
      <li>Corrections to unclear or outdated guide information</li>
     </ul>
@@ -173,10 +176,11 @@
     </div>
 
     <p>
-     This website provides general household estimation tools only and cannot give personal financial, tax, legal, or accounting advice. For important money or legal decisions, please consult a qualified professional.
+     This website provides general household estimation tools and printable worksheets only and cannot give personal financial, tax, legal, accounting, medical, or dietary advice. For important money, health, or legal decisions, please consult a qualified professional.
     </p>
    </div>
   </section>
+
 
   <section class="section" aria-labelledby="related-pages">
    <div class="container">
@@ -216,12 +220,12 @@
    </nav>
   </div>
 
-  <div class="container footer-bottom">
+    <div class="container footer-bottom">
    <p>&copy; <span id="current-year">2026</span> Household Expense Tools. All rights reserved.</p>
   </div>
  </footer>
 
- <script src="../assets/js/app.js" defer></script>
+ <script src="../assets/js/app.js?v=6" defer></script>
 </body>
 </html>
 
