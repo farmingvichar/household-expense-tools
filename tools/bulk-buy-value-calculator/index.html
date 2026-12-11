@@ -3,11 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bulk-Buy Value & Spoilage Calculator | Household Expense Tools</title>
-  <meta name="description" content="Calculate the true unit price of warehouse club bulk buys after accounting for food waste and spoilage. Find your breakeven point before shopping.">
+    <title>Bulk-Buy Value &amp; Spoilage Calculator | True Unit Price Tool</title>
+  <meta name="description" content="Calculate the true unit price of warehouse club bulk buys after accounting for food waste and spoilage. Find your breakeven usage rate before shopping.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://householdexpensetools.com/tools/bulk-buy-value-calculator/">
-  
+
+  <meta property="og:title" content="Bulk-Buy Value &amp; Spoilage Calculator | True Unit Price Tool">
+  <meta property="og:description" content="Compare standard and bulk package sizes after accounting for food spoilage to find your true unit price and breakeven usage rate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://householdexpensetools.com/tools/bulk-buy-value-calculator/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Bulk-Buy Value &amp; Spoilage Calculator | True Unit Price Tool">
+  <meta name="twitter:description" content="Calculate the true unit price of bulk warehouse deals after food spoilage and find your breakeven point.">
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.json">
+
   <!-- Shared CSS Architecture -->
+
   <link rel="stylesheet" href="../../assets/css/reset.css">
   <link rel="stylesheet" href="../../assets/css/variables.css">
   <link rel="stylesheet" href="../../assets/css/typography.css">
@@ -51,8 +66,11 @@
 
 
 
-  <!-- Custom CSS for the Visualizer Jars -->
+  <!-- Page-Scoped CSS for Visualizer Jars & Layout Controls -->
   <style>
+    .bulk-full-field { grid-column: 1 / -1; }
+    .bulk-slider { width: 100%; margin-top: 8px; accent-color: var(--primary, #0f766e); }
+    .bulk-submit-btn { width: 100%; }
     .visualizer-box {
       background: var(--surface-alt, #f8fafb);
       border: 1px solid var(--border-color, #d9e0e8);
@@ -96,58 +114,83 @@
       background: var(--primary, #0f766e);
       transition: height 0.4s ease-out;
     }
+    .jar-fill-full { height: 100%; }
+    .jar-fill-default { height: 70%; }
     .jar-label { font-weight: 600; font-size: 0.9rem; text-align: center; }
-    .waste-label { color: #d32f2f; font-weight: 700; font-size: 0.85rem; margin-top: -5px; }
+    .waste-label { color: #b91c1c; font-weight: 700; font-size: 0.85rem; margin-top: -5px; }
+    .waste-label-safe { color: var(--primary, #0f766e); }
+    .summary-card-highlight { background: var(--surface-alt, #f8fafb); border-color: var(--primary, #0f766e); }
+    .value-primary { color: var(--primary, #0f766e); }
+    .value-warning { color: #b91c1c; }
+    .result-actions-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; justify-content: center; }
+    .result-actions-bar .button-secondary { flex: 1 1 calc(25% - 8px); min-width: 110px; }
+    .result-actions-bar .button-danger { border-color: #fca5a5; color: #b91c1c; }
+    .bulk-privacy-note { margin-top: 1rem; margin-bottom: 1rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+    .bulk-section-spacing { margin-top: 3rem; }
+    .bulk-related-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+    .bulk-related-list a { padding: 8px 16px; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+    .bulk-faq-list { margin-top: 1.5rem; }
   </style>
 
-  <!-- JSON-LD Structured Data -->
+  <!-- Structured Data: WebApplication + Exact-Match FAQPage Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Bulk-Buy Value & Spoilage Calculator",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Calculate the true unit price of warehouse club bulk buys after accounting for food waste."
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "How much food does the average household waste?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "According to the USDA, the average American household wastes between 30% and 40% of its food supply, largely due to spoilage, over-purchasing, and bulk-buying traps."
-        }
+        "@type": "WebApplication",
+        "@id": "https://householdexpensetools.com/tools/bulk-buy-value-calculator/#app",
+        "name": "Bulk-Buy Value & Spoilage Calculator",
+        "url": "https://householdexpensetools.com/tools/bulk-buy-value-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate the true unit price of warehouse club bulk buys after accounting for food waste and spoilage directly in your browser."
       },
       {
-        "@type": "Question",
-        "name": "Can freezing bulk items save the unit price?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. If you immediately portion and freeze a bulk purchase, you can push your usage estimate to 95%-100%, securing the bulk discount."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does the calculator use my local browser storage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The 'Save' feature uses your browser's internal storage (localStorage) so your custom bulk comparisons remain visible if you refresh the page. We have zero server-side access to this data."
-        }
+        "@type": "FAQPage",
+        "@id": "https://householdexpensetools.com/tools/bulk-buy-value-calculator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much food does the average household waste?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "According to the USDA, the average American household wastes between 30% and 40% of its food supply, largely due to spoilage, over-purchasing, and bulk-buying traps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can freezing bulk items save the unit price?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If you immediately portion and freeze a bulk purchase, you can push your usage estimate to 95%-100%, securing the bulk discount."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the calculator use my local browser storage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clicking Save stores your current bulk comparison only inside your browser (localStorage) so you can return to it after refreshing the page. Your numbers are never uploaded to our servers or shared with ad partners. See our Privacy Policy for details on site cookies and ad preferences."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 </head>
+
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header" role="banner">
+
     <div class="container header-inner">
       <a class="brand" href="../../" aria-label="Household Expense Tools home">
         <span class="brand-mark" aria-hidden="true">
@@ -169,7 +212,7 @@
     </div>
   </header>
 
-  <main>
+    <main id="main-content">
     <section class="hero-section">
       <div class="container">
         <p class="eyebrow">Grocery & Kitchen Cost Tools</p>
@@ -188,41 +231,53 @@
             <p>Compare a standard size with a bulk size to find your breakeven point.</p>
           </div>
 
-          <form class="tool-form" id="bulkValueForm" novalidate>
+                    <form class="tool-form" id="bulkValueForm" novalidate>
             <div class="form-grid">
-              
+              <div class="form-field bulk-full-field">
+                <label for="currencySymbol">Currency symbol</label>
+                <select id="currencySymbol" name="currencySymbol" aria-describedby="currencySymbolHelp">
+                  <option value="$" selected>$ USD</option>
+                  <option value="C$">C$ CAD</option>
+                  <option value="£">£ GBP</option>
+                  <option value="A$">A$ AUD</option>
+                  <option value="€">€ EUR</option>
+                  <option value="₹">₹ INR</option>
+                  <option value="¥">¥ JPY</option>
+                </select>
+                <small id="currencySymbolHelp">Display symbol only. No live currency conversion.</small>
+              </div>
+
               <div class="form-field">
-                <label for="stdPrice">Standard Size Price ($)</label>
-                <input type="number" id="stdPrice" inputmode="decimal" value="4.50" min="0" step="0.01" aria-describedby="stdPriceHelp">
-                <small id="stdPriceHelp">Price of the normal grocery store size.</small>
+                <label for="stdPrice">Standard Size Price</label>
+                <input type="number" id="stdPrice" name="stdPrice" inputmode="decimal" value="4.50" min="0.01" step="0.01" placeholder="e.g. 4.50" required aria-describedby="stdPriceHelp">
+                <small id="stdPriceHelp">Price of the regular grocery store size.</small>
               </div>
               <div class="form-field">
-                <label for="stdWeight">Standard Weight/Count</label>
-                <input type="number" id="stdWeight" inputmode="decimal" value="16" min="1" step="0.1" aria-describedby="stdWeightHelp">
-                <small id="stdWeightHelp">e.g., 16 oz, 12 count.</small>
+                <label for="stdWeight">Standard Weight / Count</label>
+                <input type="number" id="stdWeight" name="stdWeight" inputmode="decimal" value="16" min="0.01" step="any" placeholder="e.g. 16" required aria-describedby="stdWeightHelp">
+                <small id="stdWeightHelp">Net weight or count (e.g., 16 oz, 12 count).</small>
               </div>
 
               <div class="form-field">
-                <label for="bulkPrice">Bulk Size Price ($)</label>
-                <input type="number" id="bulkPrice" inputmode="decimal" value="10.00" min="0" step="0.01" aria-describedby="bulkPriceHelp">
-                <small id="bulkPriceHelp">Price of the Costco/Sam's Club size.</small>
+                <label for="bulkPrice">Bulk Size Price</label>
+                <input type="number" id="bulkPrice" name="bulkPrice" inputmode="decimal" value="10.00" min="0.01" step="0.01" placeholder="e.g. 10.00" required aria-describedby="bulkPriceHelp">
+                <small id="bulkPriceHelp">Price of the warehouse club or family pack.</small>
               </div>
               <div class="form-field">
-                <label for="bulkWeight">Bulk Weight/Count</label>
-                <input type="number" id="bulkWeight" inputmode="decimal" value="48" min="1" step="0.1" aria-describedby="bulkWeightHelp">
-                <small id="bulkWeightHelp">Must be larger than standard size.</small>
+                <label for="bulkWeight">Bulk Weight / Count</label>
+                <input type="number" id="bulkWeight" name="bulkWeight" inputmode="decimal" value="48" min="0.01" step="any" placeholder="e.g. 48" required aria-describedby="bulkWeightHelp">
+                <small id="bulkWeightHelp">Use the same unit as the standard size (e.g., oz with oz).</small>
               </div>
 
-              <div class="form-field" style="grid-column: 1 / -1;">
+              <div class="form-field bulk-full-field">
                 <label for="usageSlider">Estimated Usage Before Spoiling: <span id="usageValue">70%</span></label>
-                <input type="range" id="usageSlider" min="10" max="100" value="70" step="5" style="width: 100%; margin-top: 8px;">
-                <small id="usageHelp">Realistically, how much will you eat before it goes bad? (USDA average waste is 30%)</small>
+                <input type="range" id="usageSlider" class="bulk-slider" min="10" max="100" value="70" step="5" aria-describedby="usageHelp">
+                <small id="usageHelp">Realistically, how much will you finish before it spoils? (USDA average waste is ~30%)</small>
               </div>
-
             </div>
 
             <div class="form-actions">
-              <button class="button-primary" type="submit" id="calcBtn" style="width: 100%;">Calculate True Value</button>
+              <button class="button-primary bulk-submit-btn" type="submit" id="calcBtn">Calculate True Value</button>
             </div>
           </form>
 
@@ -230,15 +285,15 @@
             Enter standard and bulk details to see the true math.
           </div>
 
-          <div class="visualizer-box" id="visualizerBox" aria-hidden="true" style="display: flex;">
+          <div class="visualizer-box" id="visualizerBox" aria-hidden="true">
             <div class="jar-wrapper">
               <span class="jar-label">Standard Size</span>
-              <div class="jar"><div class="jar-fill" style="height: 100%;"></div></div>
-              <span class="waste-label" style="color: var(--primary);">100% Used</span>
+              <div class="jar"><div class="jar-fill jar-fill-full"></div></div>
+              <span class="waste-label waste-label-safe">100% Used</span>
             </div>
             <div class="jar-wrapper">
               <span class="jar-label">Bulk Size</span>
-              <div class="jar"><div class="jar-fill" id="bulkFill" style="height: 70%;"></div></div>
+              <div class="jar"><div class="jar-fill jar-fill-default" id="bulkFill"></div></div>
               <span class="waste-label" id="bulkWasteLabel">30% Wasted</span>
             </div>
           </div>
@@ -252,28 +307,29 @@
               <p class="summary-label">Bulk Price (Illusion)</p>
               <p id="bulkIllusionOut">$0.00</p>
             </div>
-            <div class="summary-card" style="background: var(--surface-alt); border-color: var(--primary);">
+            <div class="summary-card summary-card-highlight">
               <p class="summary-label">True Bulk Unit Price</p>
-              <p id="trueBulkOut" style="color: var(--primary);">$0.00</p>
+              <p id="trueBulkOut" class="value-primary">$0.00</p>
             </div>
             <div class="summary-card">
               <p class="summary-label">Money Wasted</p>
-              <p id="moneyWastedOut" style="color: #d32f2f;">$0.00</p>
+              <p id="moneyWastedOut" class="value-warning">$0.00</p>
             </div>
           </section>
 
-          <div class="result-actions-bar" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; justify-content: center;">
-            <button class="button-secondary" type="button" id="saveBtn" style="flex: 1 1 calc(25% - 8px); min-width: 110px;">Save</button>
-            <button class="button-secondary" type="button" id="copyBtn" style="flex: 1 1 calc(25% - 8px); min-width: 110px;">Copy</button>
-            <button class="button-secondary" type="button" id="pdfBtn" style="flex: 1 1 calc(25% - 8px); min-width: 110px;">PDF</button>
-            <button class="button-secondary" type="button" id="resetBtn" style="flex: 1 1 calc(25% - 8px); min-width: 110px; border-color: #fca5a5; color: #b91c1c;">Clear All</button>
+          <div class="result-actions-bar">
+            <button class="button-secondary" type="button" id="saveBtn">Save</button>
+            <button class="button-secondary" type="button" id="copyBtn">Copy</button>
+            <button class="button-secondary" type="button" id="pdfBtn">PDF</button>
+            <button class="button-secondary button-danger" type="button" id="resetBtn">Clear All</button>
           </div>
-          
-          <p class="privacy-note" style="margin-top: 1rem; margin-bottom: 40px; text-align: center; font-size: 0.85rem; color: var(--text-muted);">
-            <strong>100% Private:</strong> No login required. All data stays locally in your browser and is never sent to any server.
+
+          <p class="privacy-note bulk-privacy-note">
+            <strong>Browser-only inputs:</strong> Your prices and weights stay on your device, and clicking Save stores them only in your browser's localStorage—never sent to our servers. See our <a href="../../privacy/">Privacy Policy</a> for site cookie and ad details.
           </p>
 
         </article>
+
       </div>
     </section>
 
@@ -294,65 +350,62 @@
         <h2>Quick Rules for Frugal Bulk Shopping</h2>
         <p>To avoid the spoilage trap, apply the <strong>"Shelf-Life Rule"</strong>. Only buy highly perishable items (like berries, fresh greens, or dairy) in bulk if you have a clear meal prep plan or intend to freeze them immediately. Leave the bulk buying for non-perishables like toilet paper, rice, and canned goods where your usage rate is a guaranteed 100%.</p>
 
-                <!-- Perishability Guidelines End Here -->
-        </ul>
+                        <h2>Limitations</h2>
+        <p>Enter both package quantities in the same unit (such as ounces with ounces, grams with grams, or count with count). This tool assumes full usage of the standard package and does not convert currencies, convert units, or include warehouse membership fees, sales tax, or storage costs.</p>
+        <p>Results are simple household planning estimates and do not provide financial, tax, legal, investment, or accounting advice.</p>
 
-        <!-- 1. FIXED RELATED TOOLS SECTION (Aayega Upar) -->
-        <div class="section-header" style="margin-top: 3rem;">
+        <div class="section-header bulk-section-spacing">
           <h2 id="related-heading">Related tools</h2>
         </div>
-        
-        <!-- Added display: flex and flex-wrap inline styles to fix the vertical stacking issue -->
-        <ul class="related-tools-list" style="list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem;">
-          <li><a href="../grocery-budget-calculator/" class="button-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">Grocery Budget Calculator</a></li>
-          <li><a href="../recipe-cost-calculator/" class="button-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">Recipe Cost Calculator</a></li>
-          <li><a href="../food-waste-cost-calculator/" class="button-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">Food Waste Cost Calculator</a></li>
-          <li><a href="../grocery-price-compare-calculator/" class="button-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">Grocery Unit Price Calculator</a></li>
+
+        <ul class="related-tools-list bulk-related-list">
+          <li><a href="../grocery-budget-calculator/" class="button-secondary">Grocery Budget Calculator</a></li>
+          <li><a href="../recipe-cost-calculator/" class="button-secondary">Recipe Cost Calculator</a></li>
+          <li><a href="../food-waste-cost-calculator/" class="button-secondary">Food Waste Cost Calculator</a></li>
+          <li><a href="../grocery-price-compare-calculator/" class="button-secondary">Grocery Unit Price Calculator</a></li>
         </ul>
 
-        <!-- 2. FIXED FAQ SECTION (Aayega Niche, Footer se pehle) -->
-        <div class="section-header" style="margin-top: 4rem;">
+        <div class="section-header bulk-section-spacing">
           <span class="eyebrow">Frequently Asked Questions</span>
           <h2 id="faq-heading">Bulk Shopping FAQs</h2>
           <p>Practical answers on tracking spoiled groceries, evaluating bulk deals, and preventing kitchen budget leaks.</p>
         </div>
-        
-        <div class="faq-list feature-grid" style="margin-top: 1.5rem;">
+
+        <div class="faq-list feature-grid bulk-faq-list">
           <article class="faq-item feature-card">
             <details>
               <summary>How much food does the average household waste?</summary>
               <p>According to the USDA, the average American household wastes between 30% and 40% of its food supply, largely due to spoilage, over-purchasing, and bulk-buying traps.</p>
             </details>
           </article>
-          
+
           <article class="faq-item feature-card">
             <details>
               <summary>Can freezing bulk items save the unit price?</summary>
               <p>Yes. If you immediately portion and freeze a bulk purchase, you can push your usage estimate to 95%-100%, securing the bulk discount.</p>
             </details>
           </article>
-          
+
           <article class="faq-item feature-card">
             <details>
               <summary>Why does the calculator use my local browser storage?</summary>
-              <p>The "Save" feature uses your browser's internal storage (`localStorage`) so your custom bulk comparisons remain visible if you refresh the page. We have zero server-side access to this data.</p>
+              <p>Clicking Save stores your current bulk comparison only inside your browser (localStorage) so you can return to it after refreshing the page. Your numbers are never uploaded to our servers or shared with ad partners. See our <a href="../../privacy/">Privacy Policy</a> for details on site cookies and ad preferences.</p>
             </details>
           </article>
         </div>
+
 
       </div>
     </section>
   </main>
 
-  <!-- PATCHED FOOTER -->
-  <footer class="section site-footer" role="contentinfo">
-    <div class="footer-inner">
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
       <div>
-        <p class="footer-brand">Household Expense Tools</p>
-        <p class="footer-text">
-          Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.
-        </p>
+        <a class="footer-brand" href="../../">Household Expense Tools</a>
+        <p>Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.</p>
       </div>
+
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="../../about/">About</a>
         <a href="../">Tools</a>
@@ -362,13 +415,13 @@
         <a href="../../faq/">FAQ</a>
       </nav>
     </div>
+
     <div class="container footer-bottom">
       <p>&copy; <span id="current-year">2026</span> Household Expense Tools. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="../../assets/js/app.js" defer></script>
-  <script src="../../assets/js/bulk-buy-value-calculator.js" defer></script>
+  <script src="../../assets/js/app.js?v=6" defer></script>
+  <script src="../../assets/js/bulk-buy-value-calculator.js?v=2" defer></script>
 </body>
 </html>
