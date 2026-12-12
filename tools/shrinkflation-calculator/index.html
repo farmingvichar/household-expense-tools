@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Grocery Shrinkflation Calculator &amp; X-Ray Unit Price Tool</title>
+ <title>Grocery Shrinkflation Calculator &amp; X-Ray Unit Price Tool</title>
   <meta name="description" content="Calculate hidden grocery inflation and unit price hikes. Compare old and new package sizes with our visual shrinkflation X-Ray tool. 100% free and private." />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="canonical" href="https://householdexpensetools.com/tools/shrinkflation-calculator/" />
 
@@ -14,7 +15,7 @@
   <meta property="og:description" content="Spot stealth package downsizing and calculate true unit price hikes with our interactive X-Ray comparison tool." />
   <meta property="og:url" content="https://householdexpensetools.com/tools/shrinkflation-calculator/" />
   <meta property="og:site_name" content="Household Expense Tools" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Grocery Shrinkflation Calculator &amp; X-Ray Unit Price Tool" />
   <meta name="twitter:description" content="Calculate hidden grocery inflation and unit price hikes directly in your browser with zero login." />
 
@@ -92,12 +93,12 @@
               "text": "Check the bottom shelf label for the unit price (cost per ounce or 100g) rather than the package price, and watch for \"new look\" or tapered packaging."
             }
           },
-          {
+         {
             "@type": "Question",
             "name": "Does this calculator save or transmit my shopping data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Calculations run locally in your web browser. No product names, prices, or personal data are stored or sent to any server."
+              "text": "No. The prices and package sizes you enter are processed only in temporary browser memory for that calculation and are never saved in localStorage, uploaded to our servers, or shared with ad partners. See our Privacy Policy for details on site cookies and ad preferences."
             }
           }
         ]
@@ -105,15 +106,23 @@
     ]
   }
   </script>
-    <style>
+      <style>
     /* Fix 1: Full-width consumer verdict box inside summary grid */
     .summary-grid.calculator-results-grid > div:last-child {
       grid-column: 1 / -1;
       width: 100%;
     }
 
-    /* Fix 2: Proper left spacing for bullets and numbers in content section */
-    .content-section ul, 
+    /* Fix 2: Full-width 5th result card on mobile only (preserves desktop 5-column row) */
+    @media (max-width: 767px) {
+      .summary-grid.calculator-results-grid > div:nth-child(5) {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+    }
+
+    /* Fix 3: Proper left spacing for bullets and numbers in content section */
+    .content-section ul,
     .content-section ol {
       padding-left: 1.5rem;
       margin-bottom: 1rem;
@@ -278,9 +287,10 @@
               <button class="button-secondary" type="button" id="resetBtn">Clear numbers</button>
             </div>
 
-            <p class="privacy-note">
-              🔒 <strong>Privacy First:</strong> Calculated locally in your browser. No data is saved or sent to any server.
+                        <p class="privacy-note">
+              <strong>Browser-only inputs:</strong> Your package prices and sizes run only in temporary browser memory—never saved or sent to our servers. See our <a href="../../privacy/">Privacy Policy</a> for site cookie and ad details.
             </p>
+
 
             <div class="status-message" id="shrinkStatus" role="status" aria-live="polite">
               Enter package prices and sizes or tap an example button above to run the X-Ray comparison.
@@ -395,13 +405,17 @@
           <li><strong>Compare Store Brands:</strong> When a name-brand product downsizes, private-label generic options often maintain standard legacy sizes at a significantly lower unit rate.</li>
         </ol>
 
-        <h2>Limitations &amp; 100% Client-Side Privacy</h2>
+                <h2>Limitations &amp; Browser-Only Inputs</h2>
         <p>
-          Your shopping list and household budget details stay on your device. All unit calculations and X-Ray comparisons run entirely inside your browser. No numbers are sent to a server, saved in cookies, or collected for advertising profiles.
+          Enter both package sizes in the same measurement unit (such as oz with oz or g with g). This calculator does not convert units or currencies, and the 12-month impact assumes buying two packages per month at the entered rates.
         </p>
         <p>
-          This tool is for personal consumer estimation only and does not provide certified financial, tax, or legal advice.
+          The prices and package sizes you enter are processed only in temporary browser memory and are never saved in localStorage, uploaded to our servers, or shared with ad partners. See our <a href="../../privacy/">Privacy Policy</a> for details on site cookies and ad preferences.
         </p>
+        <p>
+          This tool is for personal household estimation only and does not provide financial, tax, legal, investment, or accounting advice.
+        </p>
+
 
         <h2>Related tools</h2>
         <p>
@@ -450,10 +464,10 @@
             </details>
           </article>
 
-          <article class="faq-item feature-card">
+                    <article class="faq-item feature-card">
             <details>
               <summary>Does this calculator save or transmit my shopping data?</summary>
-              <p>No. Calculations run locally in your web browser. No product names, prices, or personal data are stored or sent to any server.</p>
+              <p>No. The prices and package sizes you enter are processed only in temporary browser memory for that calculation and are never saved in localStorage, uploaded to our servers, or shared with ad partners. See our <a href="../../privacy/">Privacy Policy</a> for details on site cookies and ad preferences.</p>
             </details>
           </article>
         </div>
@@ -461,13 +475,11 @@
     </section>
   </main>
 
-  <footer class="section site-footer" role="contentinfo">
-    <div class="footer-inner">
+    <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
       <div>
-        <p class="footer-brand">Household Expense Tools</p>
-        <p class="footer-text">
-          Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.
-        </p>
+        <a class="footer-brand" href="../../">Household Expense Tools</a>
+        <p>Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
@@ -485,7 +497,7 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/app.js" defer></script>
-  <script src="../../assets/js/shrinkflation-calculator.js" defer></script>
+  <script src="../../assets/js/app.js?v=6" defer></script>
+  <script src="../../assets/js/shrinkflation-calculator.js?v=2" defer></script>
 </body>
 </html>
