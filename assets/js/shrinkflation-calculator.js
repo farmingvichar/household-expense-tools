@@ -38,23 +38,30 @@
 
     const copyBtn = document.getElementById("copyBtn");
     const resetBtn = document.getElementById("resetBtn");
+    const defaultCopyLabel = "Copy result summary";
+    let copyTimer = null;
 
     function formatUnitMoney(symbol, amount) {
-      const absVal = Math.abs(amount);
+      if (!Number.isFinite(amount)) return symbol + "0.00";
+      const cleanVal = Math.abs(amount) < 1e-9 ? 0 : amount;
+      const absVal = Math.abs(cleanVal);
       const decimals = absVal > 0 && absVal < 0.1 ? 4 : 3;
-      return (amount < 0 ? "-" : "") + symbol + absVal.toLocaleString("en-US", {
+      return (cleanVal < 0 ? "-" : "") + symbol + absVal.toLocaleString("en-US", {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       });
     }
 
     function formatStandardMoney(symbol, amount) {
-      const absVal = Math.abs(amount);
-      return (amount < 0 ? "-" : "") + symbol + absVal.toLocaleString("en-US", {
+      if (!Number.isFinite(amount)) return symbol + "0.00";
+      const cleanVal = Math.abs(amount) < 0.005 ? 0 : amount;
+      const absVal = Math.abs(cleanVal);
+      return (cleanVal < 0 ? "-" : "") + symbol + absVal.toLocaleString("en-US", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
     }
+
 
     function setRestingState(message) {
       const sym = currencySel ? currencySel.value : "$";
@@ -149,10 +156,11 @@
         }
       }
 
-      if (annualLossOutput) {
-        annualLossOutput.textContent = annualImpact > 0
-          ? "+" + formatStandardMoney(sym, annualImpact) + " / yr"
-          : formatStandardMoney(sym, annualImpact) + " / yr";
+            if (annualLossOutput) {
+        const cleanAnnualImpact = Math.abs(annualImpact) < 0.005 ? 0 : annualImpact;
+        annualLossOutput.textContent = cleanAnnualImpact > 0
+          ? "+" + formatStandardMoney(sym, cleanAnnualImpact) + " / yr"
+          : formatStandardMoney(sym, cleanAnnualImpact) + " / yr";
       }
 
       if (svgOldSizeLabel) svgOldSizeLabel.textContent = oldS + " " + unit + " (" + sym + oldP.toFixed(2) + ")";
@@ -237,19 +245,32 @@
         }
       }
 
+         const isShrunk = sizeLossPct > 0.05;
+      const isUpsized = sizeLossPct < -0.05;
+
       if (verdictTitle && verdictText) {
         if (inflationPct > 20) {
-          verdictTitle.textContent = "Extreme Shrinkflation Alert (+" + inflationPct.toFixed(1) + "% True Hike)";
-          verdictText.textContent = "This package underwent aggressive volume reduction. The real cost per " + unit + " surged by " + inflationPct.toFixed(1) + "%. Buying 2 packs a month costs an extra " + formatStandardMoney(sym, annualImpact) + " over 12 months. Consider store brands or bulk alternatives.";
+          if (isShrunk) {
+            verdictTitle.textContent = "Extreme Shrinkflation Alert (+" + inflationPct.toFixed(1) + "% True Hike)";
+            verdictText.textContent = "This package underwent aggressive volume reduction. The real cost per " + unit + " surged by " + inflationPct.toFixed(1) + "%. Buying 2 packs a month costs an extra " + formatStandardMoney(sym, annualImpact) + " over 12 months. Consider store brands or bulk alternatives.";
+          } else {
+            verdictTitle.textContent = "Steep Unit Price Hike (+" + inflationPct.toFixed(1) + "% Higher Rate)";
+            verdictText.textContent = "The package did not shrink, but the higher shelf price pushed your cost per " + unit + " up by " + inflationPct.toFixed(1) + "%. Buying 2 packs a month adds " + formatStandardMoney(sym, annualImpact) + " over 12 months. Consider store brands or alternative sizes.";
+          }
         } else if (inflationPct >= 5) {
-          verdictTitle.textContent = "Sneaky Shrinkflation Detected (+" + inflationPct.toFixed(1) + "% Unit Hike)";
-          verdictText.textContent = "The shelf price looks familiar, but you pay " + inflationPct.toFixed(1) + "% more per " + unit + ". Buying 2 packs monthly drains an extra " + formatStandardMoney(sym, annualImpact) + " annually from your budget for empty air space.";
+          if (isShrunk) {
+            verdictTitle.textContent = "Sneaky Shrinkflation Detected (+" + inflationPct.toFixed(1) + "% Unit Hike)";
+            verdictText.textContent = "The shelf price looks familiar, but you pay " + inflationPct.toFixed(1) + "% more per " + unit + ". Buying 2 packs monthly drains an extra " + formatStandardMoney(sym, annualImpact) + " annually from your budget for empty air space.";
+          } else {
+            verdictTitle.textContent = "Direct Price Hike (+" + inflationPct.toFixed(1) + "% Unit Hike)";
+            verdictText.textContent = "Package size stayed the same or grew, but the higher price raised your cost per " + unit + " by " + inflationPct.toFixed(1) + "%. Buying 2 packs monthly adds " + formatStandardMoney(sym, annualImpact) + " annually to your budget.";
+          }
         } else if (inflationPct > 0.05) {
           verdictTitle.textContent = "Fair / Minimal Change (+" + inflationPct.toFixed(1) + "% Variation)";
           verdictText.textContent = "The unit price shifted by under 5%, aligning with normal seasonal retail adjustments or packaging redesigns.";
         } else if (inflationPct < -0.05) {
-          verdictTitle.textContent = "Bonus Value Detected (" + inflationPct.toFixed(1) + "% Lower Unit Cost)";
-          verdictText.textContent = "Good news! Your cost per " + unit + " dropped by " + Math.abs(inflationPct).toFixed(1) + "%. You get more usable product per dollar spent.";
+          verdictTitle.textContent = (isUpsized ? "Bonus Value Detected (" : "Better Value Detected (") + inflationPct.toFixed(1) + "% Lower Unit Cost)";
+          verdictText.textContent = "Good news! Your cost per " + unit + " dropped by " + Math.abs(inflationPct).toFixed(1) + "%. You get more usable product for your money.";
         } else {
           verdictTitle.textContent = "Identical Unit Value (0% Change)";
           verdictText.textContent = "Both packages deliver the exact same unit cost of " + formatUnitMoney(sym, newUnitRate) + " per " + unit + ".";
@@ -261,11 +282,20 @@
       }
 
       if (copyBtn) {
+        let summaryLead = "";
+        if (inflationPct > 0.05) {
+          summaryLead = isShrunk
+            ? "Shrinkflation X-Ray Alert: " + sizeLossPct.toFixed(1) + "% less product = +" + inflationPct.toFixed(1) + "% true unit price hike!"
+            : "Unit Price Hike Check: " + (isUpsized ? "+" + Math.abs(sizeLossPct).toFixed(1) + "% larger pack, yet " : "same size, ") + "+" + inflationPct.toFixed(1) + "% higher unit price.";
+        } else if (inflationPct < -0.05) {
+          summaryLead = "Grocery Value Check: " + (isUpsized ? "+" + Math.abs(sizeLossPct).toFixed(1) + "% bonus size, " : isShrunk ? sizeLossPct.toFixed(1) + "% smaller pack, yet " : "") + Math.abs(inflationPct).toFixed(1) + "% lower unit price!";
+        } else {
+          summaryLead = "Grocery Unit Price Check: 0% unit price change (identical value per " + unit + ").";
+        }
+
         copyBtn.dataset.clipboard =
-          "Shrinkflation X-Ray Alert: " +
-          (sizeLossPct > 0 ? sizeLossPct.toFixed(1) + "% less product = " : "") +
-          (inflationPct > 0 ? "+" : "") + inflationPct.toFixed(1) + "% hidden price hike! " +
-          "(Old: " + oldS + " " + unit + " @ " + sym + oldP.toFixed(2) + " vs. New: " + newS + " " + unit + " @ " + sym + newP.toFixed(2) + "). " +
+          summaryLead +
+          " (Old: " + oldS + " " + unit + " @ " + sym + oldP.toFixed(2) + " vs. New: " + newS + " " + unit + " @ " + sym + newP.toFixed(2) + "). " +
           "Checked on https://householdexpensetools.com/tools/shrinkflation-calculator/";
       }
     }
@@ -324,7 +354,7 @@
       });
     }
 
-    if (copyBtn) {
+        if (copyBtn) {
       copyBtn.addEventListener("click", function () {
         const textToCopy = copyBtn.dataset.clipboard;
         if (!textToCopy) {
@@ -332,27 +362,48 @@
           return;
         }
 
-        function showCopiedState() {
-          const originalLabel = copyBtn.textContent;
-          copyBtn.textContent = "Copied! ✓";
-          if (statusMessage) statusMessage.textContent = "Summary copied to your clipboard.";
-          window.setTimeout(function () {
-            copyBtn.textContent = originalLabel;
+        function flashCopyLabel(tempLabel, statusText) {
+          if (copyTimer) window.clearTimeout(copyTimer);
+          copyBtn.textContent = tempLabel;
+          if (statusMessage && statusText) statusMessage.textContent = statusText;
+          copyTimer = window.setTimeout(function () {
+            copyBtn.textContent = defaultCopyLabel;
+            copyTimer = null;
           }, 2000);
         }
 
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textToCopy).then(showCopiedState).catch(function () {
-            if (statusMessage) statusMessage.textContent = textToCopy;
-          });
-        } else {
+        function fallbackCopy() {
           const tempInput = document.createElement("textarea");
           tempInput.value = textToCopy;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
           document.body.appendChild(tempInput);
           tempInput.select();
-          document.execCommand("copy");
+          let copied = false;
+          try {
+            copied = document.execCommand("copy");
+          } catch (err) {
+            copied = false;
+          }
           document.body.removeChild(tempInput);
-          showCopiedState();
+
+          if (copied) {
+            flashCopyLabel("Copied! ✓", "Summary copied to your clipboard.");
+          } else {
+            flashCopyLabel("Copy failed", "Unable to copy automatically. Please copy the results manually.");
+          }
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard
+            .writeText(textToCopy)
+            .then(function () {
+              flashCopyLabel("Copied! ✓", "Summary copied to your clipboard.");
+            })
+            .catch(fallbackCopy);
+        } else {
+          fallbackCopy();
         }
       });
     }
@@ -360,23 +411,28 @@
     // 2. Smart Clear Logic: Only show popup if form has actual data
     if (resetBtn) {
       resetBtn.addEventListener("click", function (e) {
-        e.preventDefault(); 
-        
-        // Check if any input field actually contains a value
-        const hasData = oldPriceIn.value.trim() !== "" || 
-                        oldSizeIn.value.trim() !== "" || 
-                        newPriceIn.value.trim() !== "" || 
+        e.preventDefault();
+
+        const hasData = oldPriceIn.value.trim() !== "" ||
+                        oldSizeIn.value.trim() !== "" ||
+                        newPriceIn.value.trim() !== "" ||
                         newSizeIn.value.trim() !== "";
-        
-        // If empty, clear silently without popup. If filled, ask for confirmation.
+
         if (!hasData || confirm("Clear all package numbers?")) {
           form.reset();
+          if (copyTimer) {
+            window.clearTimeout(copyTimer);
+            copyTimer = null;
+          }
+          if (copyBtn) copyBtn.textContent = defaultCopyLabel;
           window.setTimeout(function () {
             setRestingState("Cleared all numbers. Enter new package details to compare.");
+            oldPriceIn.focus();
           }, 10);
         }
       });
     }
+
 
 
     setRestingState();
