@@ -1,368 +1,379 @@
-(function () {
-  "use strict";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dining Out vs. Cooking at Home Calculator | Household Expense Tools</title>
+  <meta name="description" content="Compare the true monthly and annual cost of restaurant meals, takeout fees, and tips against cooking at home. Free, private browser-based calculator.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="canonical" href="https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/">
 
-  function initDiningCalculator() {
-    const form = document.getElementById("diningCalcForm");
-    if (!form) return;
+  <meta property="og:title" content="Dining Out vs. Cooking at Home Calculator | Household Expense Tools">
+  <meta property="og:description" content="Compare the true monthly and annual cost of restaurant meals, takeout fees, and tips against cooking at home directly in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/">
 
-    const currencySelect = document.getElementById("currencySelect");
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dining Out vs. Cooking at Home Calculator | Household Expense Tools">
+  <meta name="twitter:description" content="Compare the real monthly and annual cost of dining out vs. home cooking, including tax, tip, and delivery fees.">
 
-    // Form Inputs
-    const dinersInput = document.getElementById("diners");
-    const mealsOutInput = document.getElementById("mealsOut");
-    const costOutInput = document.getElementById("costOut");
-    const markupInput = document.getElementById("markup");
-    const costHomeInput = document.getElementById("costHome");
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.json">
 
-    // Result Outputs
-    const outMonthlyTotalEl = document.getElementById("outMonthlyTotal");
-    const homeMonthlyTotalEl = document.getElementById("homeMonthlyTotal");
-    const monthlySavingsEl = document.getElementById("monthlySavings");
-    const annualSavingsEl = document.getElementById("annualSavings");
-    const statusMsg = document.getElementById("calcStatus");
+  <!-- Shared CSS Architecture -->
 
-    // Action Buttons
-    const calcBtn = document.getElementById("calcBtn");
-    const saveBtn = document.getElementById("saveBtn");
-    const copyBtn = document.getElementById("copyBtn");
-    const pdfBtn = document.getElementById("pdfBtn");
-    const resetBtn = document.getElementById("resetBtn");
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/typography.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/utilities.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
 
-    if (
-      !dinersInput ||
-      !mealsOutInput ||
-      !costOutInput ||
-      !markupInput ||
-      !costHomeInput ||
-      !outMonthlyTotalEl ||
-      !homeMonthlyTotalEl ||
-      !monthlySavingsEl ||
-      !annualSavingsEl ||
-      !statusMsg
-    ) {
-      return;
+  <!-- 1-Page PDF Print CSS (Prevents Blank 2nd Page) -->
+  <style media="print">
+    @page { margin: 1cm; }
+    body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .site-header, .site-footer, .hero-section, .content-section, .form-actions, .result-actions-bar, .ad-slot, .faq-list, .section-header, .privacy-note { display: none !important; }
+    .tool-card { box-shadow: none !important; border: 2px solid #0f766e !important; padding: 1rem !important; margin: 0 !important; page-break-inside: avoid !important; }
+    .form-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0.5rem 1rem !important; }
+    .form-field { margin-bottom: 0 !important; }
+    input[type="number"], select { border: 1px solid #cbd5e1 !important; padding: 4px 8px !important; min-height: 30px !important; background: transparent !important; font-weight: 700 !important; }
+    .calculator-results-grid { margin-top: 0.75rem !important; gap: 0.5rem !important; }
+    .summary-card { padding: 0.5rem !important; }
+    .tool-card::after {
+      content: "Report generated privately at HouseholdExpenseTools.com";
+      display: block !important; margin-top: 1rem !important; padding-top: 0.5rem !important;
+      border-top: 1px dotted #ccc !important; font-size: 0.85rem !important; color: #666 !important; text-align: center !important;
     }
+  </style>
 
-    const storageKey = "saved_tool_" + window.location.pathname;
-    const buttonTimers = new WeakMap();
-    const weeksPerMonth = 4.333;
-    let hasCalculated = false;
+  <!-- Page-Scoped Layout Controls -->
+  <style>
+    .dining-submit-btn { width: 100%; }
+    .result-actions-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; justify-content: center; }
+    .result-actions-bar .button-secondary { flex: 1 1 calc(25% - 8px); min-width: 110px; }
+    .result-actions-bar .button-danger { border-color: #fca5a5; color: #b91c1c; }
+    .dining-privacy-note { margin-top: 1rem; margin-bottom: 1rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+    .dining-section-spacing { margin-top: 3rem; }
+    .dining-related-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+    .dining-related-list a { padding: 8px 16px; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+    .dining-faq-list { margin-top: 1.5rem; }
+    .content-section ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  </style>
 
-    function getCurrency() {
-      return currencySelect && currencySelect.value ? currencySelect.value : "$";
-    }
-
-    function roundCents(value) {
-      return Math.round((value + Number.EPSILON) * 100) / 100;
-    }
-
-    function formatCurrency(amount, symOverride) {
-      const sym = symOverride || getCurrency();
-      if (!Number.isFinite(amount)) return sym + "0.00";
-      const cleanVal = Math.abs(amount) < 0.005 ? 0 : amount;
-      const formatted = Math.abs(cleanVal).toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-      return (cleanVal < 0 ? "-" : "") + sym + formatted;
-    }
-
-    function flashButton(btn, tempText, fallbackText, duration) {
-      if (!btn) return;
-      const prevTimer = buttonTimers.get(btn);
-      if (prevTimer) window.clearTimeout(prevTimer);
-
-      btn.textContent = tempText;
-      const timer = window.setTimeout(function () {
-        btn.textContent = fallbackText;
-        buttonTimers.delete(btn);
-      }, duration || 1800);
-      buttonTimers.set(btn, timer);
-    }
-
-    function setStatus(message, color) {
-      statusMsg.textContent = message;
-      statusMsg.style.color = color || "inherit";
-    }
-
-    function resetOutputs(message, color) {
-      const sym = getCurrency();
-      const zero = formatCurrency(0, sym);
-      outMonthlyTotalEl.textContent = zero;
-      homeMonthlyTotalEl.textContent = zero;
-      monthlySavingsEl.textContent = zero;
-      annualSavingsEl.textContent = zero;
-      setStatus(message || "Enter your details to estimate the result.", color || "inherit");
-      hasCalculated = false;
-    }
-
-    function readSavedRaw() {
-      try {
-        return window.localStorage.getItem(storageKey);
-      } catch (err) {
-        return null;
-      }
-    }
-
-    function calculateSavings(options) {
-      const isSubmit = Boolean(options && options.fromSubmit);
-      const sym = getCurrency();
-
-      const rawDiners = dinersInput.value.trim();
-      const rawMealsOut = mealsOutInput.value.trim();
-      const rawCostOut = costOutInput.value.trim();
-      const rawMarkup = markupInput.value.trim();
-      const rawCostHome = costHomeInput.value.trim();
-
-      if (!rawDiners || !rawMealsOut || !rawCostOut || !rawMarkup || !rawCostHome) {
-        if (isSubmit) {
-          resetOutputs("Please fill in all fields with valid numbers to calculate your savings.", "#b91c1c");
-        } else {
-          resetOutputs("Enter your details to estimate the result.", "inherit");
-        }
-        return false;
-      }
-
-      const diners = Number(rawDiners);
-      const mealsOut = Number(rawMealsOut);
-      const costOut = Number(rawCostOut);
-      const markup = Number(rawMarkup);
-      const costHome = Number(rawCostHome);
-
-      if (!Number.isFinite(diners) || !Number.isInteger(diners) || diners < 1) {
-        resetOutputs("Household size (diners) must be a whole number of at least 1.", "#b91c1c");
-        return false;
-      }
-
-      if (
-        !Number.isFinite(mealsOut) ||
-        !Number.isFinite(costOut) ||
-        !Number.isFinite(markup) ||
-        !Number.isFinite(costHome) ||
-        mealsOut < 0 ||
-        costOut < 0 ||
-        markup < 0 ||
-        costHome < 0
-      ) {
-        resetOutputs("Meals per week, meal costs, and tax/tip percentage must be zero or higher.", "#b91c1c");
-        return false;
-      }
-
-      const trueCostOut = roundCents(costOut * (1 + markup / 100));
-      const weeklyOut = roundCents(trueCostOut * diners * mealsOut);
-      const weeklyHome = roundCents(costHome * diners * mealsOut);
-      const monthlyOut = roundCents(weeklyOut * weeksPerMonth);
-      const monthlyHome = roundCents(weeklyHome * weeksPerMonth);
-      const monthlySavings = roundCents(monthlyOut - monthlyHome);
-      const annualSavings = roundCents(monthlySavings * 12);
-
-      outMonthlyTotalEl.textContent = formatCurrency(monthlyOut, sym);
-      homeMonthlyTotalEl.textContent = formatCurrency(monthlyHome, sym);
-      monthlySavingsEl.textContent = formatCurrency(monthlySavings, sym);
-      annualSavingsEl.textContent = formatCurrency(annualSavings, sym);
-
-      if (mealsOut === 0) {
-        setStatus(
-          "With 0 restaurant or takeout meals per week, both monthly dining out and replacement home-cooking costs are " +
-            formatCurrency(0, sym) +
-            ".",
-          "inherit"
-        );
-      } else if (monthlySavings > 0) {
-        setStatus(
-          "Success! By cooking these meals at home, you save " +
-            formatCurrency(annualSavings, sym) +
-            " per year (" +
-            formatCurrency(monthlySavings, sym) +
-            " per month).",
-          "var(--primary, #0f766e)"
-        );
-      } else if (monthlySavings === 0) {
-        setStatus(
-          "Breakeven. Your estimated dining out cost matches your estimated home-cooking cost at " +
-            formatCurrency(monthlyOut, sym) +
-            " per month.",
-          "inherit"
-        );
-      } else {
-        setStatus(
-          "Based on these numbers, home cooking costs " +
-            formatCurrency(Math.abs(monthlySavings), sym) +
-            " more per month (" +
-            formatCurrency(Math.abs(annualSavings), sym) +
-            " per year) than dining out.",
-          "#b91c1c"
-        );
-      }
-
-      hasCalculated = true;
-      return true;
-    }
-
-    function loadSavedData() {
-      const saved = readSavedRaw();
-      if (saved) {
-        try {
-          const data = JSON.parse(saved);
-          if (currencySelect && typeof data.currency === "string") {
-            const hasOption = Array.prototype.some.call(currencySelect.options, function (opt) {
-              return opt.value === data.currency;
-            });
-            if (hasOption) currencySelect.value = data.currency;
+  <!-- Structured Data: WebApplication + Exact-Match FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/#app",
+        "name": "Dining Out vs. Cooking at Home Calculator",
+        "url": "https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Compare the true monthly and annual cost of restaurant meals, takeout fees, and tips against cooking at home directly in your browser."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a home-cooked meal cost on average in the U.S.?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Based on the USDA Cost of Food Reports, cooking at home costs between $2.75 and $6.30 per person per meal. Most two-to-four-person households land right around $4.25 to $5.00 per serving when mixing pantry staples, fresh produce, and standard proteins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What percentage should I enter for tax, tip, and delivery fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For casual counter pickup or dine-in meals, 22% to 28% is realistic in most U.S. states. If you frequently order through delivery apps, enter 35% to 50% to account for higher in-app menu prices, service fees, delivery charges, and driver tips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the calculator use 4.333 weeks per month instead of 4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 52-week year divided by 12 months equals 4.333 weeks per month. Multiplying weekly meal habits by 4 undercounts your true annual restaurant spending by an entire month (48 weeks instead of 52)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does cooking at home still save money if I live alone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, though single-person households pay roughly 20% more per serving than a family of four due to smaller package sizes. Cooking recipes that freeze well keeps solo meal costs near $4.50–$5.50 per serving compared to $16+ for takeout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my meal numbers or grocery budgets stored anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Calculations run locally in your browser. Your numbers are not saved unless you click Save, which stores your current estimate only in your browser's localStorage on your device—never uploaded to our servers or shared with ad partners. See our Privacy Policy for details on site cookies and ad preferences."
+            }
           }
-          if (typeof data.diners === "string") dinersInput.value = data.diners;
-          if (typeof data.mealsOut === "string") mealsOutInput.value = data.mealsOut;
-          if (typeof data.costOut === "string") costOutInput.value = data.costOut;
-          if (typeof data.markup === "string") markupInput.value = data.markup;
-          if (typeof data.costHome === "string") costHomeInput.value = data.costHome;
-        } catch (err) {
-          // Ignore malformed localStorage data
-        }
+        ]
       }
-
-      calculateSavings({ fromSubmit: false });
-    }
-
-    function saveData() {
-      if (saveBtn) saveBtn.blur();
-      if (!calculateSavings({ fromSubmit: true })) return;
-
-      const data = {
-        currency: getCurrency(),
-        diners: dinersInput.value.trim(),
-        mealsOut: mealsOutInput.value.trim(),
-        costOut: costOutInput.value.trim(),
-        markup: markupInput.value.trim(),
-        costHome: costHomeInput.value.trim()
-      };
-
-      try {
-        window.localStorage.setItem(storageKey, JSON.stringify(data));
-        flashButton(saveBtn, "Saved!", "Save", 1800);
-      } catch (err) {
-        setStatus("Your browser blocked localStorage, so this estimate could not be saved locally.", "#b91c1c");
-      }
-    }
-
-    function copySummary() {
-      if (copyBtn) copyBtn.blur();
-      if (!hasCalculated && !calculateSavings({ fromSubmit: true })) return;
-
-      const textToCopy =
-        "Dining Out vs. Home Cooking Breakdown:\n" +
-        "----------------------------------------\n" +
-        "Monthly Dining Out: " + outMonthlyTotalEl.textContent + "\n" +
-        "Monthly Home Cooking: " + homeMonthlyTotalEl.textContent + "\n" +
-        "Net Monthly Savings: " + monthlySavingsEl.textContent + "\n" +
-        "Annual Savings Potential: " + annualSavingsEl.textContent + "\n\n" +
-        "Calculated privately at https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/";
-
-      function fallbackCopy() {
-        const tempInput = document.createElement("textarea");
-        tempInput.value = textToCopy;
-        tempInput.setAttribute("readonly", "");
-        tempInput.style.position = "fixed";
-        tempInput.style.opacity = "0";
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        let copied = false;
-        try {
-          copied = document.execCommand("copy");
-        } catch (err) {
-          copied = false;
-        }
-        document.body.removeChild(tempInput);
-
-        if (copied) {
-          flashButton(copyBtn, "Copied!", "Copy", 1800);
-        } else {
-          flashButton(copyBtn, "Copy failed", "Copy", 2000);
-        }
-      }
-
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        navigator.clipboard
-          .writeText(textToCopy)
-          .then(function () {
-            flashButton(copyBtn, "Copied!", "Copy", 1800);
-          })
-          .catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
-
-    function downloadPDF() {
-      if (pdfBtn) pdfBtn.blur();
-      if (!hasCalculated && !calculateSavings({ fromSubmit: true })) return;
-      window.print();
-    }
-
-    function clearAll() {
-      if (resetBtn) resetBtn.blur();
-
-      const hasEnteredData =
-        dinersInput.value.trim() !== "" ||
-        mealsOutInput.value.trim() !== "" ||
-        costOutInput.value.trim() !== "" ||
-        markupInput.value.trim() !== "" ||
-        costHomeInput.value.trim() !== "" ||
-        Boolean(readSavedRaw());
-
-      if (hasEnteredData && !window.confirm("Clear all numbers and delete saved data?")) {
-        return;
-      }
-
-      if (currencySelect) currencySelect.value = "$";
-      dinersInput.value = "";
-      mealsOutInput.value = "";
-      costOutInput.value = "";
-      markupInput.value = "";
-      costHomeInput.value = "";
-
-      try {
-        window.localStorage.removeItem(storageKey);
-      } catch (err) {
-        // Ignore storage errors
-      }
-
-      resetOutputs("Enter your details to estimate the result.", "inherit");
-      flashButton(resetBtn, "Cleared!", "Clear All", 1500);
-      dinersInput.focus();
-    }
-
-    // Event Listeners
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (calcBtn) calcBtn.blur();
-      if (calculateSavings({ fromSubmit: true })) {
-        flashButton(calcBtn, "Calculated ✓", "Calculate Savings", 1000);
-      }
-    });
-
-    [dinersInput, mealsOutInput, costOutInput, markupInput, costHomeInput].forEach(function (input) {
-      input.addEventListener("input", function () {
-        calculateSavings({ fromSubmit: false });
-      });
-    });
-
-    if (currencySelect) {
-      currencySelect.addEventListener("change", function () {
-        calculateSavings({ fromSubmit: false });
-      });
-    }
-
-    if (saveBtn) saveBtn.addEventListener("click", saveData);
-    if (copyBtn) copyBtn.addEventListener("click", copySummary);
-    if (pdfBtn) pdfBtn.addEventListener("click", downloadPDF);
-    if (resetBtn) resetBtn.addEventListener("click", clearAll);
-
-    loadSavedData();
+    ]
   }
+  </script>
+</head>
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDiningCalculator);
-  } else {
-    initDiningCalculator();
-  }
-})();
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" role="banner">
+
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Household Expense Tools home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" focusable="false">
+            <rect x="4" y="3" width="20" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M9 9h10M9 14h10M9 19h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Household Expense Tools</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../">Tools</a></li>
+          <li><a href="../../#why-use">Why Use Us</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+    <main id="main-content">
+    <section class="hero-section">
+      <div class="container">
+        <p class="eyebrow">Food & Grocery Planning</p>
+        <div class="hero-text">
+          <h1>Dining Out vs. Cooking at Home Calculator</h1>
+          <p>See how much restaurant meals, tips, and delivery fees actually cost your household each month compared to cooking the same meals from groceries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section" aria-labelledby="calculator-heading">
+      <div class="container">
+        <article class="tool-card">
+          <div class="section-heading">
+            <h2 id="calculator-heading">Calculate Your Savings</h2>
+            <p>Enter your typical habits to see your true food costs.</p>
+          </div>
+
+          <form class="tool-form" id="diningCalcForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="currencySelect">Currency symbol</label>
+                <select id="currencySelect" name="currencySelect" aria-describedby="currencyHelp">
+                  <option value="$" selected>$ USD</option>
+                  <option value="C$">C$ CAD</option>
+                  <option value="£">£ GBP</option>
+                  <option value="A$">A$ AUD</option>
+                  <option value="€">€ EUR</option>
+                  <option value="₹">₹ INR</option>
+                  <option value="¥">¥ JPY</option>
+                </select>
+                <small id="currencyHelp">Display symbol only. No live currency conversion.</small>
+              </div>
+
+              <div class="form-field">
+                <label for="diners">Household Size (Diners)</label>
+                <input type="number" id="diners" name="diners" inputmode="numeric" value="2" min="1" step="1" placeholder="e.g. 2" required aria-describedby="dinersHelp">
+                <small id="dinersHelp">Number of people eating per meal.</small>
+              </div>
+
+              <div class="form-field">
+                <label for="mealsOut">Restaurant / Takeout Meals per Week</label>
+                <input type="number" id="mealsOut" name="mealsOut" inputmode="decimal" value="4" min="0" step="0.5" placeholder="e.g. 4" required aria-describedby="mealsOutHelp">
+                <small id="mealsOutHelp">Includes weekday lunches and coffee runs.</small>
+              </div>
+
+              <div class="form-field">
+                <label for="costOut">Avg. Menu Cost per Person</label>
+                <input type="number" id="costOut" name="costOut" inputmode="decimal" value="16.50" min="0" step="0.01" placeholder="e.g. 16.50" required aria-describedby="costOutHelp">
+                <small id="costOutHelp">Pre-tax menu price per diner.</small>
+              </div>
+
+              <div class="form-field">
+                <label for="markup">Tax, Tip &amp; Delivery Fee (%)</label>
+                <input type="number" id="markup" name="markup" inputmode="decimal" value="25" min="0" step="1" placeholder="e.g. 25" required aria-describedby="markupHelp">
+                <small id="markupHelp">Usually 20–30% for dine-in, 35–50% for apps.</small>
+              </div>
+
+              <div class="form-field">
+                <label for="costHome">Avg. Home-Cooked Cost per Serving</label>
+                <input type="number" id="costHome" name="costHome" inputmode="decimal" value="4.50" min="0" step="0.01" placeholder="e.g. 4.50" required aria-describedby="costHomeHelp">
+                <small id="costHomeHelp">USDA average is ~$4.50 to $5.00.</small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="button-primary dining-submit-btn" type="submit" id="calcBtn">Calculate Savings</button>
+            </div>
+          </form>
+
+          <div class="status-message" id="calcStatus" role="status" aria-live="polite">
+            Enter your details to estimate the result.
+          </div>
+
+          <section class="summary-grid calculator-results-grid" aria-label="Calculator results">
+            <div class="summary-card">
+              <p class="summary-label">Monthly Dining Out</p>
+              <p id="outMonthlyTotal">$0.00</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">Monthly Home Cooking</p>
+              <p id="homeMonthlyTotal">$0.00</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">Net Monthly Savings</p>
+              <p id="monthlySavings">$0.00</p>
+            </div>
+            <div class="summary-card">
+              <p class="summary-label">Annual Savings Potential</p>
+              <p id="annualSavings">$0.00</p>
+            </div>
+          </section>
+
+          <div class="result-actions-bar">
+            <button class="button-secondary" type="button" id="saveBtn">Save</button>
+            <button class="button-secondary" type="button" id="copyBtn">Copy</button>
+            <button class="button-secondary" type="button" id="pdfBtn">PDF</button>
+            <button class="button-secondary button-danger" type="button" id="resetBtn">Clear All</button>
+          </div>
+
+          <p class="privacy-note dining-privacy-note">
+            <strong>Browser-only inputs:</strong> Your meal numbers stay on your device, and clicking Save stores them only in your browser's localStorage—never sent to our servers. See our <a href="../../privacy/">Privacy Policy</a> for site cookie and ad details.
+          </p>
+
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="narrow-container">
+        <h2>How It Works</h2>
+        <p>This calculator measures the real cash difference between buying prepared restaurant meals and cooking equivalent portions at home. First, it multiplies your weekly restaurant meals by the number of people eating and your average pre-tax menu price. Next, it applies your combined tax, tip, and delivery fee percentage—because a $16 entrée rarely leaves your bank account at $16 once local sales tax, an 18%–20% tip, or third-party app service charges are added.</p>
+        <p>To convert weekly habits into an accurate monthly figure, the math uses <strong>4.333 weeks per month</strong> (the same standard used by the U.S. Department of Agriculture in its monthly food reports) rather than assuming every month has exactly four weeks. Finally, it subtracts your estimated per-serving home grocery cost from your total restaurant spend to show your exact monthly and annual savings. All arithmetic runs in integer cents inside your browser so your numbers stay private and never leave your device.</p>
+
+        <h2>What the Result Means</h2>
+        <p><strong>Monthly & Annual Savings:</strong> This is the net cash remaining in your household budget if you replace those specific restaurant or takeout meals with home-cooked dishes. Even swapping just three $18 lunches a week for $4.50 homemade meals frees up roughly $2,100 over twelve months.</p>
+        <p><strong>The "Convenience Multiplier":</strong> Across U.S. households, dining out typically costs <strong>2.5x to 3.5x more per plate</strong> than cooking from scratch. When delivery app markups and service fees are included, that multiplier often crosses 4x.</p>
+        <p><strong>Compounding Opportunity:</strong> If you redirect $250 per month in saved takeout spending into a 4.25% High-Yield Savings Account (HYSA) or broad index fund, that single habit change equals more than $16,500 in five years.</p>
+
+        <h2>Practical Ways to Lower Your Food Bill Without Giving Up Convenience</h2>
+        <p>You do not need to cook every single meal from scratch to capture most of these savings:</p>
+        <ol>
+          <li><strong>Cut the highest-fee meals first:</strong> Delivery orders carry layered costs—menu markups (often 15%–30% higher than dine-in prices), service fees, delivery fees, and driver tips. Picking up takeout yourself or reserving delivery for rare occasions immediately eliminates 20%–35% in friction costs.</li>
+          <li><strong>Batch-cook lunches, keep dinners flexible:</strong> Weekday lunches are usually eaten at a desk out of habit rather than social enjoyment. Doubling a Sunday dinner recipe to pack three weekday lunches routinely saves $45–$60 per person every week.</li>
+          <li><strong>Audit grocery food waste:</strong> According to USDA estimates, the average American household discards roughly 30% of the food it buys. Buying ingredients for two to three planned meals instead of an aspirational week-long haul prevents spoiled produce from eroding your home-cooking savings.</li>
+        </ol>
+
+                        <h2>Limitations</h2>
+        <p>This tool compares direct ingredient and menu outlays and does not assign a dollar value to your grocery shopping, prep, or cleanup time. It also assumes you already own basic kitchen cookware and pantry staples (oil, salt, spices), and it does not adjust for household food waste if unused groceries spoil before being cooked.</p>
+        <p><em>This tool does not provide financial, tax, legal, investment, or accounting advice.</em></p>
+
+                <div class="section-header dining-section-spacing">
+          <h2 id="related-heading">Related tools</h2>
+        </div>
+
+        <ul class="related-tools-list dining-related-list">
+          <li><a href="../grocery-budget-calculator/" class="button-secondary">Grocery Budget Calculator</a></li>
+          <li><a href="../recipe-cost-calculator/" class="button-secondary">Recipe Cost Calculator</a></li>
+          <li><a href="../food-waste-cost-calculator/" class="button-secondary">Food Waste Cost Calculator</a></li>
+          <li><a href="../grocery-price-compare-calculator/" class="button-secondary">Grocery Unit Price Calculator</a></li>
+        </ul>
+
+        <div class="section-header dining-section-spacing">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 id="faq-heading">Dining Out vs. Cooking FAQs</h2>
+          <p>Practical answers on understanding restaurant markups, grocery averages, and saving money on meals.</p>
+        </div>
+
+        <div class="faq-list feature-grid dining-faq-list">
+          <article class="faq-item feature-card">
+            <details>
+              <summary>How much does a home-cooked meal cost on average in the U.S.?</summary>
+              <p>Based on the USDA Cost of Food Reports, cooking at home costs between $2.75 and $6.30 per person per meal. Most two-to-four-person households land right around $4.25 to $5.00 per serving when mixing pantry staples, fresh produce, and standard proteins.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>What percentage should I enter for tax, tip, and delivery fees?</summary>
+              <p>For casual counter pickup or dine-in meals, 22% to 28% is realistic in most U.S. states. If you frequently order through delivery apps, enter 35% to 50% to account for higher in-app menu prices, service fees, delivery charges, and driver tips.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Why does the calculator use 4.333 weeks per month instead of 4?</summary>
+              <p>A 52-week year divided by 12 months equals 4.333 weeks per month. Multiplying weekly meal habits by 4 undercounts your true annual restaurant spending by an entire month (48 weeks instead of 52).</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Does cooking at home still save money if I live alone?</summary>
+              <p>Yes, though single-person households pay roughly 20% more per serving than a family of four due to smaller package sizes. Cooking recipes that freeze well keeps solo meal costs near $4.50–$5.50 per serving compared to $16+ for takeout.</p>
+            </details>
+          </article>
+
+          <article class="faq-item feature-card">
+            <details>
+              <summary>Are my meal numbers or grocery budgets stored anywhere?</summary>
+              <p>Calculations run locally in your browser. Your numbers are not saved unless you click Save, which stores your current estimate only in your browser's localStorage on your device—never uploaded to our servers or shared with ad partners. See our <a href="../../privacy/">Privacy Policy</a> for details on site cookies and ad preferences.</p>
+            </details>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+      <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <a class="footer-brand" href="../../">Household Expense Tools</a>
+        <p>Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../../about/">About</a>
+        <a href="../">Tools</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../faq/">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Household Expense Tools. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/app.js?v=6" defer></script>
+  <script src="../../assets/js/dining-out-vs-cooking-calculator.js?v=2" defer></script>
+</body>
+</html>
