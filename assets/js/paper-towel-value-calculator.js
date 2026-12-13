@@ -25,6 +25,22 @@
   var outComparison = document.getElementById("packComparisonResult");
   var submitBtn = form.querySelector('button[type="submit"]');
 
+  if (
+    !priceInput ||
+    !rollsInput ||
+    !sheetsInput ||
+    !sqFtInput ||
+    !statusMsg ||
+    !outCostPerRoll ||
+    !outCostPer100 ||
+    !outCostPerSqFt ||
+    !outTotalSheets
+  ) {
+    return;
+  }
+
+  var defaultSubmitLabel = submitBtn ? submitBtn.textContent : "Calculate paper towel value";
+  var submitTimer = null;
   var hasCalculated = false;
 
   function getCurrency() {
@@ -38,23 +54,48 @@
   }
 
   function formatMoney(symbol, amount) {
-    var clean = Math.abs(amount).toLocaleString("en-US", {
+    if (!Number.isFinite(amount)) return symbol + "0.00";
+    var cleanVal = Math.abs(amount) < 0.005 ? 0 : amount;
+    var clean = Math.abs(cleanVal).toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
-    return (amount < 0 ? "-" : "") + symbol + clean;
+    return (cleanVal < 0 ? "-" : "") + symbol + clean;
   }
 
   function formatAreaCost(symbol, perSqFt) {
-    var perSqFtText = Math.abs(perSqFt).toLocaleString("en-US", {
+    if (!Number.isFinite(perSqFt)) return "—";
+    var cleanSqFt = Math.abs(perSqFt) < 0.0005 ? 0 : perSqFt;
+    var perSqFtText = Math.abs(cleanSqFt).toLocaleString("en-US", {
       minimumFractionDigits: 3,
       maximumFractionDigits: 3
     });
-    return symbol + perSqFtText + "/sq ft (" + formatMoney(symbol, perSqFt * 100) + "/100 sq ft)";
+    return (
+      (cleanSqFt < 0 ? "-" : "") +
+      symbol +
+      perSqFtText +
+      "/sq ft (" +
+      formatMoney(symbol, perSqFt * 100) +
+      "/100 sq ft)"
+    );
+  }
+
+  function flashSubmitButton() {
+    if (!submitBtn) return;
+    if (submitTimer) window.clearTimeout(submitTimer);
+    submitBtn.textContent = "Calculated ✓";
+    submitTimer = window.setTimeout(function () {
+      submitBtn.textContent = defaultSubmitLabel;
+      submitTimer = null;
+    }, 1000);
   }
 
   function clearOutputs(message) {
     var cur = getCurrency();
+    if (submitTimer) {
+      window.clearTimeout(submitTimer);
+      submitTimer = null;
+    }
     outCostPerRoll.textContent = cur + "0.00";
     outCostPer100.textContent = cur + "0.00";
     outCostPerSqFt.textContent = "—";
@@ -65,9 +106,10 @@
     statusMsg.textContent = message;
     hasCalculated = false;
     if (submitBtn) {
-      submitBtn.textContent = "Calculate paper towel value";
+      submitBtn.textContent = defaultSubmitLabel;
     }
   }
+
 
   function isPackAReady() {
     return (
@@ -77,9 +119,9 @@
     );
   }
 
-  function evaluatePackB(cur, packA) {
+    function evaluatePackB(cur, packA) {
     if (!outComparison || !packBPriceInput || !packBRollsInput || !packBSheetsInput) {
-      return;
+      return null;
     }
 
     var rawPriceB = packBPriceInput.value.trim();
@@ -89,12 +131,12 @@
 
     if (rawPriceB === "" && rawRollsB === "" && rawSheetsB === "" && rawSqFtB === "") {
       outComparison.textContent = "Enter optional Pack B details above to compare two packs side by side.";
-      return;
+      return null;
     }
 
     if (rawPriceB === "" || rawRollsB === "" || rawSheetsB === "") {
       outComparison.textContent = "Add Pack B price, rolls, and sheets per roll to compare against " + packA.name + ".";
-      return;
+      return null;
     }
 
     var priceB = Number(rawPriceB);
@@ -103,21 +145,26 @@
     var sqFtB = rawSqFtB !== "" ? Number(rawSqFtB) : null;
 
     if (!Number.isFinite(priceB) || priceB <= 0) {
-      outComparison.textContent = "Pack B price must be greater than 0 to compare.";
-      return;
+      var priceErr = "Pack B price must be greater than 0 to compare.";
+      outComparison.textContent = priceErr;
+      return priceErr;
     }
     if (!Number.isFinite(rollsB) || rollsB <= 0 || !Number.isInteger(rollsB)) {
-      outComparison.textContent = "Pack B rolls must be a whole number (minimum 1).";
-      return;
+      var rollsErr = "Pack B rolls must be a whole number (minimum 1).";
+      outComparison.textContent = rollsErr;
+      return rollsErr;
     }
     if (!Number.isFinite(sheetsB) || sheetsB <= 0 || !Number.isInteger(sheetsB)) {
-      outComparison.textContent = "Pack B sheets per roll must be a whole number (minimum 1).";
-      return;
+      var sheetsErr = "Pack B sheets per roll must be a whole number (minimum 1).";
+      outComparison.textContent = sheetsErr;
+      return sheetsErr;
     }
     if (sqFtB !== null && (!Number.isFinite(sqFtB) || sqFtB <= 0)) {
-      outComparison.textContent = "Pack B total square feet must be greater than 0 (or leave blank).";
-      return;
+      var sqFtErr = "Pack B total square feet must be greater than 0 (or leave blank).";
+      outComparison.textContent = sqFtErr;
+      return sqFtErr;
     }
+
 
     var nameB = getLabel(packBNameInput, "Pack B");
     var costPerRollB = priceB / rollsB;
@@ -166,7 +213,7 @@
     outComparison.textContent = verdict + " " + packBSummary;
   }
 
-  function runCalculation(showErrors) {
+    function runCalculation(isSubmit) {
     var cur = getCurrency();
     var rawPrice = priceInput.value.trim();
     var rawRolls = rollsInput.value.trim();
@@ -179,28 +226,20 @@
     var sqFt = rawSqFt !== "" ? Number(rawSqFt) : null;
 
     if (rawPrice === "" || !Number.isFinite(price) || price <= 0) {
-      if (showErrors) {
-        clearOutputs("Please enter a valid Pack A price greater than 0.");
-      }
-      return;
+      clearOutputs("Please enter a valid Pack A price greater than 0.");
+      return false;
     }
     if (rawRolls === "" || !Number.isFinite(rolls) || rolls <= 0 || !Number.isInteger(rolls)) {
-      if (showErrors) {
-        clearOutputs("Please enter a valid whole number of rolls (minimum 1).");
-      }
-      return;
+      clearOutputs("Please enter a valid whole number of rolls (minimum 1).");
+      return false;
     }
     if (rawSheets === "" || !Number.isFinite(sheetsPerRoll) || sheetsPerRoll <= 0 || !Number.isInteger(sheetsPerRoll)) {
-      if (showErrors) {
-        clearOutputs("Please enter a whole number of sheets per roll (printed on packaging).");
-      }
-      return;
+      clearOutputs("Please enter a whole number of sheets per roll (printed on packaging).");
+      return false;
     }
     if (sqFt !== null && (!Number.isFinite(sqFt) || sqFt <= 0)) {
-      if (showErrors) {
-        clearOutputs("Total square feet must be greater than 0 (or leave blank to skip).");
-      }
-      return;
+      clearOutputs("Total square feet must be greater than 0 (or leave blank to skip).");
+      return false;
     }
 
     var nameA = getLabel(packANameInput, "Pack A");
@@ -213,9 +252,10 @@
     outCostPer100.textContent = formatMoney(cur, costPer100);
     outTotalSheets.textContent = totalSheets.toLocaleString("en-US");
 
+    var baseStatus = "";
     if (costPerSqFt !== null) {
       outCostPerSqFt.textContent = formatAreaCost(cur, costPerSqFt);
-      statusMsg.textContent =
+      baseStatus =
         "Calculated for " +
         nameA +
         ": " +
@@ -225,7 +265,7 @@
         " rolls.";
     } else {
       outCostPerSqFt.textContent = "—";
-      statusMsg.textContent =
+      baseStatus =
         "Calculated for " +
         nameA +
         ": " +
@@ -235,47 +275,78 @@
         " rolls. Add total sq ft to compare select-a-size vs. full sheets.";
     }
 
-    evaluatePackB(cur, {
+    var packBError = evaluatePackB(cur, {
       name: nameA,
       costPerRoll: costPerRoll,
       costPer100: costPer100,
       costPerSqFt: costPerSqFt
     });
 
+    statusMsg.textContent = packBError
+      ? "Calculated for " + nameA + ". Note: " + packBError
+      : baseStatus;
+
     hasCalculated = true;
-    if (submitBtn) {
-      submitBtn.textContent = "Calculated ✓";
+    if (isSubmit) {
+      flashSubmitButton();
     }
+    return true;
+  }
+
+  function hasEnteredData() {
+    var fields = [
+      packANameInput,
+      priceInput,
+      rollsInput,
+      sheetsInput,
+      sqFtInput,
+      packBNameInput,
+      packBPriceInput,
+      packBRollsInput,
+      packBSheetsInput,
+      packBSqFtInput
+    ];
+    for (var i = 0; i < fields.length; i++) {
+      if (fields[i] && fields[i].value.trim() !== "") {
+        return true;
+      }
+    }
+    return Boolean(curSelect && curSelect.value !== "$");
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (submitBtn) submitBtn.blur();
     runCalculation(true);
   });
 
   function handleLiveChange() {
     if (isPackAReady()) {
       runCalculation(false);
-    } else if (!hasCalculated) {
+    } else if (hasCalculated) {
+      clearOutputs("Enter Pack A price, rolls, and sheets per roll to view unit costs.");
+    } else {
       var cur = getCurrency();
       outCostPerRoll.textContent = cur + "0.00";
       outCostPer100.textContent = cur + "0.00";
-    } else {
-      statusMsg.textContent = "Values changed. Tap Calculate paper towel value to update.";
-      if (submitBtn) {
-        submitBtn.textContent = "Calculate paper towel value";
-      }
     }
   }
 
   form.addEventListener("input", handleLiveChange);
   form.addEventListener("change", handleLiveChange);
 
-  form.addEventListener("reset", function () {
+  form.addEventListener("reset", function (e) {
+    if (hasEnteredData() && !window.confirm("Clear all pack details and reset the calculator?")) {
+      e.preventDefault();
+      return;
+    }
+
     window.setTimeout(function () {
       clearOutputs("Enter package price and roll counts to view unit costs.");
+      priceInput.focus();
     }, 0);
   });
 
   clearOutputs("Enter package price and roll counts to view unit costs.");
 })();
+
