@@ -5,10 +5,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Recipe Cost Calculator | Cost Per Serving</title>
-  <meta name="description" content="Calculate total recipe cost and cost per serving from package prices and ingredient amounts. Free browser-based USD tool with unit conversions. No login." />
-  <meta name="theme-color" content="#0f172a" />
+  <title>Recipe Cost Calculator | Cost Per Serving</title>
+  <meta name="description" content="Calculate total recipe cost and cost per serving from grocery package prices and ingredient amounts. Free browser-based tool with compatible unit conversions." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f766e" />
   <link rel="canonical" href="https://householdexpensetools.com/tools/recipe-cost-calculator/" />
+
+  <meta property="og:title" content="Recipe Cost Calculator | Cost Per Serving" />
+  <meta property="og:description" content="Calculate total recipe cost and cost per serving from grocery package prices and ingredient amounts directly in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://householdexpensetools.com/tools/recipe-cost-calculator/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Recipe Cost Calculator | Cost Per Serving" />
+  <meta name="twitter:description" content="Calculate total recipe cost and cost per serving from package prices and recipe ingredient amounts." />
+
 
   <!-- Structured Data: WebApplication + FAQPage Schema -->
   <script type="application/ld+json">
@@ -93,6 +104,8 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a class="brand" href="../../" aria-label="Household Expense Tools home">
@@ -116,7 +129,7 @@
     </div>
   </header>
 
-  <main>
+    <main id="main-content">
     <section class="hero-section">
       <div class="container">
         <p class="eyebrow">Kitchen cost estimation</p>
@@ -124,11 +137,12 @@
         <div class="hero-text">
           <h1>Recipe Cost Calculator</h1>
           <p>
-            Calculate the total cost of your homemade meals and the price per serving in USD. Add your ingredients, package prices, package quantities, and the exact amounts used in your recipe.
+            Calculate the total cost of your homemade meals and the price per serving. Add your ingredients, package prices, package quantities, and the exact amounts used in your recipe.
           </p>
         </div>
       </div>
     </section>
+
 
     <section class="tool-section" aria-labelledby="calculator-heading">
       <div class="container">
@@ -140,7 +154,21 @@
             </p>
           </div>
 
-          <form class="tool-form" id="recipeCostForm" novalidate>
+         <form class="tool-form" id="recipeCostForm" novalidate>
+            <div class="form-field tp-currency-row">
+              <label for="currencySymbol">Currency symbol</label>
+              <select id="currencySymbol" name="currencySymbol" aria-describedby="currencySymbolHelp">
+                <option value="$" selected>$ USD</option>
+                <option value="C$">C$ CAD</option>
+                <option value="£">£ GBP</option>
+                <option value="A$">A$ AUD</option>
+                <option value="€">€ EUR</option>
+                <option value="₹">₹ INR</option>
+                <option value="¥">¥ JPY</option>
+              </select>
+              <small id="currencySymbolHelp">Display symbol only. No live currency conversion.</small>
+            </div>
+
             <div class="form-grid">
               <div class="form-field">
                 <label for="recipeName">Recipe name <span aria-hidden="true">(optional)</span></label>
@@ -148,7 +176,7 @@
                   type="text"
                   id="recipeName"
                   name="recipeName"
-                  placeholder="Example: Homemade Vegetable Soup"
+                  placeholder="e.g. Vegetable Soup"
                   autocomplete="off"
                   aria-describedby="recipeNameHelp"
                 />
@@ -175,29 +203,29 @@
             <div class="ingredients-section" style="margin-top: 2rem;">
               <h3>Ingredients</h3>
               <p style="margin-bottom: 1rem; font-size: 0.95rem; color: var(--color-text-muted);">
-                Add each ingredient with its purchased package price in USD, package size, and the amount used in your recipe.
+                Add each ingredient with its purchased package price, package size, and the amount used in your recipe.
               </p>
 
               <div id="ingredientsContainer" style="display: flex; flex-direction: column; gap: 1.5rem;">
                 <!-- Dynamic ingredient rows injected via JS -->
               </div>
 
-              <div style="margin-top: 1.5rem;">
+              <div class="form-actions" style="margin-top: 1.25rem;">
                 <button type="button" id="addIngredientBtn" class="button-secondary">+ Add Ingredient</button>
               </div>
             </div>
 
-                        <div class="form-actions" style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+            <div class="form-actions" style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
               <button class="button-primary" type="submit">Calculate recipe cost</button>
               <button class="button-secondary" type="reset">Reset</button>
               <button type="button" id="printRecipeBtn" class="button-secondary" style="display: none;">Print / Save PDF</button>
               <button type="button" id="downloadTxtBtn" class="button-secondary" style="display: none;">Download Text File</button>
             </div>
 
-
             <p class="privacy-note">
-              Calculations are processed directly in your browser.
+              <strong>Browser-only inputs:</strong> Your recipe names, prices, and ingredient amounts run only in temporary browser memory—never saved or sent to our servers. See our <a href="../../privacy/">Privacy Policy</a> for site cookie and ad details.
             </p>
+
 
             <div
               class="status-message"
@@ -238,10 +266,11 @@
 
     <section class="content-section">
       <div class="narrow-container">
-        <h2>What it calculates</h2>
+    <h2>What it calculates</h2>
         <p>
-          The Recipe Cost Calculator computes the total financial cost of preparing a meal at home by breaking down bulk grocery packages into the exact amounts consumed in your recipe. It outputs the total recipe expense in USD, the cost breakdown per individual ingredient, and the precise cost per serving.
+          The Recipe Cost Calculator computes the total financial cost of preparing a meal at home by breaking down bulk grocery packages into the exact amounts consumed in your recipe. It outputs the total recipe expense in your selected currency symbol, the cost breakdown per individual ingredient, and the precise cost per serving.
         </p>
+
 
         <h2>Ingredient cost formula</h2>
         <p>
@@ -279,10 +308,14 @@
           Use this calculator to budget weekly meal plans, calculate home baking expenses, compare homemade dishes against restaurant or store-bought prices, or track grocery ingredient expenditures per meal.
         </p>
 
-        <h2>Limitations</h2>
+       <h2>Limitations</h2>
         <p>
-          This calculator provides direct material ingredient costing only in USD. It excludes auxiliary overheads such as food waste percentages, packaging materials, energy costs (cooking fuel/electricity), kitchen labor, or taxes.
+          This calculator estimates direct material ingredient costs using your selected display currency symbol (with no live currency conversion). It excludes auxiliary overheads such as food waste percentages, packaging materials, energy costs (cooking fuel or electricity), kitchen labor, or sales taxes.
         </p>
+        <p>
+          Results are for everyday household meal planning only and do not provide financial, tax, legal, investment, or accounting advice.
+        </p>
+
 
        <h2>Related tools</h2>
         <p>
@@ -337,13 +370,11 @@
 
   </main>
 
-    <footer class="section site-footer" role="contentinfo">
-    <div class="footer-inner">
+      <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
       <div>
-        <p class="footer-brand">Household Expense Tools</p>
-        <p class="footer-text">
-          Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.
-        </p>
+        <a class="footer-brand" href="../../">Household Expense Tools</a>
+        <p>Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
@@ -361,7 +392,7 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/app.js" defer></script>
-  <script src="../../assets/js/recipe-cost-calculator.js" defer></script>
+  <script src="../../assets/js/app.js?v=6" defer></script>
+  <script src="../../assets/js/recipe-cost-calculator.js?v=2" defer></script>
 </body>
 </html>
