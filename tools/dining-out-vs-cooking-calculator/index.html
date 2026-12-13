@@ -5,9 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dining Out vs. Cooking at Home Calculator | Household Expense Tools</title>
   <meta name="description" content="Compare the true monthly and annual cost of restaurant meals, takeout fees, and tips against cooking at home. Free, private browser-based calculator.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
   <link rel="canonical" href="https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/">
-  
+
+  <meta property="og:title" content="Dining Out vs. Cooking at Home Calculator | Household Expense Tools">
+  <meta property="og:description" content="Compare the true monthly and annual cost of restaurant meals, takeout fees, and tips against cooking at home directly in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dining Out vs. Cooking at Home Calculator | Household Expense Tools">
+  <meta name="twitter:description" content="Compare the real monthly and annual cost of dining out vs. home cooking, including tax, tip, and delivery fees.">
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.json">
+
   <!-- Shared CSS Architecture -->
+
   <link rel="stylesheet" href="../../assets/css/reset.css">
   <link rel="stylesheet" href="../../assets/css/variables.css">
   <link rel="stylesheet" href="../../assets/css/typography.css">
@@ -16,92 +31,113 @@
   <link rel="stylesheet" href="../../assets/css/utilities.css">
   <link rel="stylesheet" href="../../assets/css/responsive.css">
 
-  <!-- PDF Print Optimization CSS (Fast, No External Libraries) -->
-    <style media="print">
+  <!-- 1-Page PDF Print CSS (Prevents Blank 2nd Page) -->
+  <style media="print">
     @page { margin: 1cm; }
     body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    
     .site-header, .site-footer, .hero-section, .content-section, .form-actions, .result-actions-bar, .ad-slot, .faq-list, .section-header, .privacy-note { display: none !important; }
-    
-    .tool-card { box-shadow: none !important; border: 2px solid #ccc !important; padding: 20px !important; }
-    
-    input[type="number"], select { border: none !important; background: transparent !important; box-shadow: none !important; font-weight: 700 !important; pointer-events: none; margin: 0; padding: 0;}
-    
-    body::after {
-      content: "Report generated privately at householdexpensetools.com/tools/dining-out-vs-cooking-calculator/";
-      display: block; margin-top: 30px; font-size: 12px; color: #555; text-align: center;
+    .tool-card { box-shadow: none !important; border: 2px solid #0f766e !important; padding: 1rem !important; margin: 0 !important; page-break-inside: avoid !important; }
+    .form-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0.5rem 1rem !important; }
+    .form-field { margin-bottom: 0 !important; }
+    input[type="number"], select { border: 1px solid #cbd5e1 !important; padding: 4px 8px !important; min-height: 30px !important; background: transparent !important; font-weight: 700 !important; }
+    .calculator-results-grid { margin-top: 0.75rem !important; gap: 0.5rem !important; }
+    .summary-card { padding: 0.5rem !important; }
+    .tool-card::after {
+      content: "Report generated privately at HouseholdExpenseTools.com";
+      display: block !important; margin-top: 1rem !important; padding-top: 0.5rem !important;
+      border-top: 1px dotted #ccc !important; font-size: 0.85rem !important; color: #666 !important; text-align: center !important;
     }
   </style>
 
+  <!-- Page-Scoped Layout Controls -->
+  <style>
+    .dining-submit-btn { width: 100%; }
+    .result-actions-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; justify-content: center; }
+    .result-actions-bar .button-secondary { flex: 1 1 calc(25% - 8px); min-width: 110px; }
+    .result-actions-bar .button-danger { border-color: #fca5a5; color: #b91c1c; }
+    .dining-privacy-note { margin-top: 1rem; margin-bottom: 1rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+    .dining-section-spacing { margin-top: 3rem; }
+    .dining-related-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+    .dining-related-list a { padding: 8px 16px; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+    .dining-faq-list { margin-top: 1.5rem; }
+    .content-section ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  </style>
 
-  <!-- JSON-LD Structured Data -->
+  <!-- Structured Data: WebApplication + Exact-Match FAQPage Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Dining Out vs. Cooking at Home Calculator",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Compare the true monthly and annual cost of restaurant meals, takeout fees, and tips against cooking at home."
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "How much does a home-cooked meal cost on average in the U.S.?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Based on the USDA Cost of Food Reports, cooking at home costs between $2.75 and $6.30 per person per meal. Most two-to-four-person households land right around $4.25 to $5.00 per serving when mixing pantry staples, fresh produce, and standard proteins."
-        }
+        "@type": "WebApplication",
+        "@id": "https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/#app",
+        "name": "Dining Out vs. Cooking at Home Calculator",
+        "url": "https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Compare the true monthly and annual cost of restaurant meals, takeout fees, and tips against cooking at home directly in your browser."
       },
       {
-        "@type": "Question",
-        "name": "What percentage should I enter for tax, tip, and delivery fees?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For casual counter pickup or dine-in meals, 22% to 28% is realistic in most U.S. states. If you frequently order through delivery apps, enter 35% to 50% to account for higher in-app menu prices, service fees, delivery charges, and driver tips."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does the calculator use 4.333 weeks per month instead of 4?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A 52-week year divided by 12 months equals 4.333 weeks per month. Multiplying weekly meal habits by 4 undercounts your true annual restaurant spending by an entire month (48 weeks instead of 52)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does cooking at home still save money if I live alone?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, though single-person households pay roughly 20% more per serving than a family of four due to smaller package sizes. Cooking recipes that freeze well keeps solo meal costs near $4.50–$5.50 per serving compared to $16+ for takeout."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are my meal numbers or grocery budgets stored anywhere?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Every calculation executes locally inside your browser using JavaScript. We do not collect, transmit, or store your financial inputs on any server."
-        }
+        "@type": "FAQPage",
+        "@id": "https://householdexpensetools.com/tools/dining-out-vs-cooking-calculator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a home-cooked meal cost on average in the U.S.?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Based on the USDA Cost of Food Reports, cooking at home costs between $2.75 and $6.30 per person per meal. Most two-to-four-person households land right around $4.25 to $5.00 per serving when mixing pantry staples, fresh produce, and standard proteins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What percentage should I enter for tax, tip, and delivery fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For casual counter pickup or dine-in meals, 22% to 28% is realistic in most U.S. states. If you frequently order through delivery apps, enter 35% to 50% to account for higher in-app menu prices, service fees, delivery charges, and driver tips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the calculator use 4.333 weeks per month instead of 4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 52-week year divided by 12 months equals 4.333 weeks per month. Multiplying weekly meal habits by 4 undercounts your true annual restaurant spending by an entire month (48 weeks instead of 52)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does cooking at home still save money if I live alone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, though single-person households pay roughly 20% more per serving than a family of four due to smaller package sizes. Cooking recipes that freeze well keeps solo meal costs near $4.50–$5.50 per serving compared to $16+ for takeout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my meal numbers or grocery budgets stored anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Calculations run locally in your browser. Your numbers are not saved unless you click Save, which stores your current estimate only in your browser's localStorage on your device—never uploaded to our servers or shared with ad partners. See our Privacy Policy for details on site cookies and ad preferences."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 </head>
+
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header" role="banner">
+
     <div class="container header-inner">
       <a class="brand" href="../../" aria-label="Household Expense Tools home">
         <span class="brand-mark" aria-hidden="true">
@@ -125,7 +161,7 @@
   </header>
 
 
-  <main>
+    <main id="main-content">
     <section class="hero-section">
       <div class="container">
         <p class="eyebrow">Food & Grocery Planning</p>
@@ -146,56 +182,53 @@
 
           <form class="tool-form" id="diningCalcForm" novalidate>
             <div class="form-grid">
-              
               <div class="form-field">
-                <label for="currencySelect">Currency</label>
-                <select id="currencySelect" aria-describedby="currencyHelp">
-                  <option value="$">$ USD</option>
-                  <option value="€">€ EUR</option>
-                  <option value="£">£ GBP</option>
+                <label for="currencySelect">Currency symbol</label>
+                <select id="currencySelect" name="currencySelect" aria-describedby="currencyHelp">
+                  <option value="$" selected>$ USD</option>
                   <option value="C$">C$ CAD</option>
+                  <option value="£">£ GBP</option>
                   <option value="A$">A$ AUD</option>
+                  <option value="€">€ EUR</option>
                   <option value="₹">₹ INR</option>
                   <option value="¥">¥ JPY</option>
                 </select>
-                <small id="currencyHelp">Display symbol only.</small>
+                <small id="currencyHelp">Display symbol only. No live currency conversion.</small>
               </div>
 
               <div class="form-field">
                 <label for="diners">Household Size (Diners)</label>
-                <input type="number" id="diners" inputmode="numeric" value="2" min="1" step="1" aria-describedby="dinersHelp">
+                <input type="number" id="diners" name="diners" inputmode="numeric" value="2" min="1" step="1" placeholder="e.g. 2" required aria-describedby="dinersHelp">
                 <small id="dinersHelp">Number of people eating per meal.</small>
               </div>
 
               <div class="form-field">
                 <label for="mealsOut">Restaurant / Takeout Meals per Week</label>
-                <input type="number" id="mealsOut" inputmode="decimal" value="4" min="0" step="0.5" aria-describedby="mealsOutHelp">
+                <input type="number" id="mealsOut" name="mealsOut" inputmode="decimal" value="4" min="0" step="0.5" placeholder="e.g. 4" required aria-describedby="mealsOutHelp">
                 <small id="mealsOutHelp">Includes weekday lunches and coffee runs.</small>
               </div>
 
               <div class="form-field">
                 <label for="costOut">Avg. Menu Cost per Person</label>
-                <input type="number" id="costOut" inputmode="decimal" value="16.50" min="0" step="0.01" aria-describedby="costOutHelp">
+                <input type="number" id="costOut" name="costOut" inputmode="decimal" value="16.50" min="0" step="0.01" placeholder="e.g. 16.50" required aria-describedby="costOutHelp">
                 <small id="costOutHelp">Pre-tax menu price per diner.</small>
               </div>
 
               <div class="form-field">
-                <label for="markup">Tax, Tip & Delivery Fee (%)</label>
-                <input type="number" id="markup" inputmode="decimal" value="25" min="0" step="1" aria-describedby="markupHelp">
-                <small id="markupHelp">Usually 20-30% for dine-in, 35-50% for apps.</small>
+                <label for="markup">Tax, Tip &amp; Delivery Fee (%)</label>
+                <input type="number" id="markup" name="markup" inputmode="decimal" value="25" min="0" step="1" placeholder="e.g. 25" required aria-describedby="markupHelp">
+                <small id="markupHelp">Usually 20–30% for dine-in, 35–50% for apps.</small>
               </div>
 
               <div class="form-field">
                 <label for="costHome">Avg. Home-Cooked Cost per Serving</label>
-                <input type="number" id="costHome" inputmode="decimal" value="4.50" min="0" step="0.01" aria-describedby="costHomeHelp">
+                <input type="number" id="costHome" name="costHome" inputmode="decimal" value="4.50" min="0" step="0.01" placeholder="e.g. 4.50" required aria-describedby="costHomeHelp">
                 <small id="costHomeHelp">USDA average is ~$4.50 to $5.00.</small>
               </div>
-
             </div>
 
-            <!-- Fix: Only Calculate button remains here to prevent duplicate UI -->
             <div class="form-actions">
-              <button class="button-primary" type="submit" id="calcBtn" style="width: 100%;">Calculate Savings</button>
+              <button class="button-primary dining-submit-btn" type="submit" id="calcBtn">Calculate Savings</button>
             </div>
           </form>
 
@@ -222,17 +255,15 @@
             </div>
           </section>
 
-          <!-- NEW 4-BUTTON ACTION BAR (Directly below output) -->
-          <div class="result-actions-bar" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; justify-content: center;">
-            <button class="button-secondary" type="button" id="saveBtn" style="flex: 1 1 calc(25% - 8px); min-width: 110px;">Save</button>
-            <button class="button-secondary" type="button" id="copyBtn" style="flex: 1 1 calc(25% - 8px); min-width: 110px;">Copy</button>
-            <button class="button-secondary" type="button" id="pdfBtn" style="flex: 1 1 calc(25% - 8px); min-width: 110px;">PDF</button>
-            <button class="button-secondary" type="button" id="resetBtn" style="flex: 1 1 calc(25% - 8px); min-width: 110px; border-color: #fca5a5; color: #b91c1c;">Clear All</button>
+          <div class="result-actions-bar">
+            <button class="button-secondary" type="button" id="saveBtn">Save</button>
+            <button class="button-secondary" type="button" id="copyBtn">Copy</button>
+            <button class="button-secondary" type="button" id="pdfBtn">PDF</button>
+            <button class="button-secondary button-danger" type="button" id="resetBtn">Clear All</button>
           </div>
-          
-          <!-- NEW TRUST & PRIVACY NOTE (With 40px safe bottom margin) -->
-          <p class="privacy-note" style="margin-top: 1rem; margin-bottom: 40px; text-align: center; font-size: 0.85rem; color: var(--text-muted);">
-            <strong>100% Private:</strong> No login required. All data stays locally in your browser and is never sent to any server.
+
+          <p class="privacy-note dining-privacy-note">
+            <strong>Browser-only inputs:</strong> Your meal numbers stay on your device, and clicking Save stores them only in your browser's localStorage—never sent to our servers. See our <a href="../../privacy/">Privacy Policy</a> for site cookie and ad details.
           </p>
 
         </article>
@@ -262,58 +293,56 @@
         <p>This tool compares direct ingredient and menu outlays and does not assign a dollar value to your grocery shopping, prep, or cleanup time. It also assumes you already own basic kitchen cookware and pantry staples (oil, salt, spices), and it does not adjust for household food waste if unused groceries spoil before being cooked.</p>
         <p><em>This tool does not provide financial, tax, legal, investment, or accounting advice.</em></p>
 
-        <!-- 1. RELATED TOOLS AAYEGA UPAR -->
-        <div class="section-header" style="margin-top: 3rem;">
+                <div class="section-header dining-section-spacing">
           <h2 id="related-heading">Related tools</h2>
         </div>
-        
-        <ul class="related-tools-list" style="list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem;">
-          <li><a href="../grocery-budget-calculator/" class="button-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">Grocery Budget Calculator</a></li>
-          <li><a href="../recipe-cost-calculator/" class="button-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">Recipe Cost Calculator</a></li>
-          <li><a href="../food-waste-cost-calculator/" class="button-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">Food Waste Cost Calculator</a></li>
-          <li><a href="../grocery-price-compare-calculator/" class="button-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">Grocery Unit Price Calculator</a></li>
+
+        <ul class="related-tools-list dining-related-list">
+          <li><a href="../grocery-budget-calculator/" class="button-secondary">Grocery Budget Calculator</a></li>
+          <li><a href="../recipe-cost-calculator/" class="button-secondary">Recipe Cost Calculator</a></li>
+          <li><a href="../food-waste-cost-calculator/" class="button-secondary">Food Waste Cost Calculator</a></li>
+          <li><a href="../grocery-price-compare-calculator/" class="button-secondary">Grocery Unit Price Calculator</a></li>
         </ul>
 
-        <!-- 2. FAQs AAYENGE NICHE (Footer se theek pehle) -->
-        <div class="section-header" style="margin-top: 4rem;">
+        <div class="section-header dining-section-spacing">
           <span class="eyebrow">Frequently Asked Questions</span>
           <h2 id="faq-heading">Dining Out vs. Cooking FAQs</h2>
           <p>Practical answers on understanding restaurant markups, grocery averages, and saving money on meals.</p>
         </div>
 
-        <div class="faq-list feature-grid" style="margin-top: 1.5rem;">
+        <div class="faq-list feature-grid dining-faq-list">
           <article class="faq-item feature-card">
             <details>
               <summary>How much does a home-cooked meal cost on average in the U.S.?</summary>
-              <p>According to the USDA, a moderate-cost home-cooked meal averages around $4.50 to $5.00 per person, depending on your ingredients and location.</p>
+              <p>Based on the USDA Cost of Food Reports, cooking at home costs between $2.75 and $6.30 per person per meal. Most two-to-four-person households land right around $4.25 to $5.00 per serving when mixing pantry staples, fresh produce, and standard proteins.</p>
             </details>
           </article>
 
           <article class="faq-item feature-card">
             <details>
               <summary>What percentage should I enter for tax, tip, and delivery fees?</summary>
-              <p>For dine-in, enter around 25% (8% tax + 17% tip). For delivery apps, fees, tips, and hidden menu markups often total 35% to 45% above the base food cost.</p>
+              <p>For casual counter pickup or dine-in meals, 22% to 28% is realistic in most U.S. states. If you frequently order through delivery apps, enter 35% to 50% to account for higher in-app menu prices, service fees, delivery charges, and driver tips.</p>
             </details>
           </article>
 
           <article class="faq-item feature-card">
             <details>
               <summary>Why does the calculator use 4.333 weeks per month instead of 4?</summary>
-              <p>Because there are 52 weeks in a year. 52 divided by 12 months equals exactly 4.333 weeks per month. This provides a mathematically accurate monthly average.</p>
+              <p>A 52-week year divided by 12 months equals 4.333 weeks per month. Multiplying weekly meal habits by 4 undercounts your true annual restaurant spending by an entire month (48 weeks instead of 52).</p>
             </details>
           </article>
 
           <article class="faq-item feature-card">
             <details>
               <summary>Does cooking at home still save money if I live alone?</summary>
-              <p>Yes. While buying ingredients for one can seem expensive, batch-cooking and freezing portions keeps the per-meal cost significantly lower than a single restaurant order.</p>
+              <p>Yes, though single-person households pay roughly 20% more per serving than a family of four due to smaller package sizes. Cooking recipes that freeze well keeps solo meal costs near $4.50–$5.50 per serving compared to $16+ for takeout.</p>
             </details>
           </article>
 
           <article class="faq-item feature-card">
             <details>
               <summary>Are my meal numbers or grocery budgets stored anywhere?</summary>
-              <p>No. All calculations run locally in your web browser. We do not save, track, or transmit your financial data to any server.</p>
+              <p>Calculations run locally in your browser. Your numbers are not saved unless you click Save, which stores your current estimate only in your browser's localStorage on your device—never uploaded to our servers or shared with ad partners. See our <a href="../../privacy/">Privacy Policy</a> for details on site cookies and ad preferences.</p>
             </details>
           </article>
         </div>
@@ -322,13 +351,11 @@
     </section>
   </main>
 
-    <footer class="section site-footer" role="contentinfo">
-    <div class="footer-inner">
+      <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
       <div>
-        <p class="footer-brand">Household Expense Tools</p>
-        <p class="footer-text">
-          Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.
-        </p>
+        <a class="footer-brand" href="../../">Household Expense Tools</a>
+        <p>Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
@@ -346,9 +373,7 @@
     </div>
   </footer>
 
-
-  <!-- Scripts -->
-  <script src="../../assets/js/app.js" defer></script>
-  <script src="../../assets/js/dining-out-vs-cooking-calculator.js" defer></script>
+  <script src="../../assets/js/app.js?v=6" defer></script>
+  <script src="../../assets/js/dining-out-vs-cooking-calculator.js?v=2" defer></script>
 </body>
 </html>
