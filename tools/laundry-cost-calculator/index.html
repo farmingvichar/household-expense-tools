@@ -5,10 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Laundry Cost Calculator | Estimate Cost Per Load</title>
-     <meta name="description" content="Estimate laundry cost per load, monthly, and yearly totals from washer, dryer, and detergent costs. Free browser-based calculator with no login." />
+  <meta name="description" content="Estimate laundry cost per load, monthly, and yearly totals from washer, dryer, and detergent costs. Free browser-based calculator with no login." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="canonical" href="https://householdexpensetools.com/tools/laundry-cost-calculator/" />
 
-  <meta name="theme-color" content="#0f172a" />
-    <link rel="canonical" href="https://householdexpensetools.com/tools/laundry-cost-calculator/" />
+  <meta property="og:title" content="Laundry Cost Calculator | Estimate Cost Per Load" />
+  <meta property="og:description" content="Estimate laundry cost per load, weekly, monthly, and yearly totals from washer, dryer, detergent, and water costs directly in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://householdexpensetools.com/tools/laundry-cost-calculator/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Laundry Cost Calculator | Estimate Cost Per Load" />
+  <meta name="twitter:description" content="Estimate laundry cost per load, weekly, monthly, and yearly totals from simple manual cost inputs." />
+
 
   <!-- Structured Data: WebApplication + FAQPage Schema -->
   <script type="application/ld+json">
@@ -86,6 +96,8 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <header class="site-header" role="banner">
   <div class="container header-inner">
     <a class="brand" href="../../" aria-label="Household Expense Tools home">
@@ -109,7 +121,7 @@
   </div>
 </header>
 
-  <main>
+    <main id="main-content">
     <section class="hero-section">
       <div class="container">
         <p class="eyebrow">Laundry cost estimate</p>
@@ -252,8 +264,7 @@
             </div>
 
             <p class="privacy-note">
-              Your values are used only in your browser for this calculation. They are not saved,
-              not sent to a server, and no login is used.
+              <strong>Browser-only inputs:</strong> Your laundry costs run only in temporary browser memory—never saved or sent to our servers. See our <a href="../../privacy/">Privacy Policy</a> for site cookie and ad details.
             </p>
 
             <div
@@ -269,22 +280,22 @@
           <section class="summary-grid calculator-results-grid" aria-label="Laundry cost results">
             <div class="summary-card">
               <p class="summary-label">Cost per load</p>
-              <p id="costPerLoad">0.00</p>
+              <p id="costPerLoad">$0.00</p>
             </div>
 
             <div class="summary-card">
               <p class="summary-label">Weekly laundry cost</p>
-              <p id="weeklyLaundryCost">0.00</p>
+              <p id="weeklyLaundryCost">$0.00</p>
             </div>
 
             <div class="summary-card">
               <p class="summary-label">Monthly laundry cost</p>
-              <p id="monthlyLaundryCost">0.00</p>
+              <p id="monthlyLaundryCost">$0.00</p>
             </div>
 
             <div class="summary-card">
               <p class="summary-label">Yearly laundry cost</p>
-              <p id="yearlyLaundryCost">0.00</p>
+              <p id="yearlyLaundryCost">$0.00</p>
             </div>
 
             <div class="summary-card">
@@ -308,7 +319,7 @@
         <p>
           <strong>Weekly Cost = Cost Per Load &times; Loads Per Week</strong><br />
           <strong>Yearly Cost = Weekly Cost &times; 52 Weeks</strong><br />
-          <strong>Monthly Cost = Yearly Cost &divide; 12 Months</strong> (or Weekly Cost &times; 4.345 average weeks per month)
+          <strong>Monthly Cost = Yearly Cost &divide; 12 Months</strong> (about 4.333 average weeks per month)
         </p>
 
         <h2>What the result means</h2>
@@ -325,8 +336,7 @@
           It does not convert currencies.
         </p>
         <p>
-          This tool is for personal estimation only and does not provide certified financial, tax, legal,
-          or appliance efficiency advice.
+          This tool does not provide financial, tax, legal, investment, or accounting advice.
         </p>
 
         <h2>Related tools</h2>
@@ -344,12 +354,13 @@
         </div>
 
         <div class="faq-list feature-grid">
-          <article class="faq-item feature-card">
+       <article class="faq-item feature-card">
             <details>
               <summary>How do I calculate my detergent cost per load?</summary>
-              <p>Divide the retail package price by the total number of loads listed on the container. For example, a $15.00 detergent bottle that yields 60 loads equals $0.25 per load ($15.00 &divide; 60).</p>
+              <p>Divide the retail package price by the total number of loads listed on the container. For example, a $15.00 detergent bottle that yields 60 loads equals $0.25 per load ($15.00 / 60).</p>
             </details>
           </article>
+
 
           <article class="faq-item feature-card">
             <details>
@@ -377,13 +388,11 @@
     <!-- SEO-CONTENT-END -->
   </main>
 
-  <footer class="section site-footer" role="contentinfo">
-    <div class="footer-inner">
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
       <div>
-        <p class="footer-brand">Household Expense Tools</p>
-        <p class="footer-text">
-          Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.
-        </p>
+        <a class="footer-brand" href="../../">Household Expense Tools</a>
+        <p>Simple, fast, privacy-friendly tools for home expenses, groceries, budgets, and kitchen planning.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
@@ -401,8 +410,7 @@
     </div>
   </footer>
 
-
-  <script src="../../assets/js/app.js" defer></script>
-  <script src="../../assets/js/laundry-cost-calculator.js" defer></script>
+  <script src="../../assets/js/app.js?v=6" defer></script>
+  <script src="../../assets/js/laundry-cost-calculator.js?v=2" defer></script>
 </body>
 </html>
