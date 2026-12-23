@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commute &amp; Gas Cost Calculator – Daily, Monthly &amp; WFH Savings</title>
+  <meta name="description" content="Calculate your daily, monthly, and annual driving commute cost from distance, MPG or L/100km, gas price, and parking. See how much working from home saves you.">
+  <link rel="canonical" href="https://householdexpensetools.com">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.json">
+  <meta name="theme-color" content="#0f766e">
+
+  <link rel="stylesheet" href="../../assets/css/reset.css">
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/typography.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/utilities.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+  <link rel="stylesheet" href="../../assets/css/story-mode.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Commute & Gas Cost Calculator",
+    "url": "https://householdexpensetools.com",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free browser-based commute and fuel cost calculator with US MPG and Metric L/100km units plus hybrid work-from-home savings."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate daily commute gas cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply your one-way commute distance by 2 to get round-trip miles, divide by your vehicle's MPG to find gallons used per day, and multiply by your local gas price per gallon. Then add daily parking or tolls."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much money does working from home 2 days a week save on gas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your daily round-trip fuel and parking cost is $10, skipping the commute 2 days per week saves $20 per week, about $86.60 per month, or $1,000 over a 50-week work year."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the average daily commute distance in the United States?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most US drivers commute roughly 15 to 21 miles each way, or 30 to 42 miles round trip per workday. At $3.45 per gallon and 27 MPG, a 36-mile round trip costs around $4.60 per day in fuel alone."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include car maintenance and depreciation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The main calculation measures out-of-pocket fuel, parking, and toll expenses. You can also compare your trip against the IRS standard mileage benchmark, which accounts for fuel, maintenance, insurance, and wear."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Household Expense Tools Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+            <line x1="8" y1="7" x2="16" y2="7"></line>
+            <line x1="8" y1="11" x2="16" y2="11"></line>
+            <line x1="8" y1="15" x2="13" y2="15"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Household Expense Tools</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../../">Home</a></li>
+          <li><a class="nav-link" href="../">Tools</a></li>
+          <li><a class="nav-link" href="../../#why-use-us">Why Use Us</a></li>
+          <li><a class="nav-link" href="../../faq/">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Transportation &amp; driving budget</p>
+        <h1>Commute &amp; Gas Cost Calculator</h1>
+        <p class="lead">Calculate your daily, monthly, and yearly driving commute cost from round-trip distance, vehicle fuel efficiency, gas price, and parking—plus see how much hybrid work-from-home days save.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card tool-shell">
+          <h2>Commute fuel &amp; work-from-home savings calculator</h2>
+          <p class="text-muted">Enter your regular one-way commute and vehicle details below. Results update automatically inside your browser.</p>
+
+          <form id="commute-form" class="tool-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="commute-currency">Currency symbol</label>
+                <select id="commute-currency" class="form-control">
+                  <option value="$" selected>$ USD</option>
+                  <option value="C$">C$ CAD</option>
+                  <option value="£">£ GBP</option>
+                  <option value="€">€ EUR</option>
+                  <option value="A$">A$ AUD</option>
+                  <option value="₹">₹ INR</option>
+                  <option value="¥">¥ JPY</option>
+                </select>
+                <span class="form-hint">Display symbol only. No live currency conversion.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="commute-unit">Distance &amp; fuel unit</label>
+                <select id="commute-unit" class="form-control">
+                  <option value="us" selected>US (Miles &amp; MPG / Gallon)</option>
+                  <option value="metric">Metric (km &amp; L/100km / Liter)</option>
+                </select>
+                <span class="form-hint">Switch between US gallons and metric liters.</span>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="one-way-distance" id="label-distance">One-way commute distance (miles)</label>
+                <input id="one-way-distance" class="form-control" type="number" inputmode="decimal" min="0" step="0.1" value="18" placeholder="e.g., 18">
+                <span class="form-hint">Home to workplace distance one way.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="days-per-week">Office commute days per week</label>
+                <input id="days-per-week" class="form-control" type="number" inputmode="numeric" min="1" max="7" step="1" value="5" placeholder="e.g., 5">
+                <span class="form-hint">Number of days you drive to work each week (1–7).</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="weeks-per-year">Work weeks per year</label>
+                <input id="weeks-per-year" class="form-control" type="number" inputmode="numeric" min="1" max="52" step="1" value="50" placeholder="e.g., 50">
+                <span class="form-hint">50 weeks accounts for 2 weeks of holidays/vacation.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fuel-efficiency" id="label-efficiency">Vehicle fuel efficiency (MPG)</label>
+                <input id="fuel-efficiency" class="form-control" type="number" inputmode="decimal" min="0.1" step="0.1" value="28" placeholder="e.g., 28">
+                <span class="form-hint" id="hint-efficiency">Combined city/highway miles per gallon.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fuel-price" id="label-fuel-price">Gas price per gallon ($)</label>
+                <input id="fuel-price" class="form-control" type="number" inputmode="decimal" min="0" step="0.01" value="3.45" placeholder="e.g., 3.45">
+                <span class="form-hint" id="hint-fuel-price">Current price at your local station.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="daily-extras">Daily parking &amp; tolls (optional)</label>
+                <input id="daily-extras" class="form-control" type="number" inputmode="decimal" min="0" step="0.25" value="0" placeholder="e.g., 5.00">
+                <span class="form-hint">Total daily parking garage, meter, or highway tolls.</span>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" class="btn btn-primary">Calculate commute cost</button>
