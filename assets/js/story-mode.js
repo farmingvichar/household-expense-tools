@@ -75,8 +75,10 @@ document.addEventListener("DOMContentLoaded", function () {
   var closeBtn = overlay.querySelector(".story-close-btn");
   var openBtn = switchBar.querySelector(".story-open-btn");
 
-  var currentIndex = 0;
+    var currentIndex = 0;
   var touchStartX = 0;
+  var ignoreSwipe = false;
+
 
   function render() {
     stageEl.style.animation = "none";
@@ -160,9 +162,13 @@ document.addEventListener("DOMContentLoaded", function () {
     true
   );
 
-  dialog.addEventListener(
+    dialog.addEventListener(
     "touchstart",
     function (event) {
+      var target = event.target;
+      ignoreSwipe = Boolean(
+        target && target.closest && target.closest(".tp-table-wrap, table")
+      );
       touchStartX = event.changedTouches[0].screenX;
     },
     { passive: true }
@@ -171,6 +177,10 @@ document.addEventListener("DOMContentLoaded", function () {
   dialog.addEventListener(
     "touchend",
     function (event) {
+      if (ignoreSwipe) {
+        ignoreSwipe = false;
+        return;
+      }
       var deltaX = event.changedTouches[0].screenX - touchStartX;
       if (deltaX < -50) {
         goNext();
